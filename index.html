@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="TIST brand dashboard prototype (v4.3)">
+<meta name="description" content="TIST brand dashboard prototype (v5.0)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>TIST brand home v4.3</title>
+<link rel="preload" href="mark/mark-poster.png" as="image">
+<script src="mark/tist-mark.js"></script>
+<title>TIST brand home v5</title>
+<meta name="claude:search" content="TIST brand dashboard prototype, version 5. A clickable creator marketplace dashboard for brands: search and filter Instagram creators, open creator profiles, build a campaign from a brief, then shortlist and finalise creators. White and navy interface where a spinning lavender petal mark is the AI and brand symbol, with a short welcome animation. All data is sample data.">
 <meta name="claude:search" content="Clickable prototype of the TIST brand dashboard for a new beauty brand, version 3: a welcome modal that learns the brand from its website and Instagram, recommended creators first as photo cards or a list, one slim search card with a living orb that opens a prompt modal and grows into a full Search tab, saved searches in the side bar, a first-campaign card, and landscape cards of campaigns similar brands are running. Clean monochrome layout in the style of an AI audio studio app, coloured by campaign photography.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 /* VOICE   a quiet studio for a brand team: who fits us first, then what to start, then what others run
-   IDEA    monochrome tool surface; colour only arrives through photographs and the one living orb
+   IDEA    monochrome tool surface; colour only arrives through photographs and the one living mark (v5: the petal mark replaces the orb)
    TYPE    Geist 400/500 (Helvetica fallback), Geist Mono for keys and small numbers
    MOTION  150–200ms hovers, 300ms panels, expo-out leaves, back-out arrives, the search modal grows into a page */
 :root{color-scheme:light;--bg:#fff;--ink:#0a1b31;--ice:#e3f1fc;--mut:#6b6b6b;--faint:#a1a1a1;--line:#ebebeb;--line2:#f2f2f2;--soft:#f6f6f6;--soft2:#efefef;--tag:#e4572e;--ok:#1f9d55;
@@ -952,6 +955,33 @@ small.b-great,small.b-good,small.b-stretch{background:none}
  .qchips,.scard kbd.kd{display:none}.row2 .rcol{grid-template-columns:1fr}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{padding:28px 18px 20px}.intro h2{font-size:24px;padding:0 28px}.deck{height:170px}.dc{width:150px;height:150px;margin-left:-75px}.dc.l{transform:translateX(-120px) rotate(-8deg) scale(.85)}.dc.r{transform:translateX(120px) rotate(8deg) scale(.85)}.dc.e,.dc.e2{display:none}.dc.m .orbw{width:90px;height:90px;margin:-45px 0 0 -45px}.feats{grid-template-columns:1fr}
  .prev{grid-template-columns:1fr 1fr}.goals{grid-template-columns:1fr}.segs{grid-template-columns:1fr 1fr}.est{grid-template-columns:1fr}.cmb{padding:18px}.dk4{grid-template-columns:1fr 1fr}}
 .mtog{display:none}
+
+/* ---------- v5: the petal mark (TIST's AI + brand symbol) everywhere the orb used to be ---------- */
+.orb.pmark{background:none!important;overflow:visible!important;animation:none!important;box-shadow:none!important;isolation:auto}
+.orb.pmark>i,.orb.pmark::before,.orb.pmark>.gcv{display:none!important}
+.orb.pmark>tist-mark{position:absolute;inset:0}
+:is(.orbw,.cwgl,.cwg,.khg):has(>.orb.pmark){box-shadow:none!important;filter:none!important;overflow:visible!important;background:none!important}
+.orbw:has(>.orb.pmark)::after{display:none!important}
+
+/* after-login intro: blurred veil, the mark plays its intro, says hello, then flies into the sidebar */
+.tmv{position:fixed;inset:0;z-index:95;background:#ffffff94;-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);transition:opacity .7s var(--ease)}
+.tmv.out{opacity:0;pointer-events:none}
+.tms{position:fixed;inset:0;z-index:96;display:grid;place-items:center;pointer-events:none}
+.tmc{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(560px,calc(100vw - 40px));transform:translateY(-4vh)}
+.tmm{position:relative;width:min(232px,46vw);height:min(232px,46vw);will-change:transform}
+.tmcopy{margin-top:26px;font-size:15px;line-height:1.5;color:var(--mut);letter-spacing:-.005em;opacity:0;transform:translateY(6px);transition:opacity .6s var(--out),transform .7s var(--out)}
+.tmcopy.on{opacity:1;transform:none}
+.tmcopy.out{opacity:0;transform:translateY(-4px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.tmcopy .shim{--sp:60px}
+.tmskip{position:fixed;right:22px;bottom:22px;z-index:97;height:36px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:#fffc;color:var(--mut);font-size:13px;transition:opacity .3s,background .15s,color .15s}
+.tmskip:hover{background:#fff;color:var(--ink)}
+.tmvar{position:fixed;left:22px;bottom:22px;z-index:97;display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:#fffc;font-size:12px;color:var(--mut);transition:opacity .3s}
+.tmvar span{padding:0 6px 0 8px}.tmvar button{height:26px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--mut)}
+.tmvar button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tmskip.out,.tmvar.out{opacity:0;pointer-events:none}
+body.tmintro #brandB .orbw,body.tmintro #hxBar .sxorbw{opacity:0}
+.tmpop{animation:tmpop .55s var(--back)}
+@keyframes tmpop{from{transform:scale(.2);opacity:0}}
 </style>
 </head>
 <body>
@@ -970,6 +1000,7 @@ small.b-great,small.b-good,small.b-stretch{background:none}
   <div class="sp2"></div>
   <div class="inv xp"><span class="ic" data-i="send" data-s="16"></span><b>Invite your team</b><p>Shortlists and briefs are easier to decide together.</p></div>
   <button class="nv" data-soon="Settings" data-i="sliders" data-s="18">Settings</button>
+  <button class="nv" id="replayB" data-i="play" data-s="18" title="Play the welcome animation again">Replay intro</button>
  </aside>
 
  <div class="main">
@@ -1135,6 +1166,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait=ms=>new Promise(r=>setTimeout(r,reduced?Math.min(ms,40):ms));
 const IC={
+play:'<path d="M8 5.5v13l10-6.5z"/>',
 trash:'<path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
 home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
 grid:'<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',
@@ -1227,6 +1259,7 @@ function show(v){view=v;const VID={home:"vHome",search:"vSearch",campaigns:"vCam
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $$(".nv[data-v]").forEach(n=>n.onclick=()=>{if(n.dataset.v==="search"){closePops();if(sx.mode==="empty")sxRenderEmpty();show("search");if(sx.mode==="empty")setTimeout(()=>sxEl("sxq").focus(),80)}else show(n.dataset.v)});
 $$("[data-soon]").forEach(b=>b.onclick=()=>toast(`${b.dataset.soon} is its own screen, outside this prototype`,"eye"));
+$("#replayB").onclick=()=>window.__tistIntro&&window.__tistIntro();
 $$(".side .nv").forEach(b=>{[...b.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const sp=document.createElement("span");sp.className="lb";sp.textContent=n.textContent;b.replaceChild(sp,n)}})});
 (function(){const side=$("#side"),app=$(".app"),pb=$("#pinB");const set=on=>{side.classList.toggle("pin",on);app.classList.toggle("pinned",on);pb.setAttribute("aria-pressed",on);pb.setAttribute("aria-label",on?"Collapse menu":"Keep menu open");try{localStorage.setItem("tistRailPin",on?"1":"0")}catch(e){}};
  let on=false;try{on=localStorage.getItem("tistRailPin")==="1"}catch(e){}set(on);pb.onclick=e=>{e.stopPropagation();set(!side.classList.contains("pin"))};
@@ -2260,15 +2293,67 @@ function renderCamp(fresh){const cp=CUR;if(!cp){show("campaigns");return}if(ctab
    <div class="cbg">${[["Product",cp.product||"—"],["Goal",g],["Creator mix",mixLabel(cp)],["Category",[...cp.cats].map(catLabel).join(", ")||"Any"],["Tone",[...cp.tones].join(", ")||"Any"],["Creators based in",[...cp.locs].join(", ")||"Anywhere"],["Audience",[cp.aGender==="women"?"Mostly women":cp.aGender==="men"?"Mostly men":"Any gender",[...cp.ages].join(", ")].filter(Boolean).join(" · ")],["Each creator makes",delivLabel(cp)+(cp.collab?" · collab post":"")],["Budget",`${inrS(cp.budget)} · CPV up to ₹${cp.maxCPV}`],["Goes live",whenLabel(cp)]].map(([l,v])=>`<div><span class="lab">${l}</span><b>${esc(v)}</b></div>`).join("")}</div></div>`}
  if(fresh&&!reduced)vW.querySelectorAll(".cset,.ccard").forEach((el,i)=>el.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:500,delay:Math.min(i,10)*60,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"}))}
 
-/* one globe, drawn everywhere: a single hidden WebGL globe is copied into every .orb each frame */
-(function(){const set=new Set(),src=document.createElement("canvas");let G=null;
- const attach=o=>{if(o.__g)return;o.__g=1;o.classList.add("gl");const c=document.createElement("canvas");c.className="gcv";c.setAttribute("aria-hidden","true");o.appendChild(c);set.add(c)};
+/* v5: the petal mark everywhere the globe used to be. Every .orb (static or added later) gets a <tist-mark>;
+   .orb.busy (searching, learning, matching) switches it to the thinking loop. */
+(function(){const attach=o=>{if(o.__tm)return;o.__tm=1;o.classList.add("pmark");const m=document.createElement("tist-mark");
+  const st=()=>{m.state=o.classList.contains("busy")?"thinking":"idle"};st();o.appendChild(m);
+  new MutationObserver(st).observe(o,{attributes:true,attributeFilter:["class"]})};
  const scan=r=>{if(r.classList&&r.classList.contains("orb"))attach(r);r.querySelectorAll&&r.querySelectorAll(".orb").forEach(attach)};
- G=glOrb(src,{colors:ORBC,seed:11,size:256,onFrame:()=>{let busy=false;const d=Math.min(devicePixelRatio||1,2);
-  for(const c of set){if(!c.isConnected){set.delete(c);continue}const r=c.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)continue;
-   const w=Math.max(8,Math.round(r.width*d));if(c.width!==w){c.width=c.height=w}const x=c.getContext("2d");x.clearRect(0,0,w,w);x.drawImage(src,0,0,w,w);if(c.parentNode.classList.contains("busy"))busy=true}
-  G&&G.setState(busy?"thinking":"")}});
- if(!G)return;scan(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===1&&n.className!=="gcv"&&scan(n)))).observe(document.body,{childList:true,subtree:true})})();
+ scan(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===1&&!n.closest("tist-mark")&&scan(n)))).observe(document.body,{childList:true,subtree:true})})();
+
+/* v5 after-login intro: veil → intro film → hello → the mark flies into the brand switcher (or the search bar on
+   small screens) → a second mark pops into the search bar. Once per session; ?intro=bloom|sunflower forces a replay. */
+(function(){
+ const SEEN="tistIntroSeen",VAR="tistIntroVariant",qs=new URLSearchParams(location.search);
+ const saved=()=>{try{return localStorage.getItem(VAR)}catch(e){}};
+ let stop=null;
+ /* plays in place (no reload), so it also works inside the artifact viewer */
+ function play(want){
+ stop&&stop();
+ let variant=(want||saved()||"bloom").toLowerCase();
+ if(!["bloom","sunflower"].includes(variant))variant="bloom";
+ const body=document.body;body.classList.add("tmintro");
+ const veil=document.createElement("div");veil.className="tmv";
+ const stage=document.createElement("div");stage.className="tms";stage.setAttribute("role","dialog");stage.setAttribute("aria-label","Welcome to TIST");
+ stage.innerHTML=`<div class="tmc"><div class="tmm" id="tmM"><tist-mark></tist-mark></div>
+  <p class="tmcopy" id="tmCopy" aria-live="polite"><span class="shim">Getting to know SUGAR. Back in a moment.</span></p></div></div>`;
+ const skip=document.createElement("button");skip.className="tmskip";skip.textContent="Skip";
+ const vsw=document.createElement("div");vsw.className="tmvar";vsw.innerHTML=`<span>Intro</span>`+["bloom","sunflower"].map(v=>`<button data-v="${v}" aria-pressed="${v===variant}">${v[0].toUpperCase()+v.slice(1)}</button>`).join("");
+ body.append(veil,stage,skip,vsw);
+ const mark=stage.querySelector("tist-mark"),box=stage.querySelector("#tmM"),copy=stage.querySelector("#tmCopy");
+ let skipped=false,landed=false,dead=false;
+ stop=()=>{if(dead)return;dead=true;removeEventListener("keydown",onKey);body.classList.remove("tmintro");[veil,stage,skip,vsw].forEach(e=>e.remove());stop=null};
+ const hold=ms=>new Promise(r=>{const t=setTimeout(r,ms);holds.push(()=>{clearTimeout(t);r()})});const holds=[];
+ const doSkip=()=>{if(skipped)return;skipped=true;mark.skipIntro();holds.splice(0).forEach(f=>f())};
+ skip.onclick=doSkip;skip.focus({preventScroll:true});
+ const onKey=e=>{if(e.key==="Escape")doSkip()};addEventListener("keydown",onKey);
+ vsw.querySelectorAll("button").forEach(b=>b.onclick=()=>{try{localStorage.setItem(VAR,b.dataset.v)}catch(e){}play(b.dataset.v)});
+ const visible=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>4&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight};
+ async function run(){
+  await mark.playIntro(variant);if(dead)return;
+  if(!skipped){copy.classList.add("on");await hold(2600)}
+  if(dead)return;
+  land()}
+ function land(){if(landed)return;landed=true;removeEventListener("keydown",onKey);
+  const side=$("#brandB .orbw"),bar=$("#hxBar .sxorbw"),target=visible(side)?side:bar;
+  copy.classList.add("out");skip.classList.add("out");vsw.classList.add("out");
+  const a=box.getBoundingClientRect(),b=target.getBoundingClientRect();
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2),k=b.width/a.width;
+  const fly=box.animate([{transform:"none"},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],{duration:900,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"});
+  setTimeout(()=>veil.classList.add("out"),120);
+  fly.onfinish=()=>{if(dead)return;
+   const tm=target.querySelector("tist-mark"),src=mark._v&&mark._v.idle;
+   if(tm&&src&&tm._layer){try{tm._layer("idle").currentTime=src.currentTime}catch(e){}}
+   target.style.transition="none";body.classList.remove("tmintro");target.offsetWidth;target.style.transition="";
+   stage.remove();skip.remove();vsw.remove();
+   if(target!==bar){bar.classList.add("tmpop");bar.addEventListener("animationend",()=>bar.classList.remove("tmpop"),{once:true})}
+   setTimeout(()=>{veil.remove();if(!dead){dead=true;stop=null}},800)}}
+ run()}
+ window.__tistIntro=play;
+ let seen=false;try{seen=sessionStorage.getItem(SEEN)==="1"}catch(e){}
+ if(reduced||(seen&&!qs.has("intro")))return;
+ try{sessionStorage.setItem(SEEN,"1")}catch(e){}
+ play(qs.get("intro"))})();
 
 window.__proto={openModal,openSearchTab,openCreator,openCampaignInfo,openCampaign,openCamp,CAMPS,closeIntro,growToTab,goSearch,sx,results,countOf,parseQ,chipList};
 }
