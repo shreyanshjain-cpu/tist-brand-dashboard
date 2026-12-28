@@ -9,8 +9,7 @@
 <link rel="preload" href="mark/mark-poster.png" as="image">
 <script src="mark/tist-mark.js"></script>
 <title>TIST brand home v5</title>
-<meta name="claude:search" content="TIST brand dashboard prototype, version 5. A clickable creator marketplace dashboard for brands: search and filter Instagram creators, open creator profiles, build a campaign from a brief, then shortlist and finalise creators. White and navy interface where a spinning lavender petal mark is the AI and brand symbol, with a short welcome animation. All data is sample data.">
-<meta name="claude:search" content="Clickable prototype of the TIST brand dashboard for a new beauty brand, version 3: a welcome modal that learns the brand from its website and Instagram, recommended creators first as photo cards or a list, one slim search card with a living orb that opens a prompt modal and grows into a full Search tab, saved searches in the side bar, a first-campaign card, and landscape cards of campaigns similar brands are running. Clean monochrome layout in the style of an AI audio studio app, coloured by campaign photography.">
+<meta name="claude:search" content="TIST brand dashboard prototype, version 5. A clickable creator marketplace dashboard for brands: search and filter Instagram creators, open creator profiles, see one brand overview of who the brand is and what is and is not working, with suggested next steps in a separate tab, build a campaign from a brief, then shortlist and finalise creators, keep many shortlists, and turn any shortlist into a campaign with AI. White and navy interface where a spinning lavender petal mark is the AI and brand symbol, with a short welcome animation. All data is sample data.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -982,6 +981,147 @@ small.b-great,small.b-good,small.b-stretch{background:none}
 body.tmintro #brandB .orbw,body.tmintro #hxBar .sxorbw{opacity:0}
 .tmpop{animation:tmpop .55s var(--back)}
 @keyframes tmpop{from{transform:scale(.2);opacity:0}}
+/* ---------- your brand ---------- */
+.vb h2{font-size:26px;font-weight:500;letter-spacing:-.025em;margin:0}
+.vbtabs{display:flex;align-items:flex-end;gap:32px;border-bottom:1px solid var(--line)}
+.vbtabs button{position:relative;border:0;background:none;padding:6px 0 16px;font:inherit;font-size:19px;letter-spacing:-.02em;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.vbtabs button:hover{color:var(--ink)}.vbtabs button[aria-selected=true]{color:var(--ink);font-weight:500}
+.vbtabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .3s var(--out)}.vbtabs button[aria-selected=true]::after{transform:none}
+.vbtabs .orbw{width:26px;height:26px;margin:-4px 0}.vbtabs .sp{flex:1}.vbtabs .btn{align-self:center;height:38px;border-radius:11px;font-size:13.5px;margin-bottom:12px;color:var(--ink);padding:0 14px}.vbtabs .btn::after{display:none}
+#vbBody{animation:fade .3s var(--out)}
+.vbhd{display:flex;align-items:flex-end;gap:24px;margin:44px 0 30px}.vbhd h1{font-size:38px;line-height:1.12;font-weight:500;letter-spacing:-.03em;margin:0;max-width:17em;text-wrap:balance}.vbhd p{font-size:15px;color:var(--mut);margin:10px 0 0}.vbhd .sp{flex:1}.vbhd .seg{flex:none}.vbhd .seg button,.vbs .seg button{height:34px;padding:0 14px;font-size:13.5px}
+.vbk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}.vbk>div{padding:20px 24px;border-left:1px solid var(--line)}.vbk>div:first-child{border:0;padding-left:0}
+.vbk small{display:block;font-size:13.5px;color:var(--mut)}.vbk b{display:block;font-size:32px;font-weight:500;letter-spacing:-.03em;margin:4px 0 2px;font-variant-numeric:tabular-nums}.vbk em{font-style:normal;font-size:13px}.vbk em.up{color:#177a45}.vbk em.dn{color:#b4481f}
+.vbs{margin-top:76px}.vbch2{margin-top:88px}.vbch2 h2{font-size:34px;letter-spacing:-.03em}
+.vbmo{border-top:1px solid var(--line)}.vbmo:last-child{border-bottom:1px solid var(--line)}.vbmo summary{display:flex;align-items:center;gap:20px;padding:20px 0;cursor:pointer;list-style:none}.vbmo summary::-webkit-details-marker{display:none}.vbmo summary b{font-size:18px;font-weight:500;letter-spacing:-.02em;min-width:240px}.vbmo summary span{flex:1;font-size:14.5px;color:var(--mut)}.vbmo summary svg{transition:transform .25s var(--out)}.vbmo[open] summary svg{transform:rotate(180deg)}.vbmo>div{padding:6px 0 34px}.vbmo .vbrp{gap:16px}
+.vbsh{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px}.vbsh .sp{flex:1}.vbsh p{font-size:14.5px;color:var(--mut);margin:6px 0 0}
+.vbreel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.vbrl{border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.vbrl .im{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--soft)}
+.vbrl img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block;transition:transform .8s var(--out)}.vbrl:hover img{transform:scale(1.04)}
+.vbrl .im::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0a1b31c4)}
+.vbrl .tg{position:absolute;z-index:1;left:12px;top:12px;height:28px;padding:0 12px;border-radius:999px;background:#fff;font-size:13px;display:inline-flex;align-items:center}
+.vbrl .nb{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;color:#fff}.vbrl .nb b{display:block;font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}.vbrl .nb small{font-size:13px}
+.vbrl>b{display:block;font-size:16px;font-weight:500;letter-spacing:-.015em;margin-top:14px}.vbrl>small{display:block;font-size:14px;line-height:1.5;color:#4b5563;margin-top:4px}
+.vbsum{font-size:21px;letter-spacing:-.02em;line-height:1.35;margin:26px 0 20px}
+.vbww{display:grid;grid-template-columns:1fr 1fr;gap:16px;animation:fade .3s var(--out)}
+.vbcol{border-radius:24px;padding:8px 24px}.vbcol.g{background:#f0f8f3}.vbcol.b{background:#fdf4ef}
+.vbcol h3{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500;letter-spacing:-.015em;margin:0;padding:16px 0 14px}.vbcol h3 i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff}.vbcol.g h3 i{background:#1f8a50}.vbcol.b h3 i{background:#c4562a}
+.vbit{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;padding:18px 0;border-top:1px solid #0a1b3112}.vbit img{width:76px;height:96px;border-radius:14px;object-fit:cover;object-position:center 28%;display:block}
+.vbit b{display:block;font-size:17px;font-weight:500;letter-spacing:-.015em}.vbit p{font-size:14.5px;line-height:1.5;margin:5px 0 0;color:#374151}.vbit small{display:block;font-size:13px;color:#5b6472;margin-top:7px}
+.vbit .m{text-align:right}.vbit .m strong{display:block;font-size:26px;font-weight:500;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.vbit .m small{margin-top:2px}.vbcol.g .m strong{color:#177a45}.vbcol.b .m strong{color:#b4481f}
+.vbcr{display:grid;grid-template-columns:repeat(3,209px) 1px repeat(2,209px);gap:14px 20px;justify-content:space-between}.vbcr .dv{background:var(--line);grid-row:1/3;grid-column:4}.vbcr .gl{font-size:15px;margin:0;display:flex;align-items:center;gap:8px}.vbcr .gl i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#1f8a50}.vbcr .gl.bad i{background:#c4562a}
+.vbcr .gl{grid-column:1/4;grid-row:1}.vbcr .gl.bad{grid-column:5/7}.vbcr .vbcc{grid-row:2}.vbcr .vbcc p{font-size:14px;line-height:1.5;color:#4b5563;margin:12px 2px 0}
+.vbwho2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.vbwho2>div{padding:26px 28px;border-radius:24px;background:var(--soft)}.vbwho2 h3{font-size:14.5px;font-weight:400;color:var(--mut);margin:0}.vbwho2 b{display:block;font-size:28px;font-weight:500;letter-spacing:-.03em;margin:6px 0 4px}.vbwho2 p{font-size:14.5px;color:#4b5563;margin:0;line-height:1.5}
+.vbend{display:flex;align-items:center;gap:16px;margin-top:76px;padding:22px 26px;border-radius:24px;background:#f4f1fb}.vbend .orbw{width:48px;height:48px;flex:none}.vbend b{font-size:18px;font-weight:500;letter-spacing:-.02em}.vbend .sp{flex:1}
+.vbpc{display:grid;grid-template-columns:repeat(5,minmax(0,209px));gap:16px;justify-content:space-between;animation:fade .3s var(--out)}.vbpc p{font-size:14px;line-height:1.5;color:#4b5563;margin:12px 2px 0}.vbpc p b{display:block;font-weight:500;color:var(--ink)}
+.vbpi{padding:30px 28px 28px;border-radius:28px;background:#f4f1fb}.vbpi .seg{background:#e8e2f5}.vbpi .seg button{color:#5b5670}.vbpi .seg button[aria-pressed=true]{color:var(--ink)}.vbpi .hxlink{margin-top:20px}
+@media(max-width:1000px){.vbpc{display:flex;overflow-x:auto}.vbpc>div{flex:0 0 209px}}
+/* brand profile: who the brand is */
+.vbid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.vbid>div{padding:26px 28px 28px;border-radius:24px;background:var(--soft)}
+.vbid h3,.vbsrc h3{font-size:17px;font-weight:500;letter-spacing:-.015em;margin:0 0 16px}.vbid p{font-size:15px;line-height:1.55;color:#374151;margin:16px 0 0}.vbid p.big{font-size:20px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:0}
+.vbid .vbc span{background:#fff}.vbid .vbsw i{border-color:var(--soft)}
+.vbgr{display:grid;gap:14px}.vbgr b{display:block;font-weight:500;font-size:15.5px}.vbgr span{font-size:14.5px;line-height:1.5;color:#4b5563}
+.vbdl{list-style:none;margin:0;padding:0 0 12px}.vbdl li{display:flex;align-items:center;gap:10px;padding:14px 0;border-top:1px solid #0a1b3112;font-size:15.5px;line-height:1.45}.vbdl li span{flex:1}
+.vbdl button{border:0;background:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#5b6472;cursor:pointer}.vbdl button:hover{background:#0a1b3112}.vbdl input{flex:1;height:38px;border:1px dashed #a9b3bf;border-radius:11px;background:#fff9;padding:0 12px;font:inherit;font-size:14.5px}
+.vbtk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;align-items:start}.vbtk ul{list-style:none;margin:0;padding:0}.vbtk li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}.vbtk li:first-child{padding-top:0}.vbtk li span{color:var(--mut);font-size:14px;white-space:nowrap}
+.vbrp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.vbrp .im{display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--soft)}.vbrp img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}.vbrp b{display:block;font-weight:500;font-size:14px;margin-top:10px;line-height:1.35}.vbrp small{display:block;font-size:13px;color:var(--mut);margin-top:3px;line-height:1.45}
+.vbgl{margin:0;border-top:1px solid var(--line)}.vbgl>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.vbgl dt{color:var(--mut);font-size:14.5px}.vbgl dd{margin:0;font-size:15.5px}
+.vbq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.vbq:last-child{border-bottom:1px solid var(--line)}.vbq label{font-size:16px}.vbq input{height:42px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:14.5px;min-width:0}.vbq .btn{height:42px;border-radius:12px}.vbq .an{grid-column:2/4;display:flex;align-items:center;gap:8px;min-height:42px;font-size:15px}.vbq .an svg{color:#1f8a50}
+.vbsrc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.vbsrc h3{margin-bottom:4px}.vbsrc p{font-size:14px;color:var(--mut);margin:0 0 14px;line-height:1.5}.vbsrc ul{list-style:none;margin:0 0 14px;padding:0}.vbsrc li{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;overflow-wrap:anywhere}.vbsrc li small{display:block;color:var(--mut);font-size:13px;margin-top:1px}
+.vbsrc textarea{width:100%;height:150px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;font-size:14.5px;line-height:1.5}.vbsrc label.btn{display:inline-flex;cursor:pointer;height:40px;border-radius:12px}.vbsrc label.btn:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:1000px){.vbid,.vbtk,.vbsrc{grid-template-columns:1fr}.vbrp{grid-template-columns:1fr 1fr}.vbq{grid-template-columns:1fr}.vbq .an{grid-column:auto}.vbgl>div{grid-template-columns:1fr;gap:4px}}
+/* itra's suggestions always sit on lavender, brand facts never do */
+.vbm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vbmv{display:flex;flex-direction:column;align-items:flex-start;padding:24px;border-radius:24px;background:#f4f1fb;animation:up .5s var(--out) both}
+.vbmv b{font-size:19px;font-weight:500;letter-spacing:-.02em;line-height:1.25}.vbmv p{margin:8px 0 22px;font-size:14.5px;line-height:1.5;color:#4b5563}
+.vbmv .rw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto}.vbmv .btn{height:42px;border-radius:12px;font-size:14px}
+.vbfc{display:flex;margin-bottom:20px}.vbfc img{width:64px;height:80px;border-radius:14px;object-fit:cover;object-position:center 28%;border:3px solid #f4f1fb;margin-right:-14px}
+.vbwhy{border:0;background:none;height:40px;padding:0 12px;border-radius:12px;font:inherit;font-size:14px;color:#5b5670;cursor:pointer}.vbwhy:hover{background:#0a1b310a;color:var(--ink)}
+.vbsw2{display:grid;gap:0}.vbsw2>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;padding:20px 0;border-top:1px solid var(--line)}.vbsw2 b{font-size:17px;font-weight:500;letter-spacing:-.015em}.vbsw2 span{font-size:14.5px;line-height:1.5;color:#4b5563}
+.vbc{display:flex;flex-wrap:wrap;gap:6px}.vbc span{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:4px 13px;border-radius:999px;background:var(--soft);font-size:14px}
+.vbc button{border:0;background:none;width:24px;height:24px;margin-right:-8px;border-radius:50%;display:grid;place-items:center;color:var(--mut);cursor:pointer}.vbc button:hover{background:#0a1b3112;color:var(--ink)}
+.vbc input{width:112px;height:34px;border:1px dashed #b9c2cd;border-radius:999px;padding:0 13px;font:inherit;font-size:14px;background:none}
+.vbsw{display:flex;margin-bottom:12px}.vbsw i{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0000000f;margin-right:-6px}
+.vbload{display:grid;justify-items:center;gap:18px;padding:150px 0 0}.vbload .orbw{width:104px;height:104px}.vbload p{font-size:17px;margin:0}
+.vbev{display:grid;margin:18px 0 0}.vbev div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line2);font-size:14px}.vbev span{color:var(--mut)}.vbev b{font-weight:400;text-align:right}
+.vbpt{margin:0;padding:0;list-style:none;display:grid;gap:12px}.vbpt li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px;line-height:1.5}.vbpt svg{margin-top:3px;color:#1f8a50}
+@media(max-width:1300px){.vbcr{grid-template-columns:repeat(3,minmax(0,1fr)) 1px repeat(2,minmax(0,1fr));gap:14px 16px}}
+@media(max-width:1000px){.vbreel,.vbk{grid-template-columns:1fr 1fr}.vbk>div:nth-child(3){border-left:0;padding-left:0}.vbww,.vbwho2,.vbm{grid-template-columns:1fr}.vbhd,.vbsh{flex-wrap:wrap}.vbhd h1{font-size:28px}.vbtabs{gap:20px;flex-wrap:wrap}.vbcr{display:flex;overflow-x:auto}.vbcr .gl,.vbcr .dv{display:none}.vbcr .vbcc{flex:0 0 209px}}
+/* ---------- campaign tabs, suggestion layouts, shortlists ---------- */
+.cptb{display:flex;gap:30px;margin:26px 0 0;border-bottom:1px solid var(--line)}
+.cptb button{position:relative;border:0;background:none;padding:6px 0 15px;font:inherit;font-size:17px;letter-spacing:-.015em;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.cptb button i{font-style:normal;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--soft);font-size:12.5px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.cptb button:hover{color:var(--ink)}.cptb button[aria-selected=true]{color:var(--ink);font-weight:500}.cptb button[aria-selected=true] i{background:var(--ink);color:#fff;font-weight:400}
+.cptb button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .3s var(--out)}.cptb button[aria-selected=true]::after{transform:none}
+.csech.row{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}.csech.row .sp{flex:1}.csech .seg button{height:34px;padding:0 13px;font-size:13.5px}
+.still *{animation:none!important}
+.sgx{container-type:inline-size}
+.snm{display:flex;gap:26px;align-items:baseline}.snm div{white-space:nowrap}.snm .num{font-size:18px;letter-spacing:-.02em}.snm small{font-size:13px;color:var(--mut);margin-left:6px}.snm .bd{font-size:12px;margin-left:6px}
+.sdm{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:#f4f1fb;color:#51407f;font-size:12px;margin-left:10px;vertical-align:2px;white-space:nowrap}
+/* itra's sets: one card template, one photo size, on itra's lavender */
+.spnh{display:flex;align-items:center;gap:12px;min-height:40px;margin:0 0 18px}.spnh .sp{flex:1}.spnh .seg button{height:34px;padding:0 13px;font-size:13.5px}.spnh .orbw{width:38px;height:38px;flex:none}.spnh h2{font-size:21px;font-weight:500;letter-spacing:-.025em;margin:0}
+.sps{display:grid;gap:16px}.spc{position:relative;display:flex;gap:40px;padding:26px 28px;border-radius:24px;background:#fff;border:1px solid var(--line);animation:up .45s var(--out) both}.spl{flex:1;min-width:0}
+.spt{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:20px}.spt b{font-size:19px;font-weight:500;letter-spacing:-.025em}.spt>span{font-size:14px;color:var(--mut)}.spt .sdm{margin:0;color:#51407f;font-size:12px;align-self:center}
+.spr{--ph:104px;display:flex;gap:0;align-items:stretch}.spg{flex:none}.spg+.spg{margin-left:20px;padding-left:20px;border-left:1px solid var(--line)}.spg>.tz{margin-bottom:10px;height:24px;font-size:12.5px;padding:0 11px}.spgr{display:flex;gap:12px}
+.spr.open{flex-wrap:wrap;gap:24px 40px}.spr.open .spg{max-width:100%}.spr.open .spg+.spg{margin:0;padding:0;border:0}.spr.open .spgr{flex-wrap:wrap;gap:18px 12px}
+.sph{position:relative;width:var(--ph)}.sph[hidden],.spg[hidden],.spx[hidden]{display:none}.sph .o{display:block;width:100%;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.sph .im{display:block;height:130px;border-radius:15px;overflow:hidden;background:var(--soft)}.sph img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;transition:transform .6s var(--out)}.sph:hover img{transform:scale(1.04)}
+.sph b{display:block;font-weight:400;font-size:14.5px;letter-spacing:-.01em;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sph small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.spx{flex:none;align-self:flex-start;width:var(--ph);height:130px;margin:34px 0 0 12px;border:0;border-radius:15px;background:#f4f1fb;color:#51407f;font:inherit;cursor:pointer;display:grid;place-content:center;gap:2px;text-align:center;transition:background .15s}.spx:hover{background:#e8e2f5}.spx b{font-weight:500;font-size:20px;letter-spacing:-.02em}.spx small{font-size:12.5px}.spr.open .spx{margin:0}.spc:has(.spr.open) .spm .btn{margin-top:12px}
+.sma{position:absolute;right:7px;top:7px;width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0a1b3126;opacity:0;transition:opacity .15s,background .15s,color .15s}.sph:hover .sma,.sma:focus-visible,.sma[aria-pressed=true]{opacity:1}.sma[aria-pressed=true],.sma:hover{background:var(--ink);color:#fff}@media(hover:none){.sma{opacity:1}}
+.spm{flex:0 0 168px;display:flex;flex-direction:column;gap:13px}.spm .num{display:block;font-size:21px;letter-spacing:-.025em;line-height:1.15}.spm small{font-size:13px;color:var(--mut)}.spm .bd{font-size:12px;padding:2px 8px;margin-left:8px}.spm .btn{margin-top:auto;width:100%;height:42px}
+@container(max-width:960px){.spc{gap:24px;padding:24px 22px}.spm{flex-basis:146px}.spg+.spg{margin-left:14px;padding-left:14px}.spgr{gap:10px}.spx{margin-left:10px}}
+@media(max-width:860px){.spc{flex-direction:column}.spnh{flex-wrap:wrap}}
+/* four ways to say "this came from itra". edg = a masked 1.5px edge that something can light up */
+.edg{position:absolute;inset:-1px;border-radius:24px;padding:1.5px;pointer-events:none;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.edg u{position:absolute;left:0;top:0;width:420px;height:420px;background:radial-gradient(closest-side,#7d5fd3,#a98ff0 38%,#d8ccf800);offset-path:rect(0 100% 100% 0 round 24px);offset-rotate:0deg}
+.ai-run .spc{border-color:#ebe5f8}.ai-run .edg{padding:2px}.ai-run .edg u{width:760px;height:760px;background:radial-gradient(closest-side,#6f4fd0 0 22%,#a58af0 52%,#d8ccf800)}.ai-run .edg u{animation:aiRun 9s linear infinite!important;animation-delay:var(--d)!important}@keyframes aiRun{from{offset-distance:0%}to{offset-distance:100%}}
+.ai-draw .spc{border-color:transparent}.ai-draw .rs{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);pointer-events:none;overflow:visible}.ai-draw .rs rect{fill:none;stroke:#c4b3ee;stroke-width:1.5;stroke-dasharray:1;x:.75px;y:.75px;width:calc(100% - 1.5px);height:calc(100% - 1.5px);rx:23px;animation:aiDraw 1.15s cubic-bezier(.6,0,.2,1) both;animation-delay:var(--w)}@keyframes aiDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ai-draw .spc{animation:none}.ai-draw .spl,.ai-draw .spm{animation:aiIn .6s var(--out) both;animation-delay:calc(var(--w) + .35s)}@keyframes aiIn{from{opacity:0;transform:translateY(8px)}}
+.ai-draw .edg{opacity:0;transition:opacity .3s}.ai-draw .spc:hover .edg{opacity:1}.ai-draw .edg u{offset-path:none;left:var(--mx,50%);top:var(--my,0);width:560px;height:560px;margin:-280px 0 0 -280px}
+.spt .orbw{width:26px;height:26px;margin:-6px 0;align-self:center;transition:transform 1s var(--out)}.spc:hover .spt .orbw{transform:rotate(75deg) scale(1.12)}
+@media(prefers-reduced-motion:reduce){.ai-run .edg u{animation:none!important;offset-distance:12%}.ai-draw .rs rect,.ai-draw .spl,.ai-draw .spm{animation:none}}
+/* grouped shortlist */
+.sgb{display:flex;align-items:center;gap:12px;margin:26px 0 0}.sgb h2{font-size:19px;font-weight:500;letter-spacing:-.02em;margin:0}.sgb .sp{flex:1}.sgb .seg button{height:34px;padding:0 13px;font-size:13.5px}
+.csl.sel .cslh,.csl.sel .cslr{grid-template-columns:28px minmax(220px,2fr) 1fr .8fr .8fr 76px}.csl .cslw img{width:48px;height:60px;border-radius:11px}.csl .cslw b{font-weight:500;font-size:15px}.csl .cslw small{font-size:13px}.csl .cslh{font-size:13px}
+.csl{container-type:inline-size}.csl.sel .cslh,.csl.sel .cslr{grid-template-columns:24px minmax(210px,1.9fr) minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.95fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.7fr) 68px;gap:18px;padding-left:20px;padding-right:14px}.csl .cslr>span:not(.creq){font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.csl .cslr .num{font-size:15px}.csl .cslp .lnk{font-size:15px}
+.csl.fin .cslh,.csl.fin .cslr{grid-template-columns:minmax(210px,1.9fr) minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.95fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.7fr) 96px;gap:18px;padding-left:20px;padding-right:20px}.csl.fin .cslr>:last-child{justify-self:end;font-size:14px}
+.csth{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:6px 0;margin:-6px 0;font:inherit;color:inherit;cursor:pointer;justify-self:start}.csth:hover{color:var(--ink)}.csth svg{opacity:0;transition:opacity .15s}.csth:hover svg{opacity:.5}.csth[aria-pressed=true]{color:var(--ink);font-weight:500}.csth[aria-pressed=true] svg{opacity:1}
+.cpvd{display:inline-flex;align-items:center;gap:8px}.cpvd i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}.cpvd i.b-great{color:#1f9d55;background:#1f9d55}.cpvd i.b-good{color:#d9a514;background:#d9a514}.cpvd i.b-stretch,.cpvd i.b-out{color:#e4572e;background:#e4572e}
+@container(max-width:980px){.csl.fin .cslh,.csl.fin .cslr{grid-template-columns:minmax(180px,1.7fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.95fr) minmax(0,.8fr) minmax(0,.7fr) 90px;gap:14px}.csl.sel .cslh,.csl.sel .cslr{grid-template-columns:24px minmax(180px,1.7fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.95fr) minmax(0,.8fr) minmax(0,.7fr) 68px;gap:14px}.csl .c-v{display:none}}
+/* budget summary: one number first, the plan second, the bar as a quiet base */
+.bud{margin:30px 0 26px}.budt{display:flex;align-items:flex-end;gap:44px}.budm{flex:1;min-width:0}.budm small,.budx small{display:block;font-size:13.5px;color:var(--mut)}.budm b{font-weight:500;font-size:34px;letter-spacing:-.035em;line-height:1.15;font-variant-numeric:tabular-nums}.budm span{font-size:15px;color:var(--mut);margin-left:10px}.budm span.over{color:#b4471f}
+.budx{padding-left:22px;border-left:1px solid var(--line);min-width:92px}.budx b{display:block;font-weight:500;font-size:20px;letter-spacing:-.02em;margin-top:5px;line-height:1.3;font-variant-numeric:tabular-nums}.budx b i{font-style:normal;font-weight:400;font-size:15px;color:var(--mut);letter-spacing:0}
+.budb{position:relative;height:6px;border-radius:6px;background:#eef0f3;margin-top:20px;overflow:hidden}.budb i{position:absolute;top:0;bottom:0;transition:left .5s var(--out),width .5s var(--out)}.budb .in{left:0;background:#24467a}.budb .xs{background:#ea8a6a;box-shadow:-2px 0 0 #fff}
+@media(max-width:860px){.budt{flex-wrap:wrap;gap:18px}.budm{flex-basis:100%}.csl.sel .cslr{grid-template-columns:24px 1fr auto}.csl.sel .cslr>span,.csl.sel .c-v{display:none}}
+.cslk{gap:2px}
+/* save panel: stays beside the page, never blocks it */
+.slp{position:fixed;right:12px;top:12px;bottom:12px;width:372px;z-index:78;display:flex;flex-direction:column;border-radius:26px;background:#fff;border:1px solid #0a1b3112;box-shadow:var(--sh3);transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .45s var(--out),visibility 0s .45s}
+.slp.show{transform:none;visibility:visible;transition:transform .45s var(--out)}
+.main{transition:padding-right .45s var(--out)}@media(min-width:1180px){.app.slpo .main{padding-right:384px}}
+.slph{display:flex;align-items:flex-start;gap:12px;padding:20px 16px 16px 20px}.slph .f{display:flex;flex:none}.slph .f img{width:48px;height:60px;border-radius:12px;border:2px solid #fff;object-fit:cover;object-position:center 25%;margin-right:-22px}.slph .f img:last-child{margin-right:4px}.slph div.t{flex:1;min-width:0;padding-top:6px}.slph h2{font-size:18px;font-weight:500;letter-spacing:-.02em;margin:0;line-height:1.25}.slph small{font-size:13.5px;color:var(--mut)}
+.slpb{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 12px}.slpb h3{font-size:13.5px;font-weight:400;color:var(--mut);margin:14px 8px 6px}
+.slr{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;border-radius:14px;padding:8px;text-align:left;font:inherit;color:inherit;cursor:pointer}.slr:hover{background:var(--soft)}.slr .th{width:44px;height:44px;border-radius:11px;object-fit:cover;object-position:center 25%;flex:none;background:var(--soft);display:grid;place-items:center;color:var(--mut)}.slr .n{flex:1;min-width:0}.slr b{display:block;font-weight:500;font-size:15px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.slr small{font-size:13px;color:var(--mut)}
+.slr .cbx{flex:none}.slr[aria-checked=true] .cbx{background:#0a1b31;border-color:#0a1b31;color:#fff}
+.slnew{display:flex;gap:8px;padding:8px}.slnew input{flex:1;min-width:0;height:42px;border:1px solid var(--line);border-radius:12px;padding:0 13px;font:inherit;font-size:14.5px}.slnew .btn{height:42px}
+.slin{margin:18px 0 12px;padding:14px;border-radius:18px;background:var(--soft)}.slin h3{margin:0 0 10px;color:var(--ink);font-size:14.5px}.slin .g{display:flex;flex-wrap:wrap;gap:6px}.slin .g img{width:46px;height:58px;border-radius:11px;object-fit:cover;object-position:center 25%}.slin .g img.new{box-shadow:0 0 0 2px var(--soft),0 0 0 4px #3f78c4}.slin p{font-size:13.5px;color:#4b5563;margin:12px 0 0;line-height:1.45}
+.slpf{display:flex;gap:8px;padding:14px 16px 16px;border-top:1px solid var(--line2)}.slpf .btn{flex:1;height:44px}
+/* shortlists page */
+.slh1{display:flex;align-items:flex-end;gap:14px}.slh1 h1{font-size:34px;font-weight:500;letter-spacing:-.03em;margin:0;line-height:1.15}.slh1 h1 input{font:inherit;letter-spacing:inherit;color:inherit;border:0;border-bottom:2px solid var(--ink);background:none;padding:0;width:12em;max-width:100%;outline:none}.slh1 p{margin:8px 0 0;font-size:15px;color:var(--mut)}.slh1 .sp{flex:1}
+.slsec{margin-top:40px}.slsec h2{font-size:21px;font-weight:500;letter-spacing:-.02em;margin:0 0 16px}
+.slg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.slc{position:relative;animation:up .45s var(--out) both}.slc .op{display:block;width:100%;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.slm{display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:1fr 1fr;gap:4px;height:230px;border-radius:22px;overflow:hidden;background:var(--soft)}.slm img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 25%;display:block}.slm img:first-child{grid-row:1/3}.slm i{background:#ececec}.slm .e{grid-area:1/1/3/3;display:grid;place-items:center;color:var(--mut)}
+.slc .op b{display:block;font-weight:500;font-size:17px;letter-spacing:-.02em;margin-top:13px}.slc .op small{display:block;font-size:14px;color:var(--mut);margin-top:2px}.slc .btn{margin-top:12px;height:38px;border-radius:11px}.slc .cst{position:absolute;left:12px;top:12px;background:#fff}
+.slai{display:flex;align-items:center;gap:16px;margin:26px 0 0;padding:18px 20px;border-radius:22px;background:#f4f1fb}.slai .orbw{width:46px;height:46px;flex:none}.slai div{flex:1;min-width:0}.slai b{display:block;font-weight:500;font-size:17px;letter-spacing:-.02em}.slai small{font-size:14.5px;color:#4b5563}
+.slgr{margin-top:28px}.slgr>div:first-child{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}.slgr h3{font-size:18px;font-weight:500;letter-spacing:-.02em;margin:0}.slgr>div:first-child span{font-size:14px;color:var(--mut)}.slgr>div:first-child .lnk{margin-left:auto}
+.slcards{display:grid;grid-template-columns:repeat(auto-fill,209px);gap:20px;justify-content:space-between}
+.slgs{display:flex;flex-wrap:wrap;column-gap:20px}.slgs .slgr{max-width:100%}.slgs .slcards{display:flex;flex-wrap:wrap}.slgs .ccard{width:209px}
+.ccard .cbx{position:absolute;left:10px;top:10px;z-index:2;width:28px;height:28px;border-radius:9px;border-color:transparent;background:#ffffffe6}.ccard .cbx[aria-pressed=true]{background:#0a1b31}.ccard.on{box-shadow:0 0 0 2px var(--ink);border-color:transparent}
+.cid{border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;animation:up .4s var(--out) both}.cid .f{display:flex;margin-bottom:14px}.cid .f img{width:46px;height:58px;border-radius:12px;border:2px solid #fff;object-fit:cover;object-position:center 25%;margin-right:-10px}.cid b{display:block;font-weight:500;font-size:17px;letter-spacing:-.02em}.cid p{font-size:14.5px;line-height:1.5;color:#4b5563;margin:4px 0 14px}.cid .snm{gap:18px;flex-wrap:wrap;margin-bottom:14px}.cid .snm .num{font-size:16px}.cid .btn{width:100%;height:42px}
+.idload{display:grid;justify-items:center;gap:16px;padding:110px 0}.idload .orbw{width:92px;height:92px}
+@media(max-width:860px){.slp{left:12px;width:auto}.cptb{gap:20px;overflow-x:auto}.scw{grid-template-columns:1fr}.srg{grid-template-columns:1fr}.slai{flex-wrap:wrap}.slh1{flex-wrap:wrap}}
+.side:not(:hover):not(.pin):not(:has(:focus-visible)) .cnt{left:23px}
+.cwb h2+.cwnote{margin-top:12px}
 </style>
 </head>
 <body>
@@ -990,9 +1130,10 @@ body.tmintro #brandB .orbw,body.tmintro #hxBar .sxorbw{opacity:0}
   <div class="logo"><span class="lmark" aria-label="tist">tist</span><button class="pinb" id="pinB" aria-label="Keep menu open" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16"/><path class="pa" d="m13.5 10 2 2-2 2"/></svg></button></div>
   <button class="bsw" id="brandB" aria-expanded="false"><span class="orbw sm" aria-hidden="true"><span class="orb busy" id="miniOrb"><i></i><i></i><i></i><i></i></span></span><span class="n" id="bName">SUGAR Cosmetics</span><span data-i="updown" data-s="16"></span></button>
   <button class="nv on" data-v="home" data-i="home" data-s="18">Home</button>
+  <button class="nv" data-v="brand" data-i="petal" data-s="18">Your brand</button>
   <button class="nv" data-v="search" data-i="search" data-s="18">Search</button>
   <button class="nv" data-v="campaigns" data-i="grid" data-s="18">Campaigns</button>
-  <button class="nv" data-soon="Shortlist" data-i="star" data-s="18">Shortlist<span class="sp"></span><span class="cnt" id="slCnt"></span></button>
+  <button class="nv" data-v="shortlists" data-i="star" data-s="18">Shortlists<span class="sp"></span><span class="cnt" id="slCnt"></span></button>
   <button class="nv" id="msgB" data-i="msg" data-s="18">Messages</button>
   <button class="nv" data-soon="Wallet" data-i="wallet" data-s="18">Wallet</button>
   <div class="xp"><div class="sl"><span>Saved searches</span></div>
@@ -1070,6 +1211,9 @@ body.tmintro #brandB .orbw,body.tmintro #hxBar .sxorbw{opacity:0}
    </section>
    </div>
   </div>
+
+  <!-- YOUR BRAND -->
+  <div class="page view vb" id="vBrand"></div>
 
   <!-- SEARCH TAB -->
   <div class="page view sx empty" id="vSearch">
@@ -1166,6 +1310,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait=ms=>new Promise(r=>setTimeout(r,reduced?Math.min(ms,40):ms));
 const IC={
+petal:'<path d="M12 12c-3-2.2-3.6-6 0-9 3.600 3 3 6.800 0 9zM12 12c2.200-3 6-3.600 9 0-3 3.600-6.800 3-9 0zM12 12c3 2.200 3.600 6 0 9-3.600-3-3-6.800 0-9zM12 12c-2.200 3-6 3.600-9 0 3-3.600 6.800-3 9 0z"/>',
 play:'<path d="M8 5.5v13l10-6.5z"/>',
 trash:'<path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
 home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -1230,7 +1375,7 @@ const QUICK=[["spark","Soft-spoken skincare","Soft-spoken skincare creators in M
 const PH=["Describe a creator, a vibe or a city…","Makeup creators in Mumbai who do bold lip looks…","GRWM Reels with bright, true-to-shade light…","Hindi-speaking beauty creators, 10K–50K…"];
 const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":""+n;
 const img=k=>`img/${k}.jpg`;
-let learned=false,shortlist=new Set(),saved=[],recent=[],campaigns=[],recTab=0;
+let learned=false,LISTS=[{id:"fav",name:"Favourites",ks:["shreya","tanvi","riya"]},{id:"wed",name:"Wedding season",ks:["kavya","meera","anika","rhea","toner","suncream"]},{id:"every",name:"Everyday creators",ks:["avni","eyemask","matcha1","matcha3","phones2"]}],shortlist={has:k=>LISTS.some(l=>l.ks.includes(k)),get size(){return new Set(LISTS.flatMap(l=>l.ks)).size}},saved=[],recent=[],campaigns=[],recTab=0;
 
 let tt;function toast(t,i="check"){const el=$("#toast");el.innerHTML=ic(i,16)+`<span>${t}</span>`;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2600)}
 const hr=new Date().getHours();$("#greet").textContent=(hr<12?"Good morning":hr<17?"Good afternoon":"Good evening")+", Dhruvi";
@@ -1254,10 +1399,10 @@ function countTo(el,to,dur=600,f=x=>Math.round(x).toLocaleString("en-IN")){const
 
 /* ---------- views ---------- */
 let view="home";
-function show(v){view=v;const VID={home:"vHome",search:"vSearch",campaigns:"vCamps",campaign:"vCamp"};$$(".view").forEach(x=>x.classList.toggle("on",x.id===VID[v]));$$(".nv[data-v]").forEach(n=>n.classList.toggle("on",n.dataset.v===(v==="campaign"?"campaigns":v)));
- if(v==="home")$("#crumb").innerHTML="<b>Home</b>";else if(v==="campaigns"){$("#crumb").innerHTML="<b>Campaigns</b>";renderCamps()}else if(v==="search")sxCrumb();scrollTo({top:0});$("#side").classList.remove("open")}
+function show(v){const VID={home:"vHome",brand:"vBrand",search:"vSearch",campaigns:"vCamps",campaign:"vCamp",shortlists:"vShort"};if(v!==view)closeSave();view=v;$$(".view").forEach(x=>x.classList.toggle("on",x.id===VID[v]));$$(".nv[data-v]").forEach(n=>n.classList.toggle("on",n.dataset.v===(v==="campaign"?"campaigns":v)));
+ if(v==="home")$("#crumb").innerHTML="<b>Home</b>";else if(v==="brand"){$("#crumb").innerHTML="<b>Your brand</b>";window.__brand&&window.__brand()}else if(v==="campaigns"){$("#crumb").innerHTML="<b>Campaigns</b>";renderCamps()}else if(v==="shortlists"){renderLists()}else if(v==="search")sxCrumb();scrollTo({top:0});$("#side").classList.remove("open")}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-$$(".nv[data-v]").forEach(n=>n.onclick=()=>{if(n.dataset.v==="search"){closePops();if(sx.mode==="empty")sxRenderEmpty();show("search");if(sx.mode==="empty")setTimeout(()=>sxEl("sxq").focus(),80)}else show(n.dataset.v)});
+$$(".nv[data-v]").forEach(n=>n.onclick=()=>{if(n.dataset.v==="search"){closePops();if(sx.mode==="empty")sxRenderEmpty();show("search");if(sx.mode==="empty")setTimeout(()=>sxEl("sxq").focus(),80)}else{if(n.dataset.v==="shortlists"){slCur=null;slEdit=false}show(n.dataset.v)}});
 $$("[data-soon]").forEach(b=>b.onclick=()=>toast(`${b.dataset.soon} is its own screen, outside this prototype`,"eye"));
 $("#replayB").onclick=()=>window.__tistIntro&&window.__tistIntro();
 $$(".side .nv").forEach(b=>{[...b.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const sp=document.createElement("span");sp.className="lb";sp.textContent=n.textContent;b.replaceChild(sp,n)}})});
@@ -1298,9 +1443,8 @@ function renderRec(){const r=$("#rec");r.className=recView==="cards"?"cgrid":"re
  const sp=r.querySelector(".spot");sp.querySelector(".sp-pic").onclick=()=>openCreator(top);sp.querySelector("[data-a=add]").onclick=()=>openCampaign({creator:top});sp.querySelector("[data-a=star]").onclick=e=>toggleStar(top,e.currentTarget);
  wireRows(r);countTo($("#bf"),c.fit,700,x=>Math.round(x)+"%")}
 function wireRows(root){root.querySelectorAll(".cr,.tr,.ccard").forEach(row=>{const k=row.dataset.k;row.onclick=e=>{const a=e.target.closest("[data-a]");if(a){e.stopPropagation();a.dataset.a==="star"?toggleStar(k,a):openCampaign({creator:k});return}openCreator(k)};row.onkeydown=e=>{if(e.key==="Enter")openCreator(k)}})}
-function toggleStar(k,btn){const on=!shortlist.has(k);on?shortlist.add(k):shortlist.delete(k);
- $$(`[data-k="${k}"] [data-a=star]`).concat(btn?[btn]:[]).forEach(b=>{b.setAttribute("aria-pressed",on);b.classList.remove("pop");b.offsetWidth;b.classList.add("pop")});
- const c=$("#slCnt");c.textContent=shortlist.size||"";c.classList.remove("bump");c.offsetWidth;c.classList.add("bump");toast(on?`${C[k].name} is on your shortlist`:"Removed from your shortlist",on?"star":"x")}
+/* star: a new like goes to Favourites; the panel lets them move it anywhere. A starred creator reopens the panel */
+function toggleStar(k){let at="";if(!shortlist.has(k)){LISTS[0].ks.push(k);at="l:"+LISTS[0].id}else at="l:"+LISTS.find(l=>l.ks.includes(k)).id;syncStars();$$(`[data-k="${k}"] [data-a=star]`).forEach(b=>{b.classList.remove("pop");b.offsetWidth;b.classList.add("pop")});openSave([k],at)}
 $("#recAll").onclick=()=>goSearch("Makeup and skincare creators");
 
 /* ---------- first-campaign card ---------- */
@@ -1725,7 +1869,7 @@ function sxPopSort(btn){sxOpen(btn,`<div class="pkl">${Object.entries(SORTS).map
  sxp.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sx.sort=b.dataset.s;sxClose();sxApply({keep:true})})}
 function sxPopCamp(k,btn){sxOpen(btn,`<h3>Add ${esc(C[k].name.split(" ")[0])} to a campaign</h3><div class="pkl">${CAMPS.map((c,i)=>`<button class="pko row" data-i="${i}"><span class="cdot"></span><span style="flex:1;min-width:0"><b>${esc(c.name)}</b><small>${CSTAT[c.status]} · ${c.sl.size} in shortlist</small></span>${c.sl.has(k)?ic("check",15):""}</button>`).join("")}<button class="pko row new" data-new="1">${ic("plus",15)}<b>New campaign</b></button></div>`,290);
  sxp.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const c=CAMPS[+b.dataset.i];if(!c.sl.has(k)){c.sl.set(k,{state:"none",req:false});if(c.status==="finding"||c.status==="draft")c.status="short"}sx.added[k]=[...(sx.added[k]||[]),c.name];sxClose();
-  $$(`[data-k="${k}"] [data-a=add]`).forEach(x=>{x.innerHTML=ic("check",15)});toast(`Added to ${c.name} · Shortlist R1`,"check");if(view==="campaign"&&CUR===c)renderCamp()});
+  $$(`[data-k="${k}"] [data-a=add]`).forEach(x=>{x.innerHTML=ic("check",15)});if(view==="campaign"&&CUR===c)renderCamp();openSave([k],"c:"+c.id)});
  sxp.querySelector("[data-new]").onclick=()=>{sxClose();openCampaign({creator:k})}}
 sxEl("sxq").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const v=sxEl("sxq").value.trim();v?goSearch(v,null,sx.mode==="results"):sxEl("sxq").focus()}});
 sxEl("sxq").addEventListener("input",sxHas);
@@ -1819,7 +1963,7 @@ function cpRender(first){const k=cpList[cpI],P=prof(k),c=P.c,first1=c.name.split
   <section class="cpc cpwork"><h3>How do you want to work with ${first1}?</h3><p class="mut">Pick a format. We estimate the cost from similar creators.</p>
    <div class="cpfm">${FORMATS.map(([id,t,d])=>`<button data-f="${id}" aria-pressed="${cpFmt===id}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
    <div class="cpest" id="cpEst"></div>
-   <div class="cpfoot"><button class="btn pri" data-a="req">Request rate &amp; availability</button><button class="btn o" data-a="star2">${sl?"Remove from shortlist":"Add to shortlist"}</button></div></section>
+   <div class="cpfoot"><button class="btn pri" data-a="req">Request rate &amp; availability</button><button class="btn o" data-a="star2">${sl?"Change shortlist":"Add to shortlist"}</button></div></section>
  </div>`;
  const est=()=>{$("#cpEst").innerHTML=cpEst(P).map(([l,v,s])=>`<div><span class="cplab">${l}</span><span class="num">${v}</span><small>${s}</small></div>`).join("")};est();
  $$("#cpBody .cpfm button").forEach(b=>b.onclick=()=>{cpFmt=b.dataset.f;$$("#cpBody .cpfm button").forEach(x=>x.setAttribute("aria-pressed",x===b));est()});
@@ -2053,7 +2197,7 @@ function campMatch(cp){const want=new Set(MIXT.filter(t=>cp.mix[t]));
  return L.sort((a,b)=>b.s-a.s)}
 function buildSets(cp,M0,raw){const M=M0.filter(m=>m.r.cpv<=cp.maxCPV);const by={};M.forEach(m=>{(by[tierOf(C[m.k])]=by[tierOf(C[m.k])]||[]).push(m)});
  const near=t=>[t];
- const strat=[["fit","Best brand fit","Closest to your brief and tone",(a,b)=>b.s-a.s],["cpv","Lowest CPV","Most views for the money",(a,b)=>a.r.cpv-b.r.cpv],["reach","Biggest reach","The most people, still in budget",(a,b)=>b.r.views-a.r.views]];
+ const strat=[["fit","Best brand fit","Closest to your brief and tone",(a,b)=>b.s-a.s],["cpv","Lowest CPV","Most views for the money",(a,b)=>a.r.cpv-b.r.cpv],["reach","Biggest reach","The most people, still in budget",(a,b)=>b.r.views-a.r.views],["er","Most engaged","Followers who reply, save and share",(a,b)=>C[b.k].er-C[a.k].er]];
  return strat.map(([id,t,d,cmp])=>{const used=new Set(),pick=[];
   MIXT.forEach(tier=>{let need=cp.mix[tier];for(const tt of near(tier)){if(!need)break;(by[tt]||[]).slice().sort(cmp).forEach(m=>{if(need&&!used.has(m.k)){used.add(m.k);pick.push(m);need--}})}});
   let cost=pick.reduce((a,m)=>a+m.r.pkg,0);
@@ -2063,7 +2207,10 @@ function buildSets(cp,M0,raw){const M=M0.filter(m=>m.r.cpv<=cp.maxCPV);const by=
   const views=pick.reduce((a,m)=>a+m.r.views,0);return{id,t,d,pick,cost,views,cpv:views?cost/views:0,fits:cost<=cp.budget}})}
 /* sample campaign so the list isn't empty */
 const CAMPS=[newCamp({id:"diwali",name:"Diwali glam edit",product:"Festive lip & eye kit",goal:"aware",status:"short",cats:new Set(["Beauty›Makeup","Weddings›Bridal"]),tones:new Set(["Premium & luxe","Desi & rooted"]),locs:new Set(["Mumbai","Chennai"]),aGender:"women",ages:new Set(["25–34"]),mix:{Nano:0,Micro:3,"Mid-tier":1,Macro:1,Mega:0},budget:900000,maxCPV:1.5,start:"2027-01-20",end:"2027-02-05",file:"SUGAR_Diwali_brief.pdf",brief:"Festive glam that feels rich, not loud. Show the kit on the vanity, then the full look.",created:Date.now()-864e5*3})];
-[["kavya","keep"],["anika","keep"],["meera","keep"],["rhea","none"],["toner","drop"],["riya","none"]].forEach(([k,s])=>CAMPS[0].sl.set(k,{state:s,req:false}));
+[["kavya","keep"],["anika","keep"],["meera","keep"],["rhea","none"],["toner","none"],["riya","none"]].forEach(([k,s])=>CAMPS[0].sl.set(k,{state:s,req:false}));
+/* two bigger sample campaigns, to show sets of 10 and 15 */
+CAMPS.push(newCamp({id:"matte",name:"Matte lipstick launch",product:"Matte lipstick",goal:"launch",status:"finding",aGender:"women",ages:new Set(["18–24"]),mix:{Nano:0,Micro:6,"Mid-tier":3,Macro:1,Mega:0},budget:1800000,maxCPV:1.5,start:"2027-02-08",end:"2027-02-22",created:Date.now()-864e5*5}),
+ newCamp({id:"kajal",name:"Everyday kajal push",product:"Kajal",goal:"aware",status:"finding",aGender:"women",ages:new Set(["18–24"]),mix:{Nano:0,Micro:9,"Mid-tier":4,Macro:2,Mega:0},budget:3000000,maxCPV:1.5,start:"2027-03-01",end:"2027-03-20",created:Date.now()-864e5*6}));
 let CW=null,cwStep=0,cwFrom="";
 /* ---------- wizard ---------- */
 const cw=document.createElement("div");cw.className="cw";cw.id="cw";cw.setAttribute("role","dialog");cw.setAttribute("aria-modal","true");cw.setAttribute("aria-label","New campaign");
@@ -2073,7 +2220,7 @@ const cwEl=id=>document.getElementById(id);
 function openCampaign(p={}){closePops();closeDrawer&&closeDrawer();if(typeof closeCreator==="function")closeCreator();
  CW=newCamp({name:p.name||"",goal:p.goal||"launch",brief:p.ref?`Inspired by ${p.ref}'s campaign.`:""});
  if(p.creator)CW.sl.set(p.creator,{state:"keep",req:false});if(p.niches)p.niches.forEach(n=>{const hit=CATSUGG.find(x=>x.endsWith("›"+n));hit&&CW.cats.add(hit)});
- cwFrom=p.ref||"";cwStep=-1;cw.classList.add("show");ov(true);cwPaint(0)}
+ cwFrom=p.ref||"";cwStep=p.skip?0:-1;cw.classList.add("show");ov(true);cwPaint(0)}
 function closeCW(){cw.classList.remove("show");ov(false);cwGL&&cwGL.destroy();cwGL=null}
 /* cost-per-view slider: 0.8–1.5 gets three quarters of the track, 1.5–3 the last quarter */
 const cpvPos=v=>v<=1.5?Math.round((Math.max(.8,v)-.8)/.7*75):Math.round(75+(Math.min(3,v)-1.5)/1.5*25);
@@ -2086,7 +2233,7 @@ const goalLabel=cp=>(CGOALS.find(x=>x[0]===cp.goal)||[0,cp.goal])[1];
 function cwPaint(dir){const b=cwEl("cwB"),i=cwStep,cls=`pane ${dir<0?"back":""}`,N=STEPS.length;
  cwEl("cwLab").textContent=i<0?"New campaign":i<N?`New campaign · ${STEPS[i]}`:"";cwEl("cwProg").style.visibility=i>=0&&i<N?"visible":"hidden";
  [...cwEl("cwProg").children].forEach((x,j)=>x.firstChild.style.width=j<=i?"100%":"0");
- cwEl("cwF").style.display=i>=0&&i<N?"flex":"none";cwEl("cwNext").textContent=i===N-1?(CAMPS.includes(CW)?"Update results":"Find creators"):"Continue";cwEl("cwNext").className=i===N-1?"btn pri":"btn";
+ cwEl("cwF").style.display=i>=0&&i<N?"flex":"none";cwEl("cwNext").textContent=i===N-1?(CAMPS.includes(CW)?"Update results":CW.fromList?"Create campaign":"Find creators"):"Continue";cwEl("cwNext").className=i===N-1?"btn pri":"btn";
  const tag=f=>"";
  if(i<0)b.innerHTML=`<div class="${cls}"><div class="cwhero"><span class="cwgl" id="cwHeroOrb"><span class="orb"></span></span><h2>Start a campaign</h2></div><p class="cwp">Drop in the brief you'd send an agency. TIST fills the steps, you check them.</p>
   <label class="cwdrop" id="cwDrop" tabindex="0">${ic("upload",20)}<b>Drop the brief PDF</b><small>or paste the brief email below</small><input type="file" accept=".pdf,.doc,.docx,.txt" hidden id="cwFile"></label>
@@ -2112,7 +2259,7 @@ function cwPaint(dir){const b=cwEl("cwB"),i=cwStep,cls=`pane ${dir<0?"back":""}`
   <div class="fld"><label class="lab" for="cwCpvR">Highest cost per view</label><div class="cwcpvw"><span class="num" id="cwCpvV"></span><div class="cwcpv"><input type="range" id="cwCpvR" min="0" max="100" step="1" value="${cpvPos(CW.maxCPV)}" aria-label="Highest cost per view"><div class="cwcb">${[.8,1,1.2,1.5,3].map(v=>`<span style="left:${cpvPos(v)}%">₹${v.toFixed(2)}</span>`).join("")}</div></div></div><small class="cwhint">Most brands pay ₹0.90–₹1.50 per view. Above ₹1.50 is a stretch for names you love.</small></div>
   <div class="fld"><span class="lab">Content goes live</span><div class="cwdates"><input type="date" class="inp" id="cwS" value="${CW.start}" aria-label="Start"><span>to</span><input type="date" class="inp" id="cwE" value="${CW.end}" aria-label="End"></div></div>
   <div class="cwplan" id="cwPlan"></div></div>`;
- if(i===5)b.innerHTML=`<div class="${cls}"><h2>Check and find creators</h2><div class="cwrev">
+ if(i===5)b.innerHTML=`<div class="${cls}"><h2>${CW.fromList?"Check the brief":"Check and find creators"}</h2>${CW.fromList?`<div class="cwnote">${ic("spark",14)}itra filled this from ${esc(CW.fromList)}. Change anything that's off.</div>`:""}<div class="cwrev">
   ${[[0,"Basics",`${esc(CW.name)}`,`${esc(CW.product||"No product named")} · ${esc(goalLabel(CW))}`],[1,"Creator mix",mixLabel(CW),CW.fill?"More if the budget allows":"Exactly this mix"],[2,"Who they are",[[...CW.cats].map(catLabel).join(", "),[...CW.tones].join(", ")].filter(Boolean).join(" · ")||"Any category",[[...CW.locs].join(", "),CW.aGender==="women"?"mostly women":CW.aGender==="men"?"mostly men":"",[...CW.ages].join(", ")].filter(Boolean).join(" · ")||"Anywhere, any audience"],[3,"Deliverables",delivLabel(CW),CW.collab?"Collab post":"No collab post"],[4,"Budget & dates",`${inrS(CW.budget)} · CPV up to ₹${CW.maxCPV}`,whenLabel(CW)]].map(([st,l,a,d])=>`<div class="cwri"><span class="lab">${l}</span><b>${a}</b><small>${d}</small><button class="lnk" data-go="${st}">Edit</button></div>`).join("")}</div>
   ${CW.sl.size?`<p class="cwhint">${ic("check",13)}${[...CW.sl.keys()].map(k=>C[k].name).join(", ")} will start in your shortlist.</p>`:""}</div>`;
  paint(b);cwWire(i);cwCheck();if(i<0)glMount(cwEl("cwHeroOrb"),11);else{cwGL&&cwGL.destroy();cwGL=null}}
@@ -2190,7 +2337,7 @@ async function cwRead(file,text){const b=cwEl("cwB");cwStep=-2;cwEl("cwProg").st
 async function cwCreate(){const cp=CW;const b=cwEl("cwB");cwStep=9;cwEl("cwProg").style.visibility="hidden";cwEl("cwF").style.display="none";cwEl("cwLab").textContent="";
  b.innerHTML=`<div class="made pane"><div class="cwarc" id="cwMOrb"><svg viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient id="cwRg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7fbe" stop-opacity="0"/><stop offset="1" stop-color="#4f7fbe"/></linearGradient></defs><g class="cwr1"><circle cx="90" cy="90" r="82" fill="none" stroke="#c9d3df" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 7.6"/></g><g class="cwr2"><circle cx="90" cy="90" r="82" fill="none" stroke="url(#cwRg)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0.1 7.6 0.1 7.6 0.1 7.6 0.1 7.6 0.1 7.6 0.1 7.6 0.1 470"/></g></svg><span class="orb busy"></span></div><span class="shim" id="cwStat">Matching creators to ${esc(cp.name)}…</span></div>`;glMount(cwEl("cwMOrb"),5,"thinking");
  await wait(1000);cwEl("cwStat").textContent=`Building sets of ${mixLabel(cp)} in ${inrS(cp.budget)}…`;await wait(1100);
- const isNew=!CAMPS.includes(cp);if(isNew){cp.status=cp.sl.size?"short":"finding";cp.created=Date.now();CAMPS.unshift(cp)}closeCW();openCamp(cp.id,"sug",true);toast(isNew?`${cp.name} is ready. Shortlist from the results`:"Brief updated. Results re-ranked","check")}
+ const isNew=!CAMPS.includes(cp);if(isNew){cp.status=cp.sl.size?"short":"finding";cp.created=Date.now();CAMPS.unshift(cp)}closeCW();openCamp(cp.id,cp.fromList?"short":"sug",true);toast(isNew?cp.fromList?`${cp.name} is ready, with your creators in the shortlist`:`${cp.name} is ready. Shortlist from the results`:"Brief updated. Results re-ranked","check")}
 cwEl("cwNext").onclick=()=>{if(cwStep===STEPS.length-1){cwCreate();return}cwStep++;cwPaint(1)};
 cwEl("cwBack").onclick=()=>{cwStep--;cwPaint(-1)};
 cwEl("cwX").onclick=closeCW;
@@ -2202,17 +2349,13 @@ document.getElementById("vSearch").after(vC,vW);
 let CUR=null,ctab="results",cres="sets",csort="fit",ctier="";
 function renderCamps(){vC.innerHTML=`<div class="clh"><div><h1>Campaigns</h1><p class="mut">${CAMPS.length} campaign${CAMPS.length>1?"s":""} · from brief to shortlist</p></div><span class="sp"></span><button class="btn pri" id="clNew">${ic("plus",16)}New campaign</button></div>
  <div class="cll">${CAMPS.map((c,i)=>{const kept=[...c.sl.values()].filter(x=>x.state==="keep").length;return`<button class="clr" data-id="${c.id}" style="animation-delay:${i*50}ms"><span class="clav">${[...c.sl.keys()].slice(0,4).map(k=>`<img src="${img(k)}" alt="">`).join("")||`<i>${ic("users",18)}</i>`}</span>
-  <span class="clt"><b>${esc(c.name)}</b><small>${esc(c.product||"")}</small></span><span class="clm"><span>${inrS(c.budget)}</span><small>Budget</small></span><span class="clm"><span>${mixLabel(c)}</span><small>Creator mix</small></span><span class="clm"><span>${c.sl.size} · ${kept} kept</span><small>Shortlist R1</small></span><span class="clm"><span>${whenLabel(c)}</span><small>Goes live</small></span><span class="cst s-${c.status}">${CSTAT[c.status]}</span></button>`}).join("")}</div>`;
+  <span class="clt"><b>${esc(c.name)}</b><small>${esc(c.product||"")}</small></span><span class="clm"><span>${inrS(c.budget)}</span><small>Budget</small></span><span class="clm"><span>${mixLabel(c)}</span><small>Creator mix</small></span><span class="clm"><span>${c.sl.size} · ${kept} kept</span><small>Shortlist</small></span><span class="clm"><span>${whenLabel(c)}</span><small>Goes live</small></span><span class="cst s-${c.status}">${CSTAT[c.status]}</span></button>`}).join("")}</div>`;
  paint(vC);vC.querySelector("#clNew").onclick=()=>openCampaign({});vC.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>openCamp(b.dataset.id,"sug"))}
-function openCamp(id,tab,fresh){CUR=CAMPS.find(c=>c.id===id);ctab=tab||"results";cres="sets";csort="fit";ctier="";show("campaign");renderCamp(fresh)}
+function openCamp(id,tab,fresh){shBy="niche";CUR=CAMPS.find(c=>c.id===id);ctab=tab||"results";cres="sets";csort="fit";ctier="";show("campaign");renderCamp(fresh)}
 function slCost(cp,state){return[...cp.sl].filter(([k,x])=>!state||x.state===state).reduce((a,[k])=>a+rate(k,cp).pkg,0)}
-function meterHTML(cp){const live=[...cp.sl].filter(([k,x])=>x.state!=="drop"),cost=live.reduce((a,[k])=>a+rate(k,cp).pkg,0),B=cp.budget,over=Math.max(0,cost-B),max=Math.max(B*1.18,cost*1.02);
- const pIn=Math.min(cost,B)/max*100,pOver=over/max*100,pB=B/max*100,tc=t=>live.filter(([k])=>tierOf(C[k])===t).length;
- return`<div class="cmeter"><div class="cmb2"><div class="cmtop"><span><b class="num">${inrS(cost)}</b> shortlisted</span><span class="cmst ${over?"over":""}">${over?`${inrS(over)} over your ${inrS(B)} budget`:`${inrS(B-cost)} left of ${inrS(B)}`}</span></div>
-  <div class="cmbar2"><i class="in" style="width:${pIn}%"></i>${over?`<i class="ovr" style="left:${pIn}%;width:${pOver}%"></i>`:""}<em style="left:${pB}%"></em></div>
-  <div class="cmax2"><span>₹0</span><span class="bl" style="left:${pB}%">Budget ${inrS(B)}</span></div>
-  <small class="cmnote">${over?"That's fine for a shortlist. You'll bring it within budget in the Final shortlist.":"Add a few extra names: shortlists usually run over before the final pick."}</small></div>
-  <div class="cmix">${MIXT.filter(t=>cp.mix[t]||tc(t)).map(t=>{const n=tc(t),m=cp.mix[t];return`<span class="cmc ${m&&n>=m?"ok":""}">${m&&n>=m?ic("check",12):""}${t} <b>${!m?`${n} extra`:n>m?`${m} + ${n-m} extra`:`${n} of ${m}`}</b></span>`}).join("")}</div></div>`}
+function meterHTML(cp,only,label){const live=only||[...cp.sl],cost=live.reduce((a,[k])=>a+rate(k,cp).pkg,0),B=cp.budget,over=Math.max(0,cost-B),max=Math.max(B,cost)||1,tc=t=>live.filter(([k])=>tierOf(C[k])===t).length;
+ return`<div class="bud"><div class="budt"><div class="budm"><small>${label||"Shortlisted so far"}</small><b>${inrS(cost)}</b><span class="${over?"over":""}">${over?`${inrS(over)} over your ${inrS(B)} budget`:`of your ${inrS(B)} budget`}</span></div>${MIXT.filter(t=>cp.mix[t]||tc(t)).map(t=>`<div class="budx"><small>${t}</small><b>${tc(t)}${cp.mix[t]?`<i> of ${cp.mix[t]}</i>`:""}</b></div>`).join("")}</div>
+  <div class="budb"><i class="in" style="width:${Math.min(cost,B)/max*100}%"></i>${over?`<i class="xs" style="left:${B/max*100}%;width:${over/max*100}%"></i>`:""}</div></div>`}
 function rateCard(b,k,cp){const r=rate(k,cp);sxOpen(b,`<h3>${esc(C[k].name)}'s rate card</h3><div class="rcl">${[[`Reel${cp.reels>1?` × ${cp.reels}`:""}`,r.reel*cp.reels],[`Story × ${cp.stories}`,r.story*cp.stories],[`${cp.usage} usage`,r.use]].filter(x=>x[1]).map(([l,v])=>`<div><span>${l}</span><span class="num">${inrS(v)}</span></div>`).join("")}<div class="rs"><span>Bought separately</span><span class="num">${inrS(r.sep)}</span></div><div class="rp"><span>Package</span><span class="num">${inrS(r.pkg)}</span></div></div><p class="pkh">You save ${inrS(r.save)} by booking the package.</p>`,260)}
 /* other mixes worth a look: one big name for several small ones, or the reverse */
 function altMixes(cp,M){const E=M.filter(m=>m.r.cpv<=cp.maxCPV),avg=t=>{const l=E.filter(m=>tierOf(C[m.k])===t);return l.length?l.reduce((a,m)=>a+m.r.pkg,0)/l.length:0};
@@ -2233,12 +2376,115 @@ function setRow(s,i,cp,opt={}){const ORD=["Mega","Macro","Mid-tier","Micro","Nan
   <div class="csp">${groups.map(([t,l])=>`<div class="csg"><div class="csgr">${l.map(m=>`<button class="csa" data-k="${m.k}" title="${esc(C[m.k].name)}"><span class="csim"><img src="${img(m.k)}" alt=""><i class="tz t-${tz(t)}">${t}</i></span><span>${esc(C[m.k].name.split(" ")[0])}</span><small>${fmt(C[m.k].f)} · ₹${m.r.cpv.toFixed(2)}</small></button>`).join("")}</div></div>`).join("")}</div>
   <div class="csn"><div><span class="num">${inrS(s.cost)}</span><small>${s.fits?"Total, in budget":`Total, ${inrS(s.cost-cp.budget)} over`}</small></div><div><span class="num">${fmt(Math.round(s.views))}</span><small>Est. views</small></div><div><span class="num">₹${s.cpv.toFixed(2)}</span><small>Avg CPV <i class="bd b-${bandOf(s.cpv)[0]}">${bandOf(s.cpv)[1]}</i></small></div>
    <button class="btn ${inAll?"o":""} sm" data-set="${opt.id||i}" ${inAll?"disabled":""}>${inAll?`${ic("check",14)}In shortlist`:`${ic("plus",14)}Add all ${s.pick.length}`}</button></div></div>`}
-const moreOpen=new Set();
-function renderCamp(fresh){const cp=CUR;if(!cp){show("campaigns");return}if(ctab==="results")ctab="sug";const M=campMatch(cp),n=cp.sl.size,kept=[...cp.sl].filter(([k,x])=>x.state==="keep");
+/* ---------- shortlists: likes, lists, campaign shortlists ---------- */
+const nicheOf=c=>{const a=c.cx||[];if(!a.length)return"Other";const[t,s]=a[0].split("›");return t==="Beauty"?(a.includes("Beauty›Makeup")?"Makeup":s):t};
+const GROUPS=[["niche","Niche"],["size","Size"],["city","City"]];
+function groupKs(ks,by){const m=new Map();ks.forEach(k=>{const c=C[k],g=by==="size"?tierOf(c):by==="city"?c.city:nicheOf(c);m.has(g)?m.get(g).push(k):m.set(g,[k])});const a=[...m];return by==="size"?a.sort((x,y)=>MIXT.indexOf(y[0])-MIXT.indexOf(x[0])):a.sort((x,y)=>y[1].length-x[1].length)}
+const segHTML=(id,cur)=>`<div class="seg" id="${id}" role="group" aria-label="Group by">${GROUPS.map(([v,l])=>`<button data-g="${v}" aria-pressed="${cur===v}">${l}</button>`).join("")}</div>`;
+const petal=busy=>`<span class="orbw" aria-hidden="true"><span class="orb ${busy?"busy":""}"><i></i><i></i><i></i><i></i></span></span>`;
+const nC=n=>`${n} creator${n===1?"":"s"}`;
+/* a place creators can go: a campaign's shortlist or one of the brand's own lists */
+const dC=cp=>({id:"c:"+cp.id,camp:cp,name:()=>cp.name,ks:()=>[...cp.sl.keys()],has:k=>cp.sl.has(k),add:k=>{if(!cp.sl.has(k)){cp.sl.set(k,{state:"none",req:false});if(cp.status==="finding"||cp.status==="draft")cp.status="short"}},rm:k=>{const x=cp.sl.get(k);if(x&&!x.req)cp.sl.delete(k)},open:()=>openCamp(cp.id,"short")});
+const dL=l=>({id:"l:"+l.id,list:l,name:()=>l.name,ks:()=>l.ks,has:k=>l.ks.includes(k),add:k=>{l.ks.includes(k)||l.ks.push(k)},rm:k=>{l.ks=l.ks.filter(x=>x!==k)},open:()=>openList(l.id)});
+const dests=()=>[...CAMPS.filter(c=>c.status!=="wrapped").map(dC),...LISTS.map(dL)];
+const newList=name=>{const l={id:"l"+Date.now().toString(36),name,ks:[]};LISTS.push(l);return l};
+function syncStars(){$$("[data-k] [data-a=star]").forEach(b=>b.setAttribute("aria-pressed",shortlist.has(b.closest("[data-k]").dataset.k)));$("#slCnt").textContent=shortlist.size||""}
+function syncAll(){syncStars();if(view==="campaign"&&CUR&&ctab!=="brief")renderCamp();if(view==="shortlists")renderLists(1);if($("#cpBody")&&cpList&&cpList.length&&$("#cpBody").closest(".show"))cpRender()}
+const slp=document.createElement("aside");slp.className="slp";slp.id="slp";slp.setAttribute("role","dialog");slp.setAttribute("aria-label","Save to a shortlist");document.body.appendChild(slp);
+let SP={ks:[],cur:"",adding:false};
+function closeSave(){slp.classList.remove("show");$(".app").classList.remove("slpo")}
+function openSave(ks,destId){SP={ks:[...ks],cur:destId||"",first:destId||"",adding:false};paintSave();slp.classList.add("show");$(".app").classList.add("slpo")}
+function paintSave(){const D=dests(),inn=D.filter(d=>SP.ks.every(k=>d.has(k)));if(!inn.some(d=>d.id===SP.cur))SP.cur=(inn[0]||{}).id||"";const cur=D.find(d=>d.id===SP.cur),one=SP.ks.length===1;
+ const row=d=>{const ks=d.ks(),on=SP.ks.every(k=>d.has(k)),l=ks[ks.length-1];return`<button class="slr" role="checkbox" aria-checked="${on}" data-d="${d.id}">${l?`<img class="th" src="${img(l)}" alt="">`:`<span class="th">${ic("star",17)}</span>`}<span class="n"><b>${esc(d.name())}</b><small>${nC(ks.length)}</small></span><span class="cbx">${ic("check",13)}</span></button>`};
+ const cs=D.filter(d=>d.camp).sort((a,b)=>(b.id===SP.first)-(a.id===SP.first)),ls=D.filter(d=>d.list);
+ const secC=cs.length?`<h3>Campaigns</h3>${cs.map(row).join("")}`:"",secL=`<h3>Your shortlists</h3>${ls.map(row).join("")}${SP.adding?`<form class="slnew"><input aria-label="Shortlist name" placeholder="Name this shortlist" maxlength="40"><button class="btn">Create</button></form>`:`<button class="slr" id="slN"><span class="th">${ic("plus",17)}</span><span class="n"><b>New shortlist</b></span></button>`}`;
+ let info="";if(cur){const ks=cur.ks(),show=[...SP.ks.filter(k=>cur.has(k)),...ks.filter(k=>!SP.ks.includes(k)).reverse()].slice(0,12);let m="";if(cur.camp){const t=slCost(cur.camp);m=t>cur.camp.budget?`${inrS(t)} in total, over your ${inrS(cur.camp.budget)} budget. That's fine until the final shortlist.`:`${inrS(t)} of your ${inrS(cur.camp.budget)} budget.`}
+  info=`<div class="slin"><h3>In ${esc(cur.name())}</h3><div class="g">${show.map(k=>`<img src="${img(k)}" alt="${C[k].name}" title="${C[k].name}" class="${SP.ks.includes(k)?"new":""}">`).join("")}</div>${m?`<p>${m}</p>`:""}</div>`}
+ const y=slp.querySelector(".slpb")?.scrollTop||0;
+ slp.innerHTML=`<div class="slph"><span class="f">${SP.ks.slice(0,3).map(k=>`<img src="${img(k)}" alt="">`).join("")}</span><div class="t"><h2>${one?esc(C[SP.ks[0]].name):nC(SP.ks.length)}</h2><small>${inn.length?`Saved in ${inn.length===1?esc(inn[0].name()):inn.length+" places"}`:"Pick where to save"}</small></div><button class="x" id="slX" aria-label="Close">${ic("x",18)}</button></div>
+  <div class="slpb">${SP.first.startsWith("l:")?secL+secC:secC+secL}${info}</div><div class="slpf"><button class="btn o" id="slDone">Done</button><button class="btn" id="slOpen" ${cur?"":"disabled"}>Open shortlist</button></div>`;
+ slp.querySelector(".slpb").scrollTop=y;$("#slX").onclick=$("#slDone").onclick=closeSave;$("#slOpen").onclick=()=>{closeSave();if(typeof closeCreator==="function")closeCreator();cur.open()};
+ slp.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=dests().find(x=>x.id===b.dataset.d),on=SP.ks.every(k=>d.has(k));SP.ks.forEach(k=>on?d.rm(k):d.add(k));if(!on)SP.cur=d.id;paintSave();syncAll()});
+ const n=$("#slN");if(n)n.onclick=()=>{SP.adding=true;paintSave();slp.querySelector(".slnew input").focus()};
+ const f=slp.querySelector(".slnew");if(f)f.onsubmit=e=>{e.preventDefault();const v=f.querySelector("input").value.trim();if(!v)return;const l=newList(v);SP.ks.forEach(k=>l.ks.push(k));SP.adding=false;SP.cur="l:"+l.id;paintSave();syncAll()}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&slp.classList.contains("show")){e.stopImmediatePropagation();closeSave()}},true);
+/* suggestion pieces shared by the four layouts */
+const setOpen=new Set();let aiv="draw";const AIV=[["head","Heading only"],["run","Moving stroke"],["draw","Drawn by itra"],["petal","Petal on cards"]];
+const ordered=s=>s.pick.slice().sort((a,b)=>MIXT.indexOf(tierOf(C[b.k]))-MIXT.indexOf(tierOf(C[a.k])));
+const setBtn=(s,cp)=>{const left=s.pick.filter(m=>!cp.sl.has(m.k)).length;return`<button class="btn ${left?"":"o"}" data-set="${s.sid}">${left?`${ic("plus",15)}Add ${left===s.pick.length?"all ":""}${left}${left===s.pick.length?"":" more"}`:`${ic("check",15)}In shortlist`}</button>`};
+const oneBtn=(k,cp)=>{const on=cp.sl.has(k);return`<button class="sma" data-one="${k}" aria-pressed="${on}" aria-label="${on?"Remove":"Add"} ${C[k].name}">${ic(on?"check":"plus",15)}</button>`};
+const tzc=t=>t.toLowerCase().replace(/[^a-z]/g,"");
+/* one template for every set. Photos never change size: what doesn't fit goes behind a "+N" tile that opens the card */
+function setsHTML(S,cp){return`<div class="sps">${S.map((s,i)=>{const g=[],b=bandOf(s.cpv),key=cp.id+s.t;ordered(s).forEach(m=>{const t=tierOf(C[m.k]),l=g[g.length-1];l&&l[0]===t?l[1].push(m):g.push([t,[m]])});
+ return`<article class="spc" style="animation-delay:${i*60}ms;--w:${i*220}ms;--d:-${Math.round((performance.now()+i*1700)%9000)}ms">${aiv==="run"||aiv==="draw"?`<i class="edg" aria-hidden="true"><u></u></i>`:""}${aiv==="draw"?`<svg class="rs" aria-hidden="true"><rect pathLength="1"/></svg>`:""}<div class="spl"><div class="spt">${aiv==="petal"?petal():""}<b>${s.t}</b>${s.alt?`<span class="sdm">Different mix</span>`:""}<span>${s.d}</span></div><div class="spr ${setOpen.has(key)?"open":""}" data-key="${esc(key)}">${g.map(([t,l])=>`<div class="spg" data-n="${l.length}" data-t="${t}"><i class="tz t-${tzc(t)}">${t}</i><div class="spgr">${l.map(m=>{const c=C[m.k];return`<div class="sph"><button class="o" data-open="${m.k}" aria-label="Open ${c.name}, ${t}"><span class="im"><img src="${img(m.k)}" alt=""></span><b>${c.name.split(" ")[0]}</b><small>${fmt(c.f)} · ₹${m.r.cpv.toFixed(2)}</small></button>${oneBtn(m.k,cp)}</div>`}).join("")}</div></div>`).join("")}<button class="spx" hidden></button></div></div>
+  <div class="spm"><div><span class="num">${inrS(s.cost)}</span><small>Total, in budget</small></div><div><span class="num">${fmt(Math.round(s.views))}</span><small>Est. views</small></div><div><span class="num">₹${s.cpv.toFixed(2)}</span><small>Avg CPV</small><i class="bd b-${b[0]}">${b[1]}</i></div>${setBtn(s,cp)}</div></article>`}).join("")}</div>`}
+/* keep at least one creator of every size in view, then fill the row from the left */
+function fitRow(row){const G=[...row.querySelectorAll(".spg")],x=row.querySelector(".spx"),T=G.map(g=>[...g.querySelectorAll(".sph")]),all=T.flat().length,open=row.classList.contains("open"),W=row.parentElement.clientWidth;T.flat().forEach(e=>e.hidden=false);G.forEach(g=>g.hidden=false);row.appendChild(x);x.hidden=true;
+ const tag=()=>G.forEach((g,i)=>{const v=T[i].filter(e=>!e.hidden).length;g.querySelector(".tz").textContent=g.dataset.t+(T[i].length>1&&(v<T[i].length||open)?` · ${T[i].length}`:"")});
+ if(open){G[G.length-1].querySelector(".spgr").appendChild(x);x.hidden=false;x.innerHTML=`<small>Show<br>less</small>`;tag();return}
+ const gp=parseFloat(getComputedStyle(G[0].querySelector(".spgr")).columnGap)||12,cs=G[1]?getComputedStyle(G[1]):null,sep=cs?parseFloat(cs.marginLeft)+parseFloat(cs.paddingLeft)+1:0,pw=T[0][0].offsetWidth;
+ const need=(n,plus)=>n.reduce((a,v)=>a+(v?v*pw+(v-1)*gp:0),0)+(n.filter(Boolean).length-1)*sep+(plus?pw+gp:0),full=T.map(t=>t.length);
+ if(need(full)<=W){tag();return}
+ const n=full.map(()=>1);for(let i=n.length-1;i>0&&need(n,1)>W;i--)n[i]=0;const live=n.map(Boolean);for(let grew=true;grew;){grew=false;for(let i=0;i<n.length;i++){if(live[i]&&n[i]<full[i]){n[i]++;if(need(n,1)<=W)grew=true;else n[i]--}}}
+ T.forEach((t,i)=>t.forEach((e,j)=>e.hidden=j>=n[i]));G.forEach((g,i)=>g.hidden=!n[i]);const left=all-n.reduce((a,v)=>a+v,0);x.hidden=false;x.innerHTML=`<b>+${left}</b><small>See all</small>`;x.setAttribute("aria-label",`See all ${all} creators`);tag()}
+const fitRO=new ResizeObserver(es=>es.forEach(e=>{const w=Math.round(e.contentRect.width),r=e.target.querySelector(".spr");if(r&&e.target._w!==w){e.target._w=w;fitRow(r)}}));
+function bindSets(root){fitRO.disconnect();root.querySelectorAll(".spl").forEach(l=>{const r=l.querySelector(".spr");l._w=Math.round(l.clientWidth);fitRow(r);fitRO.observe(l);r.querySelector(".spx").onclick=()=>{const k=r.dataset.key,o=!setOpen.has(k);o?setOpen.add(k):setOpen.delete(k);r.classList.toggle("open",o);fitRow(r)}})}
+/* shortlists page */
+const vS=document.createElement("div");vS.className="page view";vS.id="vShort";document.getElementById("vCamp").after(vS);
+let slCur=null,slBy="niche",slSel=new Set(),slEdit=false,slDel=false;
+function openList(id){slCur=id;slSel=new Set();slEdit=slDel=false;show("shortlists")}
+const LC=newCamp({});
+const listSum=ks=>{const r=ks.map(k=>rate(k,LC)),cost=r.reduce((a,x)=>a+x.pkg,0),views=r.reduce((a,x)=>a+x.views,0);return{cost,views,cpv:views?cost/views:0}};
+const mosaic=ks=>`<span class="slm">${ks.length?ks.slice(0,3).map(k=>`<img src="${img(k)}" alt="">`).join("")+"<i></i>".repeat(Math.max(0,3-ks.length)):`<span class="e">${ic("star",22)}</span>`}</span>`;
+function renderLists(still){const l=slCur&&LISTS.find(x=>x.id===slCur);vS.classList.toggle("still",!!still);const y=scrollY;l?paintList(l):paintLists();if(still)scrollTo({top:y,behavior:"instant"})}
+function paintLists(){$("#crumb").innerHTML="<b>Shortlists</b>";
+ const card=(d,i)=>{const ks=d.ks(),top=groupKs(ks,"niche").slice(0,2).map(x=>x[0]).join(", ");return`<article class="slc" style="animation-delay:${i*50}ms"><button class="op" data-o="${d.id}">${mosaic(ks)}<b>${esc(d.name())}</b><small>${nC(ks.length)}${top?` · ${top}`:""}</small></button>${d.camp?`<span class="cst s-${d.camp.status}">${CSTAT[d.camp.status]}</span>`:ks.length?`<button class="btn o" data-ai="${d.list.id}">Create a campaign</button>`:""}</article>`};
+ vS.innerHTML=`<div class="slh1"><div><h1>Shortlists</h1><p>Save creators you like, group them, and turn any list into a campaign.</p></div><span class="sp"></span><button class="btn" id="slNew">${ic("plus",16)}New shortlist</button></div>
+  <section class="slsec"><h2>Your shortlists</h2><div class="slg">${LISTS.map(dL).map(card).join("")}</div></section>
+  <section class="slsec"><h2>From your campaigns</h2><div class="slg">${CAMPS.filter(c=>c.sl.size).map(dC).map(card).join("")}</div></section>`;
+ vS.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>dests().concat(CAMPS.map(dC)).find(d=>d.id===b.dataset.o).open());
+ vS.querySelectorAll("[data-ai]").forEach(b=>b.onclick=()=>{const l=LISTS.find(x=>x.id===b.dataset.ai);openIdeas(l.ks,l.name)});
+ $("#slNew").onclick=()=>{const l=newList("New shortlist");slCur=l.id;slSel=new Set();slEdit=true;renderLists();scrollTo({top:0})}}
+function paintList(l){const ks=l.ks,s=listSum(ks);slSel=new Set([...slSel].filter(k=>ks.includes(k)));
+ $("#crumb").innerHTML=`<button class="crb" id="crS">Shortlists</button>${ic("chr",14)}<b>${esc(l.name)}</b>`;$("#crS").onclick=()=>{slCur=null;renderLists();scrollTo({top:0})};
+ const card=k=>{const c=C[k],r=rate(k,LC),on=slSel.has(k);return`<div class="ccard ${on?"on":""}" data-k="${k}" role="button" tabindex="0" aria-label="Open ${c.name}"><div class="cp"><img src="${img(k)}" alt="" loading="lazy"><button class="cbx" data-s="${k}" aria-pressed="${on}" aria-label="Select ${c.name}">${ic("check",15)}</button><div class="cact"><button data-a="star" data-tip="Saved in" aria-label="Change where ${c.name} is saved" aria-pressed="true">${ic("star",15)}</button></div><div class="cbot"><span class="hd">@${c.h}</span><span class="loc">${ic("pin",12)}${c.city}</span></div></div><div class="cb"><b>${c.name}</b><small>${c.cat}</small><div class="cn"><div><span class="num">${fmt(c.f)}</span><em>Followers</em></div><div><span class="num">₹${r.cpv.toFixed(2)}</span><em>Est. CPV</em></div></div></div></div>`};
+ vS.innerHTML=`<div class="slh1"><div style="min-width:0"><h1>${slEdit?`<input id="slNm" value="${esc(l.name)}" aria-label="Shortlist name" maxlength="40">`:esc(l.name)}</h1><p>${ks.length?`${nC(ks.length)} · about ${inrS(s.cost)} for a Reel and 2 Stories each · ${fmt(s.views)} views`:"No creators yet"}</p></div><span class="sp"></span><button class="btn g" id="slRn">${slEdit?"Save name":"Rename"}</button>${l.id==="fav"?"":`<button class="btn g" id="slDl">${slDel?"Yes, delete it":"Delete"}</button>`}<button class="btn o" id="slFd">Find creators</button></div>
+  ${ks.length?`<div class="slai">${petal()}<div><b>Create a campaign with AI</b><small>itra reads this list and suggests the campaigns these creators suit.</small></div><button class="btn" id="slAi">See campaign ideas</button></div>
+  <div class="sgb"><h2>Creators</h2><span class="sp"></span>${segHTML("slBy",slBy)}</div>
+  <div class="slgs">${groupKs(ks,slBy).map(([g,a])=>`<section class="slgr"><div><h3>${g}</h3><span>${a.length}</span><button class="lnk" data-all="${esc(g)}">${a.every(k=>slSel.has(k))?"Clear":"Select all"}</button></div><div class="slcards">${a.map(card).join("")}</div></section>`).join("")}</div>
+  ${slSel.size?`<div class="cslf"><b>${slSel.size} selected</b><span class="sp"></span><button class="btn g" id="slRm">Remove</button><button class="btn o" id="slMv">Add to another list or campaign</button><button class="btn" id="slCr">Create a campaign from ${slSel.size}</button></div>`:""}`
+  :`<div class="cempty">${ic("star",22)}<h3>Nothing saved here yet</h3><p class="mut">Tap the star on any creator and pick this shortlist.</p></div>`}`;
+ const sv=()=>{const n=$("#slNm");if(n&&n.value.trim())l.name=n.value.trim();slEdit=false;renderLists(1)};
+ if(slEdit){const n=$("#slNm");n.focus();n.select();n.onkeydown=e=>{if(e.key==="Enter")sv()}}
+ $("#slRn").onclick=()=>slEdit?sv():(slEdit=true,renderLists(1));$("#slFd").onclick=()=>{const g=groupKs(ks,"niche")[0];goSearch(g?`${g[0]} creators`:"Makeup and skincare creators")};
+ const dl=$("#slDl");if(dl)dl.onclick=()=>{if(!slDel){slDel=true;renderLists(1);return}LISTS.splice(LISTS.indexOf(l),1);slCur=null;slDel=false;syncStars();renderLists();toast(`${l.name} deleted`,"trash")};
+ if(!ks.length)return;
+ $("#slAi").onclick=()=>openIdeas(ks,l.name);$$("#slBy button").forEach(b=>b.onclick=()=>{slBy=b.dataset.g;renderLists(1)});
+ vS.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{const a=groupKs(ks,slBy).find(x=>x[0]===b.dataset.all)[1],on=a.every(k=>slSel.has(k));a.forEach(k=>on?slSel.delete(k):slSel.add(k));renderLists(1)});
+ vS.querySelectorAll(".ccard").forEach(el=>{const k=el.dataset.k;el.onclick=e=>{if(e.target.closest("[data-s]")){slSel.has(k)?slSel.delete(k):slSel.add(k);renderLists(1);return}if(e.target.closest("[data-a]")){openSave([k],"l:"+l.id);return}openCreator(k,ks)};el.onkeydown=e=>{if(e.key==="Enter"&&e.target===el)openCreator(k,ks)}});
+ if(slSel.size){$("#slRm").onclick=()=>{l.ks=ks.filter(k=>!slSel.has(k));slSel.clear();syncStars();renderLists(1)};$("#slMv").onclick=()=>openSave([...slSel],"l:"+l.id);$("#slCr").onclick=()=>openIdeas([...slSel],l.name)}}
+/* itra turns a list into campaign ideas; picking one opens the brief, already filled */
+const IDT={Makeup:["One look, every skin tone","Each creator wears the same shade their own way."],Skincare:["Skin prep before colour","Show the base routine that makes the shade last."],Fashion:["The full festive look","Outfit first, then the lip that finishes it."],"Food & Drink":["Survives the coffee","A real wear test, over food and drinks."],Lifestyle:["One lipstick, whole day","Follow the shade from morning to night."],"Health & Fitness":["The sweat test","Kajal and lip colour through a real workout."]};
+function ideasFrom(ks,name){const out=[],key=new Set(),add=(t,d,a)=>{const q=a.slice().sort().join();if(a.length&&!key.has(q)){key.add(q);out.push({t,d,ks:a})}};
+ add(ks.length>1?`${name}, together`:`${C[ks[0]].name.split(" ")[0]} × SUGAR`,ks.length>1?`Everyone you picked, as one campaign.`:"A one-creator campaign, built around their style.",ks);
+ const g=groupKs(ks,"niche");g.slice(0,2).forEach(([n,a])=>{if(a.length>1){const i=IDT[n]||[`${n} creators, one message`,"A clear theme, because they share a niche."];add(i[0],i[1],a)}});
+ if(ks.length>3){const v=ks.slice().sort((a,b)=>rate(a,LC).cpv-rate(b,LC).cpv).slice(0,Math.ceil(ks.length/2));add("Most views for the money",`Your ${v.length} best-value creators from this list.`,v)}
+ return out.slice(0,3)}
+async function openIdeas(ks,name){closeSave();ks=[...ks];openDrawer(`<div class="idload">${petal(1)}<span class="shim">Reading ${nC(ks.length)}</span></div>`);await wait(1300);if(!$("#drb .idload"))return;const I=ideasFrom(ks,name);
+ $("#drb").innerHTML=`<h2 style="font-size:26px;margin:0;padding-right:44px">Campaign ideas</h2><p style="color:var(--mut);font-size:15px;line-height:1.5;margin:6px 0 4px">From ${nC(ks.length)} in ${esc(name)}. Pick one and itra fills the brief.</p>${I.map((x,i)=>{const s=listSum(x.ks);return`<article class="cid" style="animation-delay:${i*80}ms"><div class="f">${x.ks.slice(0,6).map(k=>`<img src="${img(k)}" alt="">`).join("")}</div><b>${esc(x.t)}</b><p>${x.d}</p><div class="snm"><div><span class="num">${x.ks.length}</span><small>creators</small></div><div><span class="num">${inrS(s.cost)}</span><small>total</small></div><div><span class="num">${fmt(s.views)}</span><small>views</small></div></div><button class="btn ${i?"o":""}" data-i="${i}">Use this idea</button></article>`}).join("")}<button class="lnk" id="idB" style="margin-top:14px">Write my own brief with these creators</button>`;
+ $$("#drb [data-i]").forEach(b=>b.onclick=()=>campFrom(I[+b.dataset.i],name,5));$("#idB").onclick=()=>campFrom({t:"",d:"",ks},name,0)}
+function campFrom(x,name,step){closeDrawer();const cnt=a=>{const m={};a.forEach(v=>m[v]=(m[v]||0)+1);return Object.entries(m).sort((p,q)=>q[1]-p[1]).map(p=>p[0])},s=listSum(x.ks),mix=Object.fromEntries(MIXT.map(t=>[t,x.ks.filter(k=>tierOf(C[k])===t).length]));
+ const cats=cnt(x.ks.flatMap(k=>C[k].cx||[]));
+ CW=newCamp({name:x.t.replace(/, together$/," campaign"),brief:x.d,mix,budget:Math.max(50000,Math.ceil(s.cost*1.05/50000)*50000),maxCPV:Math.max(.8,Math.min(3,Math.ceil(Math.max(...x.ks.map(k=>rate(k,LC).cpv))*20)/20)),cats:new Set(cats.slice(0,2)),tones:new Set(cnt(x.ks.flatMap(k=>C[k].tn||[])).slice(0,2)),aGender:"women",ages:new Set(["25–34"]),fromList:name,sl:new Map(x.ks.map(k=>[k,{state:"none",req:false}]))});
+ cwFrom="";cwStep=step;cw.classList.add("show");ov(true);cwPaint(0)}
+syncStars();
+
+const moreOpen=new Set();let shBy="niche";
+function renderCamp(fresh){const cp=CUR;if(!cp){show("campaigns");return}const y0=scrollY,same=vW.dataset.at===cp.id+ctab&&!fresh;vW.dataset.at=cp.id+ctab;vW.classList.toggle("still",same);if(ctab==="results")ctab="sug";const M=campMatch(cp),n=cp.sl.size,kept=[...cp.sl].filter(([k,x])=>x.state==="keep");
  $("#crumb").innerHTML=`<button class="crb" id="crC">Campaigns</button>${ic("chr",14)}<b>${esc(cp.name)}</b>`;$("#crC").onclick=()=>show("campaigns");
- const STG=[["sug","Suggestions",""],["short","Shortlist",""],["final","Final shortlist",""]],cur=STG.findIndex(x=>x[0]===ctab);
+ const STG=[["sug","Suggestions",""],["short","Shortlist",n],["final","Final shortlist",kept.length],["brief","Brief",""]];
  vW.innerHTML=`<div class="cwsh"><div><span class="cst s-${cp.status}">${CSTAT[cp.status]}</span><h1>${esc(cp.name)}</h1><p class="cwmeta">${[inrS(cp.budget)+" budget",mixLabel(cp),delivLabel(cp),"Goes live "+whenLabel(cp)].map(x=>`<span>${x}</span>`).join("")}</p></div><span class="sp"></span><button class="btn o sm" id="cEdit">Edit brief</button></div>
- <div class="cstg" role="tablist">${STG.map(([v,l,c],j)=>`<button role="tab" aria-selected="${ctab===v}" data-t="${v}" class="${cur>j?"done":""}"><span class="sn">${cur>j?ic("check",12):j+1}</span>${l}${c?`<i>${c}</i>`:""}</button>${j<STG.length-1?`<span class="sbar"></span>`:""}`).join("")}<span class="sp"></span><button role="tab" aria-selected="${ctab==="brief"}" data-t="brief" class="sbr">${ic("list",15)}Brief</button></div>
+ <div class="cptb" role="tablist">${STG.map(([v,l,c])=>`<button role="tab" aria-selected="${ctab===v}" data-t="${v}">${l}${c?`<i>${c}</i>`:""}</button>`).join("")}</div>
  ${ctab==="short"?meterHTML(cp):""}<div id="cBody"></div>`;
  paint(vW);vW.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ctab=b.dataset.t;renderCamp()});
  vW.querySelector("#cEdit").onclick=()=>{CW=cp;cwStep=5;cw.classList.add("show");ov(true);cwPaint(1)};
@@ -2247,8 +2493,8 @@ function renderCamp(fresh){const cp=CUR;if(!cp){show("campaigns");return}if(ctab
  if(ctab==="sug"){const sets=buildSets(cp,M),alts=altMixes(cp,M),E=M.filter(m=>m.r.cpv<=cp.maxCPV),inSets=new Set(sets.flatMap(x=>x.pick.map(m=>m.k)));
   const rowTiers=[...MIXT.filter(t=>cp.mix[t]),...MIXT.filter(t=>!cp.mix[t])].reverse().sort((a,b)=>(cp.mix[b]?1:0)-(cp.mix[a]?1:0));
   const tz=t=>t.toLowerCase().replace(/[^a-z]/g,"");
-  body.innerHTML=`<section class="csec"><div class="csech"><h2>Best combinations of ${mixLabel(cp)}</h2><p>Exactly your mix, within ${inrS(cp.budget)} and ₹${cp.maxCPV.toFixed(2)} per view.</p></div><div class="csets">${sets.map((x,i)=>setRow(x,i,cp)).join("")}</div></section>
-   ${alts.length?`<section class="csec"><div class="csech"><h2>Or try a different mix</h2><p>Same budget, a different split of sizes. Worth a look.</p></div><div class="csets">${alts.map((a,i)=>setRow(a.set,i,cp,{alt:1,id:"a"+i,title:mixLabel({mix:a.mix}).replace(/^./,c=>c.toUpperCase()),why:a.why})).join("")}</div></section>`:""}
+  const seen=new Set(),S=[...sets,...alts.map(a=>Object.assign({},a.set,{alt:1,t:mixLabel({mix:a.mix}).replace(/^./,c=>c.toUpperCase()),d:a.why}))].filter(x=>{const q=x.pick.map(m=>m.k).sort().join();if(!x.pick.length||seen.has(q))return false;seen.add(q);return true});S.forEach((x,i)=>x.sid=i);
+  body.innerHTML=`<section class="csec sgx"><div class="spn ai-${aiv}"><div class="spnh">${aiv==="petal"?"":`${petal(aiv==="draw"&&!same)}<h2>${aiv==="draw"&&!same?`<span class="shim">itra is picking</span>`:"Picked by itra"}</h2>`}<span class="sp"></span><div class="seg" id="cAiv" role="group" aria-label="Design option">${AIV.map(([v,l])=>`<button data-v2="${v}" aria-pressed="${aiv===v}">${l}</button>`).join("")}</div></div>${setsHTML(S,cp)}</div></section>
    <section class="csec"><div class="csech"><h2>More creators who fit</h2><p>Everyone here costs ₹${cp.maxCPV.toFixed(2)} per view or less for this campaign. Best match to your brief first.</p></div>
    ${rowTiers.map(t=>{const L=E.filter(m=>tierOf(C[m.k])===t);if(!L.length)return"";const open=moreOpen.has(t),show=open?L:L.slice(0,5);
     return`<div class="cmr"><div class="cmrh"><span class="tz t-${tz(t)}">${t}</span><span class="mut">${L.length} fit${cp.mix[t]?` · your mix has ${cp.mix[t]}`:""}</span><span class="sp"></span>${L.length>5?`<button class="lnk" data-more="${t}">${open?"Show less":`Show ${L.length-5} more`}</button>`:""}</div>
@@ -2257,33 +2503,39 @@ function renderCamp(fresh){const cp=CUR;if(!cp){show("campaigns");return}if(ctab
       <div class="cact"><button data-a="sl" data-tip="${on?"In shortlist":"Add to shortlist"}" aria-label="${on?"Remove from":"Add to"} shortlist" aria-pressed="${on}">${ic(on?"check":"plus",15)}</button></div>
       <div class="cbot"><span class="hd">@${c.h}</span><span class="loc">${ic("pin",12)}${c.city}</span></div></div>
       <div class="cb"><b>${c.name}</b><small>${esc(m.why)}</small><div class="cn"><div><span class="num">${inrS(m.r.pkg)}</span><em>Package</em></div><div><span class="num">₹${m.r.cpv.toFixed(2)}</span><em>CPV <i class="dot b-${bandOf(m.r.cpv)[0]}"></i></em></div></div></div></div>`}).join("")}</div></div>`}).join("")}</section>`;
-  const setsAll={...Object.fromEntries(sets.map((x,i)=>[i,x])),...Object.fromEntries(alts.map((a,i)=>["a"+i,a.set]))};
-  body.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const x=setsAll[b.dataset.set];x.pick.forEach(m=>addSl(m.k));toast(`${x.pick.length} creators added to your shortlist`,"check");renderCamp()});
-  body.querySelectorAll(".csa").forEach(b=>b.onclick=()=>openCreator(b.dataset.k,[...inSets]));
+  const addMany=ks=>{const nw=ks.filter(k=>!cp.sl.has(k));nw.forEach(addSl);renderCamp();openSave(nw,"c:"+cp.id)};
+  bindSets(body);body.querySelectorAll("#cAiv button").forEach(b=>b.onclick=()=>{aiv=b.dataset.v2;vW.dataset.at="";renderCamp()});
+  if(aiv==="draw"){body.querySelectorAll(".spc").forEach(c=>c.onpointermove=e=>{const q=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-q.left+"px");c.style.setProperty("--my",e.clientY-q.top+"px")});
+   if(!same){const h=body.querySelector(".spnh");setTimeout(()=>{if(h.isConnected){h.querySelector(".orbw").outerHTML=petal();h.querySelector("h2").textContent="Picked by itra"}},reduced?0:S.length*220+1000)}}
+  body.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const x=S[+b.dataset.set],left=x.pick.map(m=>m.k).filter(k=>!cp.sl.has(k));left.length?addMany(left):(ctab="short",renderCamp())});
+  const flip=k=>{if(cp.sl.has(k)){cp.sl.delete(k);renderCamp();if(slp.classList.contains("show"))paintSave()}else addMany([k])};
+  body.querySelectorAll("[data-one]").forEach(b=>b.onclick=()=>flip(b.dataset.one));
+  body.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openCreator(b.dataset.open,[...inSets]));
   body.querySelectorAll("[data-more]").forEach(b=>b.onclick=()=>{const t=b.dataset.more;moreOpen.has(t)?moreOpen.delete(t):moreOpen.add(t);renderCamp()});
-  body.querySelectorAll(".cmr .ccard").forEach(el=>{const k=el.dataset.k;el.onclick=e=>{const a=e.target.closest("[data-a]");if(a){e.stopPropagation();cp.sl.has(k)?cp.sl.delete(k):addSl(k);renderCamp();return}openCreator(k,E.filter(m=>tierOf(C[m.k])===tierOf(C[k])).map(m=>m.k))}})}
+  body.querySelectorAll(".ccard").forEach(el=>{const k=el.dataset.k;el.onclick=e=>{const a=e.target.closest("[data-a]");if(a){e.stopPropagation();flip(k);return}openCreator(k,E.filter(m=>tierOf(C[m.k])===tierOf(C[k])).map(m=>m.k))}})}
  if(ctab==="short"){const rows=[...cp.sl];
   if(!rows.length){body.innerHTML=`<div class="cempty">${ic("star",22)}<h3>Nothing shortlisted yet</h3><p class="mut">Add a combination or single creators from Suggestions. The shortlist can run to about 2× your budget.</p><button class="btn" id="cGoR">See suggestions</button></div>`;body.querySelector("#cGoR").onclick=()=>{ctab="sug";renderCamp()};return}
   const keptCost=kept.reduce((a,[k])=>a+rate(k,cp).pkg,0),undecided=rows.filter(([k,x])=>x.state==="none").length;
-  body.innerHTML=`<div class="csl sel"><div class="cslh"><button class="cbx" id="cAll" aria-pressed="${rows.every(([k,x])=>x.state==="keep")}" aria-label="Select all">${ic("check",13)}</button><span>Creator</span><span>Package</span><span>Est. views</span><span>CPV</span><span></span></div>
-   ${rows.map(([k,x])=>{const c=C[k],r=rate(k,cp),bd=bandOf(r.cpv);return`<div class="cslr st-${x.state}" data-k="${k}"><button class="cbx" data-pick="${k}" aria-pressed="${x.state==="keep"}" aria-label="Select ${c.name}">${ic("check",13)}</button><button class="cslw" data-open="${k}"><img src="${img(k)}" alt=""><span><b>${c.name}</b><small>@${c.h} · ${tierOf(c)} · ${c.city}</small></span></button>
-    <div class="cslp"><button class="lnk" data-rate="${k}">${inrS(r.pkg)}</button><small>${r.save>0?`Saves ${inrS(r.save)}`:"Rate card"}</small></div><div><span class="num">${fmt(r.views)}</span></div><div><span class="bd b-${bd[0]}">₹${r.cpv.toFixed(2)}</span></div>
-    <div class="cslk">${x.req?`<span class="creq">${ic("send",12)}Requested</span>`:""}<button class="crm" data-rm="${k}" data-tip="Remove" aria-label="Remove ${c.name} from shortlist">${ic("trash",15)}</button></div></div>`}).join("")}</div>
-   <div class="cslf"><span>${kept.length?`<b>${kept.length} selected</b> · ${inrS(keptCost)}`:"Select the creators you want in the final shortlist"}</span><span class="sp"></span><button class="btn o sm" id="cMore">${ic("plus",14)}More suggestions</button><button class="btn pri" id="cFin" ${kept.length?"":"disabled"}>Move ${kept.length||""} to Final shortlist ${ic("arr",15)}</button></div>`;
+  const SV={niche:k=>nicheOf(C[k]),size:k=>-MIXT.indexOf(tierOf(C[k])),city:k=>C[k].city,pkg:k=>-rate(k,cp).pkg,views:k=>-rate(k,cp).views,cpv:k=>rate(k,cp).cpv},cntN=n=>rows.filter(([k])=>nicheOf(C[k])===n).length;
+  rows.sort(([a],[b])=>{if(shBy==="niche"){const x=SV.niche(a),y=SV.niche(b);return cntN(y)-cntN(x)||x.localeCompare(y)}const x=SV[shBy](a),y=SV[shBy](b);return typeof x==="string"?x.localeCompare(y):x-y});
+  const th=(v,l,c="")=>`<button class="csth ${c}" data-g="${v}" aria-pressed="${shBy===v}" title="Sort by ${l.toLowerCase()}">${l}${ic("down",13)}</button>`;
+  body.innerHTML=`<div class="csl sel"><div class="cslh"><button class="cbx" id="cAll" aria-pressed="${rows.every(([k,x])=>x.state==="keep")}" aria-label="Select all">${ic("check",13)}</button><span>Creator</span>${th("niche","Niche")}${th("size","Size")}${th("city","City")}${th("pkg","Package")}${th("views","Est. views","c-v")}${th("cpv","CPV")}<span></span></div>
+   ${rows.map(([k,x])=>{const c=C[k],r=rate(k,cp),bd=bandOf(r.cpv);return`<div class="cslr st-${x.state}" data-k="${k}"><button class="cbx" data-pick="${k}" aria-pressed="${x.state==="keep"}" aria-label="Select ${c.name}">${ic("check",13)}</button><button class="cslw" data-open="${k}"><img src="${img(k)}" alt=""><span><b>${c.name}</b><small>@${c.h}</small></span></button>
+    <span>${nicheOf(c)}</span><span>${tierOf(c)}</span><span>${c.city}</span><div class="cslp"><button class="lnk" data-rate="${k}" title="See rate card">${inrS(r.pkg)}</button></div><div class="c-v"><span class="num">${fmt(r.views)}</span></div><div><span class="num cpvd" title="${bd[1]}">₹${r.cpv.toFixed(2)}<i class="b-${bd[0]}"></i></span></div>
+    <div class="cslk">${x.req?`<span title="Rate requested" class="crm" style="opacity:1">${ic("send",14)}</span>`:`<button class="crm" data-sv="${k}" aria-label="Save ${c.name} to another shortlist" title="Save to another shortlist">${ic("star",15)}</button>`}<button class="crm" data-rm="${k}" title="Remove" aria-label="Remove ${c.name} from shortlist">${ic("trash",15)}</button></div></div>`}).join("")}</div>
+   <div class="cslf"><span>${kept.length?`<b>${kept.length} selected</b> · ${inrS(keptCost)}`:"Select the creators you want in the final shortlist"}</span><span class="sp"></span><button class="btn o sm" id="cMore">${ic("plus",14)}More suggestions</button><button class="btn pri" id="cFin" ${kept.length?"":"disabled"}>${kept.length?`See ${kept.length} in final shortlist`:"Final shortlist"} ${ic("arr",15)}</button></div>`;
   body.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{const x=cp.sl.get(b.dataset.pick);x.state=x.state==="keep"?"none":"keep";renderCamp()});
+  body.querySelectorAll(".csth").forEach(b=>b.onclick=()=>{shBy=b.dataset.g;renderCamp()});body.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>openSave([b.dataset.sv],"c:"+cp.id));
   body.querySelector("#cAll").onclick=()=>{const all=rows.every(([k,x])=>x.state==="keep");rows.forEach(([k,x])=>x.state=all?"none":"keep");renderCamp()};
   body.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{cp.sl.delete(b.dataset.rm);renderCamp()});
   body.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openCreator(b.dataset.open,rows.map(r=>r[0])));
   body.querySelectorAll("[data-rate]").forEach(b=>b.onclick=e=>{e.stopPropagation();rateCard(b,b.dataset.rate,cp)});
   body.querySelector("#cMore").onclick=()=>{ctab="sug";renderCamp()};body.querySelector("#cFin").onclick=()=>{ctab="final";renderCamp()}}
- if(ctab==="final"){if(!kept.length){body.innerHTML=`<div class="cempty">${ic("check",22)}<h3>No one in the final shortlist yet</h3><p class="mut">Keep creators in your Shortlist and they move here.</p><button class="btn" id="cGoS">Open shortlist</button></div>`;body.querySelector("#cGoS").onclick=()=>{ctab="short";renderCamp()};return}
+ if(ctab==="final"){if(!kept.length){body.innerHTML=`<div class="cempty">${ic("check",22)}<h3>No one in the final shortlist yet</h3><p class="mut">Tick creators in your shortlist and they show up here.</p><button class="btn" id="cGoS">Open shortlist</button></div>`;body.querySelector("#cGoS").onclick=()=>{ctab="short";renderCamp()};return}
   const cost=kept.reduce((a,[k])=>a+rate(k,cp).pkg,0),views=kept.reduce((a,[k])=>a+rate(k,cp).views,0),over=cost>cp.budget,toReq=kept.filter(([k,x])=>!x.req).length;
-  const tc=t=>kept.filter(([k])=>tierOf(C[k])===t).length,tz=t=>t.toLowerCase().replace(/[^a-z]/g,"");
-  body.innerHTML=`<div class="cfin"><div class="cfh"><div><span class="num">${inrS(cost)}</span><small>${over?`${inrS(cost-cp.budget)} over ${inrS(cp.budget)}`:`of ${inrS(cp.budget)} budget`}</small></div><div><span class="num">${fmt(views)}</span><small>Est. views</small></div><div><span class="num">₹${(cost/views).toFixed(2)}</span><small>Avg CPV</small></div>
-    <div class="cfmix">${MIXT.filter(t=>cp.mix[t]||tc(t)).map(t=>`<span class="cmc ${tc(t)>=cp.mix[t]&&cp.mix[t]?"ok":""}">${tc(t)>=cp.mix[t]&&cp.mix[t]?ic("check",12):""}${t} <b>${cp.mix[t]?(tc(t)>cp.mix[t]?`${cp.mix[t]} + ${tc(t)-cp.mix[t]} extra`:`${tc(t)} of ${cp.mix[t]}`):`${tc(t)} extra`}</b></span>`).join("")}</div></div>
-   <div class="cmbar"><i class="${over?"over":""}" style="width:${Math.min(100,cost/cp.budget*100)}%"></i></div>
-   <div class="cfl">${kept.map(([k,x])=>{const c=C[k],r=rate(k,cp),t=tierOf(c);return`<div class="cfr"><button class="cslw" data-open="${k}"><img src="${img(k)}" alt=""><span><b>${c.name}</b><small>@${c.h} · ${c.city}</small></span></button><span class="tz t-${tz(t)}">${t}</span><div class="cslp"><button class="lnk" data-rate="${k}">${inrS(r.pkg)}</button><small>${fmt(r.views)} views · ₹${r.cpv.toFixed(2)}</small></div>${x.req?`<span class="creq">${ic("send",12)}Requested</span>`:`<button class="lnk mut" data-back="${k}">Back to shortlist</button>`}</div>`}).join("")}</div></div>
-   <div class="cslf"><span>${over?`<em class="b-out">${inrS(cost-cp.budget)} over budget. Move someone back to the shortlist.</em>`:`<b>${kept.length} creators</b> · fits ${inrS(cp.budget)}`}</span><span class="sp"></span><button class="btn pri" id="cReq" ${!toReq||over?"disabled":""}>${ic("send",15)}${toReq?`Request ${toReq} creator${toReq===1?"":"s"}`:"All requested"}</button></div>`;
+  body.innerHTML=`${meterHTML(cp,kept,"Final shortlist")}<div class="csl fin"><div class="cslh"><span>Creator</span><span>Niche</span><span>Size</span><span>City</span><span>Package</span><span class="c-v">Est. views</span><span>CPV</span><span></span></div>
+   ${kept.map(([k,x])=>{const c=C[k],r=rate(k,cp),bd=bandOf(r.cpv);return`<div class="cslr" data-k="${k}"><button class="cslw" data-open="${k}"><img src="${img(k)}" alt=""><span><b>${c.name}</b><small>@${c.h}</small></span></button><span>${nicheOf(c)}</span><span>${tierOf(c)}</span><span>${c.city}</span><div class="cslp"><button class="lnk" data-rate="${k}" title="See rate card">${inrS(r.pkg)}</button></div><div class="c-v"><span class="num">${fmt(r.views)}</span></div><div><span class="num cpvd" title="${bd[1]}">₹${r.cpv.toFixed(2)}<i class="b-${bd[0]}"></i></span></div>${x.req?`<span class="creq">${ic("send",12)}Requested</span>`:`<button class="lnk mut" data-back="${k}">Move back</button>`}</div>`}).join("")}</div>
+   <div class="cslf"><span>${over?`<em class="b-out">${inrS(cost-cp.budget)} over budget. Move someone back to the shortlist.</em>`:`${nC(kept.length)} · ${fmt(views)} views · ₹${(cost/views).toFixed(2)} CPV`}</span><span class="sp"></span><button class="btn pri" id="cReq" ${!toReq||over?"disabled":""}>${ic("send",15)}${toReq?`Request ${toReq} creator${toReq===1?"":"s"}`:"All requested"}</button></div>`;
   body.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openCreator(b.dataset.open,kept.map(r=>r[0])));
   body.querySelectorAll("[data-rate]").forEach(b=>b.onclick=e=>{e.stopPropagation();rateCard(b,b.dataset.rate,cp)});
   body.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{cp.sl.get(b.dataset.back).state="none";renderCamp()});
@@ -2291,7 +2543,8 @@ function renderCamp(fresh){const cp=CUR;if(!cp){show("campaigns");return}if(ctab
  if(ctab==="brief"){const g=goalLabel(cp);
   body.innerHTML=`<div class="cbrief"><div class="cbm">${cp.file?`<span class="cfile">${ic("upload",14)}${esc(cp.file)}</span>`:""}<p>${esc(cp.brief||"No written brief yet.")}</p></div>
    <div class="cbg">${[["Product",cp.product||"—"],["Goal",g],["Creator mix",mixLabel(cp)],["Category",[...cp.cats].map(catLabel).join(", ")||"Any"],["Tone",[...cp.tones].join(", ")||"Any"],["Creators based in",[...cp.locs].join(", ")||"Anywhere"],["Audience",[cp.aGender==="women"?"Mostly women":cp.aGender==="men"?"Mostly men":"Any gender",[...cp.ages].join(", ")].filter(Boolean).join(" · ")],["Each creator makes",delivLabel(cp)+(cp.collab?" · collab post":"")],["Budget",`${inrS(cp.budget)} · CPV up to ₹${cp.maxCPV}`],["Goes live",whenLabel(cp)]].map(([l,v])=>`<div><span class="lab">${l}</span><b>${esc(v)}</b></div>`).join("")}</div></div>`}
- if(fresh&&!reduced)vW.querySelectorAll(".cset,.ccard").forEach((el,i)=>el.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:500,delay:Math.min(i,10)*60,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"}))}
+ if(same)scrollTo({top:y0,behavior:"instant"});
+ if(fresh&&!reduced)vW.querySelectorAll(".ccard").forEach((el,i)=>el.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:500,delay:Math.min(i,10)*60,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"}))}
 
 /* v5: the petal mark everywhere the globe used to be. Every .orb (static or added later) gets a <tist-mark>;
    .orb.busy (searching, learning, matching) switches it to the thinking loop. */
@@ -2355,7 +2608,113 @@ function renderCamp(fresh){const cp=CUR;if(!cp){show("campaigns");return}if(ctab
  try{sessionStorage.setItem(SEEN,"1")}catch(e){}
  play(qs.get("intro"))})();
 
-window.__proto={openModal,openSearchTab,openCreator,openCampaignInfo,openCampaign,openCamp,CAMPS,closeIntro,growToTab,goSearch,sx,results,countOf,parseQ,chipList};
+/* ---------- your brand: insights (facts) and what to do next (suggestions), kept apart. Sample data ---------- */
+{const CR={shreya:["Office makeup in six minutes","9 Dec"],kavya:["Bridal reds that last the night","2 Dec"],anika:["One red, four skin tones","21 Oct"],riya:["Swatches, painted like art","4 Nov"],tanvi:["Kajal against a Mumbai run","12 Dec"]};
+const BX={
+ 90:{reels:86,usual:52,kp:[["Views on a usual Reel","52K",18],["Clicks to your site","41.2K",9],["Saves","96K",22],["New followers","18.4K",-4]],
+  st:[["shreya","Most viewed","412K","views",[["Views","412K"],["Likes","19K"],["Comments","640"],["Clicks","3.1K"],["Saves","7.2K"],["Shares","2.4K"]],"7.9× your usual Reel. Her bare face was the first frame.",["Opened on a bare face, with no intro","Three products, each on skin within 20 seconds","She said the shade names out loud, so people asked for them"]],
+   ["anika","Most clicked","6.8K","clicks to your site",[["Views","168K"],["Likes","8.1K"],["Comments","910"],["Clicks","6.8K"],["Saves","5.9K"],["Shares","1.8K"]],"One in six of all your clicks came from this one Reel.",["One shade on four skin tones, side by side","The link was named after the shade","Viewers could find their own match, then tap"]],
+   ["kavya","Most saved","9.4K","saves",[["Views","141K"],["Likes","7.4K"],["Comments","280"],["Clicks","2.2K"],["Saves","9.4K"],["Shares","1.3K"]],"Brides kept it for later. Wedding season had just begun.",["A full bridal look with every product listed","Posted in the first week of wedding season","Showed the lipstick again after dinner"]],
+   ["riya","Most shared","5.1K","shares",[["Views","236K"],["Likes","12K"],["Comments","350"],["Clicks","1.6K"],["Saves","3.8K"],["Shares","5.1K"]],"People sent it to friends because it didn't look like an ad.",["Swatches turned into a painting","No price and no offer on screen","The product name came only at the end"]]],
+  cuts:{
+   "Type of Reel":["A real face wins. A product on its own loses.",
+    [["Get ready with me",2.4,14,"People stay to see the finished face, so your shade gets 30 full seconds on skin.","shreya"],["Before and after",1.7,9,"The change is clear even with the sound off, and people save it.","kavya"],["Short tutorials",1.2,21,"Steady results. The ones under 25 seconds do best.","anika"]],
+    [["Product close-ups",.6,31,"Your most used type of Reel. With no face on screen, most people leave in 3 seconds.","toner"],["Talking to camera",.5,11,"The claims come first and the shade comes late, so viewers drop off early.","bronze"]]],
+   "First 2 seconds":["Show the shade first. Keep the logo for the end.",
+    [["Shade on skin",2.1,18,"It answers the one thing a lipstick buyer wants to know.","anika"],["A question to camera",1.5,13,"Works when creators ask it in their own words, not from a script.","riya"],["Already mid-routine",1.3,17,"No hello and no intro, so it feels like their own post.","shreya"]],
+    [["Pack or logo first",.5,24,"It looks like an ad straight away, and people scroll past.","suncream"],["Offer text first",.4,14,"Gets clicks in sale week, and very few views in any other week.","cica"]]],
+   "Creator size":["Smaller creators are carrying your numbers.",
+    [["10K to 100K followers",1.9,16,"Your best size. Followers ask for the shade name, and creators reply.","phones2"],["100K to 500K",1.4,11,"Reliable for festive looks, where the full face matters.","kavya"],["Under 10K",1.1,6,"Small reach but warm comments. Good for new shades.","tara"]],
+    [["500K to 1M",.8,5,"Big reach, but your makeup was one of many things in the Reel.","zoya"],["Over 1M",.6,2,"Only two Reels so far, so this is an early sign.","ira"]]],
+   Topic:["People come to you for colour, not for discounts.",
+    [["Lip shades",1.9,24,"What you're known for. Showing more than one skin tone does best.","anika"],["Festive looks",1.7,15,"Peaks two weeks before the festival, not in the week itself.","meera"],["Sweat-proof wear",1.3,16,"Tests in real heat are believed. Studio claims aren't.","tanvi"]],
+    [["Skincare prep",.8,12,"Your followers come for colour, so they skip this.","suncream"],["Sales and offers",.4,19,"More than one in five of your Reels, and your lowest views.","bronze"]]]}},
+ 30:{reels:28,usual:57,kp:[["Views on a usual Reel","57K",11],["Clicks to your site","15.6K",6],["Saves","37K",14],["New followers","5.9K",-7]],
+  cuts:{"Type of Reel":[[2.6,6],[1.5,3],[1.1,6],[.6,9],[.4,4]],"First 2 seconds":[[2.2,6],[1.4,4],[1.4,6],[.5,8],[.3,4]],"Creator size":[[2,7],[1.3,4],[1.2,2],[.7,1]],Topic:[[2,8],[1.2,4],[1.2,5],[.7,4],[.4,7]]}},
+ dna:{sound:["Bold","Playful","Straight-talking","Warm"],look:["High contrast","Close-up skin","Black and pink","Hard light"],sells:["Lipstick","Kajal","Foundation","Compact","Blush"],ranges:["Matte As Hell","Ace Of Face","Smudge Me Not"],comp:["Lakmé","Maybelline","Nykaa Cosmetics","MAC","Swiss Beauty"],
+  "do":["Show the shade on real skin, in daylight","Say the shade name out loud","Film more than one skin tone","Show how it holds up after a full day"],
+  avoid:["Skin-lightening words or before-and-after skin claims","Beauty filters that change the shade","Naming or comparing with another brand","Opening on a discount outside sale weeks"]},
+ asks:[["Which launch matters most this quarter?","For example, a new lip range"],["Which cities do you want to grow in?","For example, Pune and Lucknow"],["Is there anyone you won't work with?","For example, a creator tied to a rival"]],ans:{},note:"",
+ docs:[["Brand guidelines.pdf","Added 24 Dec"],["Shade chart 2026.pdf","Added 24 Dec"]],
+ posts:[["lotus3","Kohl eyes for a winter wedding","21 Dec","88K views, 3.1K likes"],["anika","Three reds for a night out","17 Dec","104K views, 5.2K likes"],["tanvi","Kajal against a Mumbai run","12 Dec","402K views, 14K likes"],["shreya","Office makeup in six minutes","9 Dec","412K views, 19K likes"]],
+ best:[["shreya",4,1.9,"Viewers stayed to the end and asked for shade names."],["kavya",3,1.6,"Her bridal reds are your most saved Reels."],["anika",3,1.4,"Sends more people to your site than anyone else."]],
+ weak:[["meera",2,.8,"The styling was lovely, but the makeup came second."],["ira",1,.6,"Her followers come for workwear, not makeup."]]};
+BX[30].st=[BX[90].st[0],["tanvi","Most clicked","2.9K","clicks to your site",[["Views","402K"],["Likes","14K"],["Comments","520"],["Clicks","2.9K"],["Saves","2.1K"],["Shares","1.9K"]],"A real sweat test, with the link pinned in the first comment.",["Filmed on an actual run, in the heat","Kajal checked on camera at the end","The link was pinned in the first comment"]],BX[90].st[2]];
+const MV=[
+ {t:"Make more get-ready-with-me Reels",p:"They get 2.4× your usual views, but only 14 of your last 86 Reels were GRWM.",f:["shreya","avni","rhea"],a:"Find GRWM creators",go:()=>goSearch("GRWM makeup creators"),
+  ev:[["GRWM Reels","2.4× your usual views"],["Product close-ups","0.6× your usual views"],["Share of your Reels","16% GRWM, 36% close-ups"],["Based on","86 Reels, last 90 days"]]},
+ {t:"Reach the women who buy",p:"45% of your buyers are 25 to 34. Only 27% of your followers are.",f:["kavya","meera","anika"],a:"Find creators for 25–34",go:()=>goSearch("Makeup creators with 25–34 women audience"),
+  ev:[["Your buyers aged 25–34","45%, from your website"],["Your followers aged 25–34","27%, from Instagram"],["Gap","18 points, your widest"],["Based on","Your connected accounts"]]},
+ {t:"Bring Shreya back",p:"Her four Reels for you got 1.9× her own usual views, the best of anyone you've worked with.",f:["shreya"],a:"Start a campaign with Shreya",go:()=>openCampaign({skip:1,creator:"shreya",goal:"launch",name:"Get ready with Shreya",niches:["Makeup"]}),
+  ev:[["Reels together","4"],["Against her usual views","1.9×"],["Her audience","84% women, mostly 25–34"],["Best Reel","Office makeup in six minutes, 412K views"]]}];
+const PIT={"Similar to your best":["Close in style to the creators who worked best for you",[["avni","Like Shreya","Unscripted get-ready Reels that feel like a chat."],["eyemask","Like Shreya","Real morning routines. Followers ask what she uses."],["rhea","Like Kavya","Close-ups that show the true shade."],["naina","Like Anika","Bold, clean frames, and makeup that has to last."],["aisha","Like Anika","A polished look, with a working-women audience."]],"See more like Shreya",()=>moreLike("shreya")],
+ "Fresh creators":["Small pages growing fast, and none has done a makeup collab yet",[["matcha1","Up 41% this month","Car and café chats. Touches up her lipstick on camera."],["matcha3","Up 36% this month","Everyday Hindi Reels with a strong small-city audience."],["run1","Up 29% this month","Runs in real heat, made for sweat-proof kajal."],["walk1","Up 24% this month","Tiny page, with one in ten followers engaging."],["phones1","Up 22% this month","Gen Z in Delhi, and good at picking sounds early."]],"See more small creators",()=>goSearch("Makeup creators under 50K with high engagement")]};let pit="Similar to your best";
+function paintPit(){const[h,a,l,f]=PIT[pit];$("#vbPS").textContent=h;$("#vbPit").innerHTML=`<div class="vbpc">${a.map(([k,t,w])=>{const c=C[k];return`<div><div class="ccard" data-k="${k}" role="button" tabindex="0" aria-label="Open ${c.name}"><div class="cp"><img src="${img(k)}" alt="" loading="lazy"><div class="cact"><button data-a="star" data-tip="Shortlist" aria-label="Shortlist ${c.name}" aria-pressed="${shortlist.has(k)}">${ic("star",15)}</button><button data-a="add" data-tip="Add to campaign" aria-label="Add ${c.name} to a campaign">${ic("plus",15)}</button></div><div class="cbot"><span class="hd">@${c.h}</span><span class="loc">${ic("pin",12)}${c.city}</span></div></div><div class="cb"><b>${c.name}</b><small>${c.cat}</small><div class="cn"><div><span class="num">${fmt(c.f)}</span><em>Followers</em></div><div><span class="num">${cpvOf(c)}</span><em>Est. CPV</em></div></div></div></div><p><b>${t}</b>${w}</p></div>`}).join("")}</div><button class="hxlink" id="vbPm">${l} ${ic("arr",16)}</button>`;
+ $("#vbPm").onclick=f;$$("#vbPit .ccard").forEach(el=>{const k=el.dataset.k;el.onclick=e=>{const b=e.target.closest("[data-a]");if(b){e.stopPropagation();b.dataset.a==="star"?toggleStar(k,b):sxPopCamp(k,b);return}openCreator(k,a.map(x=>x[0]))};el.onkeydown=e=>{if(e.key==="Enter"&&e.target===el)openCreator(k,a.map(x=>x[0]))}});
+ $$("#vbPSeg button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.p===pit);b.onclick=()=>{pit=b.dataset.p;paintPit()}})}
+const mx=n=>n.toFixed(1)+"×",orb=(c,b)=>`<span class="orbw ${c||""}" aria-hidden="true"><span class="orb ${b?"busy":""}"><i></i><i></i><i></i><i></i></span></span>`;
+const V=$("#vBrand");let tab="ins",opened=new Set,days=90,cut="Type of Reel",edit=false,ready=false,busy=false;
+const moves=faces=>`<div class="vbm">${MV.map((m,i)=>`<article class="vbmv" style="animation-delay:${i*60}ms">${faces?`<div class="vbfc" aria-hidden="true">${m.f.map(k=>`<img src="${img(k)}" alt="">`).join("")}</div>`:""}<b>${m.t}</b><p>${m.p}</p><div class="rw"><button class="btn" data-mv="${i}">${m.a}</button><button class="vbwhy" data-why="${i}" aria-label="Why: ${m.t}">Why?</button></div></article>`).join("")}</div>`;
+const bindMoves=r=>{r.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>MV[b.dataset.mv].go());
+ r.querySelectorAll("[data-why]").forEach(b=>b.onclick=()=>{const m=MV[b.dataset.why];openDrawer(`<div style="padding-top:6px"><h2 style="font-size:26px;margin:0;padding-right:44px">${m.t}</h2><p style="color:var(--mut);font-size:15px;line-height:1.5;margin:8px 0 0">${m.p}</p><div class="vbev">${m.ev.map(e=>`<div><span>${e[0]}</span><b>${e[1]}</b></div>`).join("")}</div><div class="dact"><button class="btn" id="vbGo">${m.a}</button></div></div>`);
+  $("#vbGo").onclick=()=>{closeDrawer();ov(false);m.go()}})};
+function openReel(s){const[k,tg,,,st,why,pts]=s;openDrawer(`<div class="dcover"><img src="${img(k)}" alt="" style="object-position:center 28%"><span class="st">${tg}</span></div><h2 style="font-size:26px;margin:18px 0 0">${CR[k][0]}</h2><p class="lab" style="margin:6px 0 0">@${C[k].h} · ${CR[k][1]}</p>
+  <div class="dk dk4" style="grid-template-columns:repeat(3,1fr)">${st.map(x=>`<div><span class="num">${x[1]}</span><small>${x[0]}</small></div>`).join("")}</div><div class="dsec"><h3>Why it stood out</h3><ul class="vbpt">${pts.map(p=>`<li>${ic("check",16)}<span>${p}</span></li>`).join("")}</ul></div><div class="dact"><button class="btn o" id="vbCrt">See ${C[k].name.split(" ")[0]}'s profile</button></div>`);
+ $("#vbCrt").onclick=()=>{closeDrawer();openCreator(k)}}
+/* 30 days reuses the 90-day findings with its own numbers */
+function cutOf(c){const[s,g,b]=BX[90].cuts[c];if(days===90)return[s,g,b];const n=BX[30].cuts[c],f=(r,i)=>n[i]?[r[0],n[i][0],n[i][1],r[3],r[4]]:null;return[s,g.map(f).filter(Boolean),b.map((r,i)=>f(r,i+g.length)).filter(Boolean)]}
+function paintWW(){const[s,g,b]=cutOf(cut),u=BX[days].usual,it=r=>`<div class="vbit"><img src="${img(r[4])}" alt="" loading="lazy"><div><b>${r[0]}</b><p>${r[3]}</p><small>About ${Math.round(u*r[1])}K views each, from ${r[2]} Reel${r[2]>1?"s":""}</small></div><div class="m"><strong>${mx(r[1])}</strong><small>your usual</small></div></div>`;
+ $("#vbWW").innerHTML=`<p class="vbsum">${s}</p><div class="vbww"><div class="vbcol g"><h3><i>${ic("check",15)}</i>What's working</h3>${g.map(it).join("")}</div><div class="vbcol b"><h3><i>${ic("x",14)}</i>What isn't</h3>${b.map(it).join("")}</div></div>`}
+const card=([k,n,m,t])=>`<div class="vbcc"><div class="ccard" data-k="${k}" role="button" tabindex="0" aria-label="Open ${C[k].name}"><div class="cp"><img src="${img(k)}" alt="" loading="lazy"><div class="cbot"><span class="hd">@${C[k].h}</span></div></div><div class="cb"><b>${C[k].name}</b><small>${n} Reel${n>1?"s":""} for you</small><div class="cn"><div><span class="num">${fmt(Math.round(C[k].v*m/1e3)*1e3)}</span><em>Views each</em></div><div><span class="num">${mx(m)}</span><em>Of their usual</em></div></div></div></div><p>${t}</p></div>`;
+function next(){return`<div class="vbhd"><div><h1>Three things itra would do next</h1><p>Suggestions, based on your brand overview</p></div></div>${moves(true)}
+ <section class="vbs vbpi" aria-labelledby="vbPT"><div class="vbsh"><div><h2 id="vbPT">Creators to try next</h2><p id="vbPS"></p></div><span class="sp"></span><div class="seg" id="vbPSeg">${Object.keys(PIT).map(k=>`<button data-p="${k}">${k}</button>`).join("")}</div></div><div id="vbPit"></div></section>
+ <section class="vbs" aria-labelledby="vbOT"><div class="vbsh"><h2 id="vbOT">Small changes to your own Reels</h2></div><div class="vbsw2"><div><b>Start on skin, not on the pack</b><span>Reels that open on the shade get 2.1× your usual views. Ones that open on the pack get half.</span></div><div><b>Halve your product close-ups</b><span>They're more than a third of what you post, and among your weakest.</span></div><div><b>Keep offer Reels for sale weeks</b><span>They bring clicks then, and very few views the rest of the time.</span></div></div></section>`}
+const chips=(h,lab)=>`<div class="vbc">${BX.dna[h].map((x,i)=>`<span>${esc(x)}${edit?`<button data-h="${h}" data-x="${i}" aria-label="Remove ${esc(x)}">${ic("x",13)}</button>`:""}</span>`).join("")}${edit&&BX.dna[h].length<6?`<input data-h="${h}" placeholder="Add" aria-label="Add to ${lab}" maxlength="24">`:""}</div>`;
+const rules=(h,lab)=>`<ul class="vbdl">${BX.dna[h].map((x,i)=>`<li><span>${esc(x)}</span>${edit?`<button data-h="${h}" data-x="${i}" aria-label="Remove: ${esc(x)}">${ic("x",15)}</button>`:""}</li>`).join("")}${edit&&BX.dna[h].length<5?`<li><input data-h="${h}" placeholder="Add a rule" aria-label="Add to ${lab}" maxlength="80"></li>`:""}</ul>`;
+const more=(id,t,sub,html)=>`<details class="vbmo" data-o="${id}" ${opened.has(id)||edit&&id==="gl"?"open":""}><summary><b>${t}</b><span>${sub}</span>${ic("down",18)}</summary><div>${html}</div></details>`;
+function overview(){const d=BX[days];return`<div class="vbhd"><div><h1>SUGAR makes bold makeup that lasts through a full Indian day.</h1><p>2.4M followers. 104 posts in 90 days, 83% of them Reels.</p></div><span class="sp"></span><button class="btn ${edit?"":"o"}" id="vbEd" style="height:42px;border-radius:12px;flex:none">${edit?"Done":"Edit"}</button></div>
+ <section aria-label="Who you are"><div class="vbid">
+  <div><h3>How you sound</h3>${chips("sound","how you sound")}<p>Like a friend who does great makeup and won't waste your time. Short lines, some Hinglish, never preachy.</p></div>
+  <div><h3>How you look</h3><div class="vbsw" aria-hidden="true">${SW.map(c=>`<i style="background:${c}"></i>`).join("")}</div>${chips("look","how you look")}</div>
+  <div><h3>Who it's for</h3><div class="vbgr"><div><b>Working women, 25 to 34</b><span>Need one look that holds from the first meeting to dinner.</span></div><div><b>First makeup buyers, 18 to 24</b><span>Learning from Reels, and careful about price.</span></div><div><b>Wedding-season shoppers</b><span>Buy for functions, and want colour that stays in photos.</span></div></div></div>
+  <div><h3>Where you stand</h3><p class="big">Made for Indian skin tones and Indian weather, at a price you can buy again.</p><p>Most products sit between ₹299 and ₹899. That's above the drugstore brands and well under the luxury ones.</p></div></div></section>
+ <div class="vbhd vbch2"><div><h2>How you're doing</h2><p>You do best on a real face, not in a product shot. Compared with the ${days} days before.</p></div><span class="sp"></span><div class="seg" id="vbDays">${[30,90].map(n=>`<button data-d="${n}" aria-pressed="${n===days}">Last ${n} days</button>`).join("")}</div></div>
+ <div class="vbk">${d.kp.map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b><em class="${k[2]>0?"up":"dn"}">${k[2]>0?"Up":"Down"} ${Math.abs(k[2])}%</em></div>`).join("")}</div>
+ <section class="vbs" aria-labelledby="vbST"><div class="vbsh"><div><h2 id="vbST">Reels that stood out</h2><p>Open one to see why it did so well</p></div></div><div class="vbreel" style="grid-template-columns:${d.st.length===3?"repeat(3,minmax(0,1fr))":""}">${d.st.map((s,i)=>`<button class="vbrl" data-s="${i}"><span class="im" ${d.st.length===3?'style="aspect-ratio:1"':""}><img src="${img(s[0])}" alt=""><span class="tg">${s[1]}</span><span class="nb"><b>${s[2]}</b><small>${s[3]}</small></span></span><b>${CR[s[0]][0]}</b><small>${s[5]}</small></button>`).join("")}</div></section>
+ <section class="vbs" aria-labelledby="vbWT"><div class="vbsh"><div><h2 id="vbWT">Your Reels, broken down</h2></div><span class="sp"></span><div class="seg" id="vbSeg">${Object.keys(BX[90].cuts).map(k=>`<button data-c="${k}" aria-pressed="${k===cut}">${k}</button>`).join("")}</div></div><div id="vbWW" aria-live="polite"></div></section>
+ <section class="vbs" aria-labelledby="vbCT"><div class="vbsh"><div><h2 id="vbCT">Creators you've worked with</h2><p>Measured against each creator's own usual views, since you started</p></div></div><div class="vbcr"><p class="gl"><i>${ic("check",13)}</i>Worked best for you</p>${BX.best.map(card).join("")}<span class="dv" aria-hidden="true"></span><p class="gl bad"><i>${ic("x",12)}</i>Didn't land</p>${BX.weak.map(card).join("")}</div></section>
+ <section class="vbs" aria-labelledby="vbAT"><div class="vbsh"><h2 id="vbAT">Your followers are younger than your buyers</h2></div><div class="vbwho2"><div><h3>Who follows you</h3><b>Mostly 18 to 24</b><p>52% of your followers. Another 27% are 25 to 34.</p></div><div><h3>Who buys from you</h3><b>Mostly 25 to 34</b><p>45% of your buyers. Another 30% are 18 to 24.</p></div></div></section>
+ <section class="vbs" aria-labelledby="vbI2"><div class="vbsh"><div><h2 id="vbI2">Your rules for creators</h2><p>These go into every brief</p></div></div><div class="vbww"><div class="vbcol g"><h3><i>${ic("check",15)}</i>Do</h3>${rules("do","do")}</div><div class="vbcol b"><h3><i>${ic("x",14)}</i>Avoid</h3>${rules("avoid","avoid")}</div></div></section>
+ <section class="vbs" aria-label="More about your brand">${more("gl","At a glance","Links, products, ranges and competitors",`<dl class="vbgl"><div><dt>Website</dt><dd>${BR.site}</dd></div><div><dt>Instagram</dt><dd>@${BR.ig}</dd></div><div><dt>YouTube</dt><dd>SUGAR Cosmetics</dd></div><div><dt>What you sell</dt><dd>${chips("sells","what you sell")}</dd></div><div><dt>Your ranges</dt><dd>${chips("ranges","your ranges")}</dd></div><div><dt>Competitors</dt><dd>${chips("comp","competitors")}</dd></div></dl>`)}${more("po","Latest posts","The last four",`<div class="vbrp">${BX.posts.map(p=>`<div><span class="im"><img src="${img(p[0])}" alt="" loading="lazy"></span><b>${p[1]}</b><small>${p[2]}<br>${p[3]}</small></div>`).join("")}</div>`)}${more("qs","What itra couldn't find","Three questions only you can answer",`<div id="vbQs"></div>`)}${more("sr","What this is based on","Sources, documents and team notes",`<div class="vbsrc"><div><h3>Sources</h3><p>Public pages itra read</p><ul><li>@${BR.ig}<small>Instagram, 104 posts</small></li><li>${BR.site}<small>Website, 38 pages</small></li><li>News and interviews<small>6 articles</small></li></ul></div><div><h3>Brand documents</h3><p>Guidelines, shade charts or past briefs</p><ul id="vbDc"></ul><label class="btn o">${ic("upload",16)}Add a document<input type="file" class="sr" id="vbUp" accept=".pdf,.doc,.docx,.ppt,.pptx" multiple></label></div><div><h3>Team notes</h3><p>itra reads these before every suggestion</p><label class="sr" for="vbNt">Team notes</label><textarea id="vbNt" placeholder="For example: always show the product label">${esc(BX.note)}</textarea></div></div>`)}</section>
+ <div class="vbend">${orb()}<b>itra has three suggestions, and creators to try.</b><span class="sp"></span><button class="btn" id="vbNx">See what to do next</button></div>`}
+function bindProfile(B){$$("#vbBody .vbmo").forEach(e=>e.ontoggle=()=>opened[e.open?"add":"delete"](e.dataset.o));const keep=()=>{const y=scrollY;body(1);scrollTo({top:y,behavior:"instant"})};
+ $("#vbEd").onclick=()=>{edit=!edit;keep();if(!edit)toast("Brand details saved")};
+ B.querySelectorAll("button[data-x]").forEach(b=>b.onclick=()=>{BX.dna[b.dataset.h].splice(+b.dataset.x,1);keep()});
+ B.querySelectorAll("input[data-h]").forEach(n=>{const h=n.dataset.h;n.onkeydown=e=>{const v=n.value.trim();if(e.key==="Enter"&&v){BX.dna[h].push(v);n.value="";keep();const m=$$("#vbBody input[data-h]").find(x=>x.dataset.h===h);m&&m.focus({preventScroll:true})}};
+  n.onchange=()=>{const v=n.value.trim();if(v&&n.isConnected){BX.dna[h].push(v);n.value="";setTimeout(keep,150)}}});
+ const qs=()=>{$("#vbQs").innerHTML=BX.asks.map(([q,p],i)=>`<form class="vbq" data-q="${i}"><label for="vbq${i}">${q}</label>${BX.ans[i]?`<div class="an">${ic("check",17)}<span>${esc(BX.ans[i])}</span><button type="button" class="vbwhy" data-ch="${i}">Change</button></div>`:`<input id="vbq${i}" placeholder="${p}" maxlength="90"><button class="btn o">Save</button>`}</form>`).join("");
+  $$("#vbQs form").forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector("input")?.value.trim();if(!v)return;BX.ans[f.dataset.q]=v;qs()});
+  $$("#vbQs [data-ch]").forEach(b=>b.onclick=()=>{const i=b.dataset.ch,v=BX.ans[i];delete BX.ans[i];qs();const n=$("#vbq"+i);n.value=v;n.focus()})};qs();
+ const dc=()=>$("#vbDc").innerHTML=BX.docs.map(d=>`<li>${esc(d[0])}<small>${d[1]}</small></li>`).join("");dc();
+ $("#vbUp").onchange=e=>{[...e.target.files].forEach(f=>BX.docs.push([f.name,"Added just now"]));e.target.value="";dc()};
+ $("#vbNt").oninput=e=>BX.note=e.target.value}
+function body(still){const B=$("#vbBody");B.innerHTML=(tab==="ins"?overview():next())+`<p class="note" style="margin-top:40px">Prototype: every number, creator result and brand detail here is sample data.</p>`;B.style.animation="none";if(!still){B.offsetWidth;B.style.animation=""}
+ $$("#vBrand [role=tab]").forEach(t=>t.setAttribute("aria-selected",t.dataset.t===tab));
+ if(tab==="next"){bindMoves(B);paintPit();return}
+ bindProfile(B);paintWW();$$("#vbSeg button").forEach(b=>b.onclick=()=>{cut=b.dataset.c;$$("#vbSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));paintWW()});
+ $$("#vbDays button").forEach(b=>b.onclick=()=>{days=+b.dataset.d;const y=scrollY;body(1);scrollTo({top:y,behavior:"instant"})});
+ $$("#vbBody .vbrl").forEach(b=>b.onclick=()=>openReel(BX[days].st[b.dataset.s]));
+ $$("#vbBody .ccard").forEach(e=>{const o=()=>openCreator(e.dataset.k,[...BX.best,...BX.weak].map(x=>x[0]));e.onclick=o;e.onkeydown=v=>{if(v.key==="Enter")o()}});
+ $("#vbNx").onclick=()=>go("next")}
+function go(t){tab=t;edit=false;body();scrollTo({top:0})}
+function frame(){V.innerHTML=`<div class="vbtabs" role="tablist"><button role="tab" data-t="ins">Brand overview</button><button role="tab" data-t="next">${orb()}What to do next</button></div><div id="vbBody"></div>`;
+ $$("#vBrand [role=tab]").forEach(t=>t.onclick=()=>go(t.dataset.t));body()}
+window.__brand=async()=>{if(ready||busy)return;busy=true;V.innerHTML=`<div class="vbload">${orb("",true)}<p><span class="shim">Reading your last 86 Reels</span></p></div>`;await wait(900);ready=true;frame()};
+const hs=document.createElement("section");hs.className="hxsec";hs.setAttribute("aria-labelledby","hxMvT");
+hs.innerHTML=`<div class="hxh"><div><h2 id="hxMvT">What to do next</h2><p>Suggestions from itra, based on your last 86 Reels</p></div><span class="sp"></span><button class="hxlink" id="hxBr">See your brand ${ic("arr",16)}</button></div>${moves()}`;
+$("#vHome .hx").after(hs);bindMoves(hs);$("#hxBr").onclick=()=>{tab="ins";if(ready)body();show("brand")}}
+
+window.__proto={show,openList,openSave,openIdeas,LISTS,openModal,openSearchTab,openCreator,openCampaignInfo,openCampaign,openCamp,CAMPS,closeIntro,growToTab,goSearch,sx,results,countOf,parseQ,chipList};
 }
 </script>
 </body>
