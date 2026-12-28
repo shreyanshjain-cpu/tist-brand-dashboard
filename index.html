@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIST brand login</title>
+<meta name="claude:search" content="Clickable prototype of the TIST brand sign-up: phone number and OTP login with a tap-to-fill SMS, then brand name, website and Instagram checked live, a friendly wrong-handle or part-of-a-group check, quick questions on what the brand sells, who buys and the creator vibe, and a learning moment that ends with matched creators. A brand card builds itself live beside the questions, over a painted sky and blue liquid glass.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* TIST brand login · same sky + glass language as dashboard v5.3
+   one question per screen, a brand card that builds itself, nothing bold */
+:root{color-scheme:dark;--ink:#0a1b31;--ice:#e3f1fc;--w8:rgba(255,255,255,.86);--w6:rgba(255,255,255,.66);--w4:rgba(255,255,255,.46);--w2:rgba(255,255,255,.22);--w1:rgba(255,255,255,.12);--w05:rgba(255,255,255,.07);
+ --glass:linear-gradient(180deg,rgba(140,190,255,.30),rgba(10,60,170,.38));--gb:rgba(255,255,255,.32);--blur:blur(28px) saturate(170%);
+ --gsh:inset 0 1px 0 rgba(255,255,255,.42),0 24px 60px rgba(4,22,66,.3),0 2px 8px rgba(4,22,66,.12);
+ --out:cubic-bezier(.22,1,.36,1);--back:cubic-bezier(.34,1.56,.64,1);--mono:"Geist Mono",ui-monospace,Menlo,monospace;--ok:#7dffa8;--bad:#ff9a8a}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
+body{background:#0b3fa8;color:#fff;font:400 15px/1.45 "Geist","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.035em;line-height:1.06}b{font-weight:500}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}svg{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#wall{position:fixed;inset:-3%;background:url(img/wall-cloudhill.jpg) 58% 100%/cover no-repeat;animation:kb 70s ease-in-out infinite alternate;z-index:0}
+#wall::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,40,110,.34),rgba(0,40,110,.08) 55%,transparent 75%)}
+@keyframes kb{to{transform:scale(1.05) translate(-1.2%,-.8%)}}
+.glass{position:relative;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb);box-shadow:var(--gsh)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 0 0,rgba(255,255,255,.18),transparent 55%)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes fade{from{opacity:0}}@keyframes pop{40%{transform:scale(1.18)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shim{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,rgba(255,255,255,.72) 40%,#fff 50%,rgba(255,255,255,.72) 60%);background-size:250% 100%;animation:shim 2.2s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:-50% 0}}
+
+/* shell */
+.top{position:fixed;z-index:5;left:28px;right:28px;top:22px;display:flex;align-items:center;gap:12px}
+.lmark{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--ice);display:grid;place-items:center;font-size:10.5px;letter-spacing:.14em;text-indent:.14em;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 6px 18px rgba(0,20,70,.3)}
+.top .wm{font-size:15px;color:var(--w8)}.top .sp{flex:1}
+.help{height:36px;padding:0 14px;border-radius:999px;font-size:13.5px;display:flex;align-items:center;gap:7px}
+.stage{position:relative;z-index:1;height:100vh;display:grid;grid-template-columns:minmax(0,540px) minmax(0,420px);justify-content:center;align-items:center;gap:56px;padding:90px 28px 40px}
+
+/* question card */
+.card{border-radius:30px;padding:26px 30px 28px;min-height:450px;display:flex;flex-direction:column;overflow:hidden}
+.ch{display:flex;align-items:center;gap:10px;height:34px;margin-bottom:22px}
+.back{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--w1);border:1px solid var(--w2);transition:opacity .25s,transform .2s var(--back)}
+.back:hover{transform:translateX(-2px)}.back[hidden]{display:grid;opacity:0;pointer-events:none}
+.bars{flex:1;display:grid;grid-auto-flow:column;gap:5px}
+.bars i{height:4px;border-radius:4px;background:var(--w2);overflow:hidden;position:relative}
+.bars i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}
+.bars i.on::after{transform:scaleX(1)}
+.stp{font:400 11px var(--mono);letter-spacing:.1em;color:var(--w6);white-space:nowrap;min-width:52px;text-align:right}
+.steps{position:relative;flex:1;display:grid}
+.step{grid-area:1/1;display:flex;flex-direction:column;opacity:0;transform:translateX(26px);pointer-events:none;transition:opacity .35s,transform .5s var(--out);visibility:hidden}
+.step.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.step.left{transform:translateX(-26px)}
+.eyebrow{font-size:13.5px;color:var(--w6);margin-bottom:10px}
+.step h1{font-size:40px;letter-spacing:-.045em}
+.step h2{font-size:32px;letter-spacing:-.04em}
+.lead{color:var(--w8);margin:10px 0 0;font-size:15.5px}
+.grow{flex:1;min-height:20px}
+.field{position:relative;display:flex;align-items:center;gap:10px;height:58px;padding:0 8px 0 16px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid var(--w2);transition:border-color .2s,background .2s,box-shadow .2s;margin-top:24px}
+.field:focus-within{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.14);box-shadow:0 0 0 4px rgba(255,255,255,.1)}
+.field input{flex:1;background:none;border:0;outline:0;font-size:18px;height:100%;letter-spacing:.01em}
+.field input::placeholder{color:var(--w4)}
+.field .pre{color:var(--w6);font-size:17px;white-space:nowrap}
+.field + .field{margin-top:12px}
+.st{width:26px;height:26px;display:grid;place-items:center;flex:none}
+.st .ring{width:18px;height:18px;border-radius:50%;border:2px solid var(--w2);border-top-color:#fff;animation:spin .8s linear infinite}
+.st .ok{width:24px;height:24px;border-radius:50%;background:var(--ok);color:var(--ink);display:grid;place-items:center;animation:pop .4s var(--back)}
+.cc{display:flex;align-items:center;gap:6px;height:42px;padding:0 10px 0 6px;border-radius:13px;background:var(--w1);font-size:15px;position:relative}
+.cc select{position:absolute;inset:0;opacity:0;cursor:pointer}
+.note{font-size:13px;color:var(--w6);margin-top:12px;min-height:19px;transition:color .2s}
+.note.bad{color:var(--bad)}
+.btn{height:54px;border-radius:17px;background:#fff;color:var(--ink);font-size:16px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 26px rgba(4,22,66,.25);transition:transform .2s var(--back),opacity .25s;width:100%;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.42;pointer-events:none}
+.btn .ring{width:18px;height:18px;border-radius:50%;border:2px solid rgba(10,27,49,.2);border-top-color:var(--ink);animation:spin .8s linear infinite}
+.btn.o{background:rgba(255,255,255,.12);color:#fff;border:1px solid var(--w2);box-shadow:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.link{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--w4);font-size:13.5px}
+.fine{font-size:12.5px;color:var(--w6);margin-top:14px;text-align:center}
+.kbd{font:400 11px var(--mono);padding:2px 6px;border-radius:6px;background:var(--w1);color:var(--w8)}
+.ent{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:12.5px;color:var(--w6)}
+
+/* otp */
+.otp{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:26px}
+.otp input{height:64px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid var(--w2);text-align:center;font-size:26px;outline:0;caret-color:#fff;transition:border-color .2s,background .2s,transform .2s var(--back)}
+.otp input:focus{border-color:rgba(255,255,255,.8);background:rgba(255,255,255,.16)}
+.otp input.f{animation:pop .3s var(--back)}
+.otp.bad input{border-color:var(--bad)}.otp.bad{animation:shake .4s}
+.otp.ok input{border-color:var(--ok);background:rgba(125,255,168,.14)}
+.otp.ok input:nth-child(n){transition-delay:calc(var(--i)*40ms)}
+.resend{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:13.5px;color:var(--w6)}
+.resend button{color:#fff;text-decoration:underline;text-underline-offset:3px}.resend button:disabled{color:var(--w4);text-decoration:none;cursor:default}
+.sms{position:fixed;z-index:40;left:50%;top:16px;width:min(380px,calc(100vw - 24px));transform:translate(-50%,-140%);border-radius:22px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;background:rgba(245,247,250,.92);color:#111;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 18px 40px rgba(0,20,60,.35);transition:transform .55s var(--back);text-align:left}
+.sms.show{transform:translate(-50%,0)}
+.sms .ap{width:38px;height:38px;border-radius:10px;background:linear-gradient(#5df27a,#21c23e);display:grid;place-items:center;color:#fff;flex:none}
+.sms .t{display:flex;justify-content:space-between;font-size:12.5px;color:#666}.sms .t b{color:#111}
+.sms p{margin:2px 0 0;font-size:14px;line-height:1.35}
+.sms .tap{display:block;margin-top:6px;font-size:12px;color:#0a6cff}
+
+/* suggestions */
+.sug{margin-top:8px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 14px 34px rgba(4,22,66,.25);display:none;animation:up .25s var(--out)}
+.sug.show{display:block}
+.sug button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;text-align:left;transition:background .15s}
+.sug button:hover,.sug button.hl{background:#eef3fb}
+.sug .sl{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:14px;flex:none}
+.sug small{display:block;color:#6b6f76;font-size:12.5px}
+.sug .new{color:#6b6f76}
+
+/* preview rows (website / ig) */
+.pv{display:flex;align-items:center;gap:10px;margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--w05);border:1px solid var(--w1);font-size:13px;color:var(--w8);animation:up .35s var(--out)}
+.pv .fav{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;color:#fff;flex:none}
+.pv .n{font:400 11px var(--mono);color:var(--w6);margin-left:auto;white-space:nowrap}
+
+/* check */
+.chk{margin-top:18px;padding:16px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid var(--w2);animation:up .4s var(--out) both}
+.chk + .chk{margin-top:10px}
+.chk .q{display:flex;gap:12px;align-items:flex-start}
+.chk .ic{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.chk b{display:block;font-size:15.5px}.chk p{margin:3px 0 0;color:var(--w8);font-size:13.5px}
+.chk .opts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chk .opts button{height:38px;padding:0 14px;border-radius:12px;background:var(--w1);border:1px solid var(--w2);font-size:13.5px;transition:background .2s}
+.chk .opts button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.chk .gin{display:none;margin-top:10px}.chk .gin.show{display:block;animation:up .3s var(--out)}
+.chk .gin input{width:100%;height:44px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid var(--w2);padding:0 12px;outline:0;font-size:15px}
+.chk.done{opacity:.8}
+
+/* chips */
+.qs{display:flex;flex-direction:column;gap:18px;margin-top:20px}
+.ql{font-size:13px;color:var(--w6);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:40px;padding:0 14px 0 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--w2);display:flex;align-items:center;gap:8px;font-size:14px;transition:background .2s,border-color .2s,transform .2s var(--back),color .2s}
+.chip:hover{transform:translateY(-2px);background:rgba(255,255,255,.16)}
+.chip[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.chip .sw{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+
+/* learning */
+.learn{align-items:center;text-align:center;justify-content:center}
+.big{position:relative;width:120px;height:120px;margin:6px auto 18px}
+.big .orbw{width:120px;height:120px}
+.pring{position:absolute;inset:-10px;transform:rotate(-90deg)}
+.pring circle{fill:none;stroke-width:3}
+.ls{list-style:none;padding:0;margin:22px auto 0;width:min(340px,100%);text-align:left}
+.ls li{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:14.5px;color:var(--w4);transition:color .3s}
+.ls li.on{color:#fff}.ls li.dn{color:var(--w8)}
+.ls .d{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--w2);display:grid;place-items:center;flex:none}
+.ls li.on .d{border-color:#fff;border-top-color:transparent;animation:spin .8s linear infinite}
+.ls li.dn .d{background:var(--ok);border-color:var(--ok);color:var(--ink);animation:pop .4s var(--back)}
+.faces{display:flex;justify-content:center;margin-top:16px;height:46px}
+.faces img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9);margin-left:-10px;box-shadow:0 6px 14px rgba(0,0,0,.25);animation:up .5s var(--back) both}
+
+/* ready */
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.mc{background:#fff;color:var(--ink);border-radius:18px;padding:6px 6px 11px;box-shadow:0 10px 24px rgba(4,22,66,.22);animation:up .5s var(--back) both}
+.mc .im{position:relative;aspect-ratio:4/5;border-radius:13px;overflow:hidden}
+.mc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.mc .im span{position:absolute;left:7px;bottom:6px;color:#fff;font-size:11px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.mc b{display:block;font-size:13.5px;margin:8px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc small{display:block;font-size:11.5px;color:#6b6f76;margin:0 4px}
+.stat{display:flex;gap:10px;margin-top:16px}
+.stat div{flex:1;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid var(--w1)}
+.stat b{display:block;font-size:24px;letter-spacing:-.03em}.stat small{font-size:12px;color:var(--w6)}
+a.btn{text-decoration:none}
+
+/* right side: brand card + teaser */
+.side{position:relative;height:540px}
+.tz,.bc{position:absolute;inset:0;transition:opacity .6s,transform .7s var(--out)}
+.tz{display:flex;align-items:center;justify-content:center}
+.tz.off{opacity:0;transform:scale(.94);pointer-events:none}
+.tc{position:absolute;width:200px;background:#fff;color:var(--ink);border-radius:22px;padding:7px 7px 14px;box-shadow:0 22px 50px rgba(4,22,66,.3);animation:bob 6s ease-in-out infinite}
+.tc .im{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden}.tc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.tc .ft{position:absolute;left:10px;right:8px;bottom:8px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:12px}
+.tc .ft span:last-child{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.14)}
+.tc b{display:block;font-size:15px;margin:10px 6px 0}.tc small{display:block;color:#6b6f76;font-size:12px;margin:2px 6px 0}
+.tc .ns{display:flex;gap:18px;margin:10px 6px 0}.tc .ns div{font-size:19px;letter-spacing:-.02em}.tc .ns small{margin:1px 0 0;font-size:11px}
+.tc:nth-child(1){transform:translate(-120px,30px) rotate(-7deg);animation-delay:-2s;z-index:1}
+.tc:nth-child(2){transform:translate(0,-20px);z-index:3}
+.tc:nth-child(3){transform:translate(120px,40px) rotate(7deg);animation-delay:-4s;z-index:2}
+@keyframes bob{50%{margin-top:-12px}}
+.tz .cap{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:15px;color:var(--w8);text-shadow:0 1px 12px rgba(0,30,90,.4)}
+.bc{display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.94);pointer-events:none}
+.bc.on{opacity:1;transform:none;pointer-events:auto}
+.brand{position:relative;width:100%;max-width:380px;background:#fff;color:var(--ink);border-radius:28px;overflow:hidden;box-shadow:0 28px 60px rgba(4,22,66,.32)}
+.bn{height:104px;position:relative;background:linear-gradient(120deg,#cfe0f7,#eef3fb);transition:background .8s}
+.bn::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 120% at 100% 0,rgba(255,255,255,.55),transparent 60%)}
+.lg{position:absolute;left:22px;top:70px;width:68px;height:68px;border-radius:20px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:28px;letter-spacing:-.04em;border:4px solid #fff;z-index:1;transition:background .5s}
+.lg.pop{animation:pop .45s var(--back)}
+.bb{padding:40px 22px 22px}
+.bname{font-size:24px;letter-spacing:-.03em;min-height:30px;transition:color .3s}
+.bname.ph{color:#b7bcc5}
+.blines{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.bl{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#9aa0a9;transition:color .3s}
+.bl.set{color:#3b4049}
+.bl .ok2{margin-left:auto;width:18px;height:18px;border-radius:50%;background:#1f9d55;color:#fff;display:none;place-items:center}
+.bl.set .ok2{display:grid;animation:pop .4s var(--back)}
+.bsec{margin-top:16px;padding-top:14px;border-top:1px solid #eef0f3}
+.bsec .lb{font-size:11.5px;color:#8a8f98;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+.tags span{height:28px;padding:0 11px;border-radius:999px;background:#f1f3f6;font-size:12.5px;display:flex;align-items:center;gap:6px;animation:up .3s var(--back)}
+.tags span i{width:9px;height:9px;border-radius:50%}
+.tags .e{background:none;border:1px dashed #d8dce2;color:#a5abb4}
+.ready{display:flex;align-items:center;gap:10px;margin-top:16px}
+.ready .bar{flex:1;height:6px;border-radius:6px;background:#eef0f3;overflow:hidden}.ready .bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#24467a,#4f7fbe);transition:width .7s var(--out)}
+.ready span{font:400 11.5px var(--mono);color:#6b6f76;min-width:34px;text-align:right}
+.toast{position:fixed;z-index:50;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);display:flex;align-items:center;gap:8px;font-size:13.5px;box-shadow:0 14px 34px rgba(4,22,66,.3);transition:transform .45s var(--back),opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.sample{position:fixed;z-index:3;right:28px;bottom:18px;font-size:11.5px;color:var(--w6)}
+
+/* orb */
+.orbw{position:relative;border-radius:50%;flex:none;display:block;width:24px;height:24px}
+.orbw::after{z-index:2;content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,#e3f1fc77,#e3f1fc00 42%);box-shadow:0 0 0 1px #e3f1fc33 inset}
+.orb{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0a1b31;isolation:isolate;display:block}
+.orb i{position:absolute;border-radius:50%;filter:blur(var(--b,3px))}
+.orb i:nth-child(1){width:78%;height:78%;left:-14%;top:-10%;background:#24467a;animation:ob1 7s ease-in-out infinite}
+.orb i:nth-child(2){width:70%;height:70%;right:-16%;top:6%;background:#4f7fbe;animation:ob2 9s ease-in-out infinite}
+.orb i:nth-child(3){width:72%;height:72%;left:8%;bottom:-24%;background:#16304f;animation:ob3 8s ease-in-out infinite}
+.orb i:nth-child(4){width:36%;height:36%;left:30%;top:24%;background:#e3f1fc;opacity:.55;animation:ob4 6s ease-in-out infinite}
+.orb.busy i{animation-duration:1.8s}
+@keyframes ob1{33%{transform:translate(38%,22%) scale(1.15)}66%{transform:translate(12%,48%) scale(.9)}}
+@keyframes ob2{40%{transform:translate(-42%,30%) scale(1.2)}75%{transform:translate(-10%,-14%) scale(.92)}}
+@keyframes ob3{30%{transform:translate(26%,-40%) scale(1.1)}70%{transform:translate(-22%,-18%) scale(.95)}}
+@keyframes ob4{50%{transform:translate(-14%,12%) scale(1.3);opacity:.3}}
+
+@media (max-width:980px){
+ body{overflow:auto}.stage{grid-template-columns:minmax(0,560px);height:auto;min-height:100vh;padding:84px 14px 60px;gap:18px}
+ .side{height:auto;order:-1}.tz{display:none}.bc{position:relative;inset:auto}.bc:not(.on){display:none}
+ .brand{max-width:none;display:grid;grid-template-columns:auto 1fr;align-items:center;border-radius:22px}
+ .bn{display:none}.lg{position:static;width:48px;height:48px;border-radius:14px;font-size:20px;border:0;margin:12px 0 12px 12px}
+ .bb{padding:12px 14px}.bname{font-size:18px}.blines,.bsec{display:none}.ready{margin-top:6px}
+ .card{min-height:0;padding:22px 20px}.step h1{font-size:32px}.step h2{font-size:26px}
+ .otp{gap:6px}.otp input{height:54px;font-size:22px}
+ .top{left:14px;right:14px;top:14px}.sample{display:none}
+}
+</style>
+</head>
+<body>
+<div id="wall" aria-hidden="true"></div>
+<header class="top"><span class="lmark">tist</span><span class="wm">for brands</span><span class="sp"></span><button class="help glass" id="help"><span data-i="help" data-s="15"></span>Need help?</button></header>
+
+<button class="sms" id="sms" aria-label="Fill the code from this message"><span class="ap" data-i="msg" data-s="20"></span><span style="flex:1"><span class="t"><b>Messages</b><span>now</span></span><p id="smsT"></p><span class="tap">Tap to fill the code</span></span></button>
+
+<main class="stage">
+ <section class="card glass" aria-live="polite">
+  <div class="ch"><button class="back" id="back" aria-label="Back" data-i="chl" data-s="17" hidden></button><div class="bars" id="bars"></div><span class="stp" id="stp"></span></div>
+  <div class="steps" id="steps">
+
+   <!-- 0 welcome -->
+   <div class="step" data-s="welcome">
+    <div class="eyebrow">TIST for brands</div>
+    <h1>Find creators who already feel like your brand.</h1>
+    <p class="lead">Tell us who you are in about a minute. We read your website and Instagram, then line up creators who fit.</p>
+    <div class="grow"></div>
+    <button class="btn" data-next>Continue with phone <span data-i="arr" data-s="17"></span></button>
+    <p class="fine">Already have an account? Same way in, just your phone.</p>
+   </div>
+
+   <!-- 1 phone -->
+   <div class="step" data-s="phone">
+    <h2>What's your phone number?</h2>
+    <p class="lead">We'll text you a 6-digit code. No passwords to remember.</p>
+    <label class="field" for="ph"><span class="cc"><span id="ccL">🇮🇳 +91</span><span data-i="down" data-s="13"></span><select id="cc" aria-label="Country code"><option value="+91">India +91</option><option value="+971">UAE +971</option><option value="+44">UK +44</option><option value="+1">US +1</option></select></span><input id="ph" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" aria-label="Phone number"><span class="st" id="phS"></span></label>
+    <div class="note" id="phN">Use the number your team can reach.</div>
+    <div class="grow"></div>
+    <button class="btn" id="sendB" disabled>Send code</button>
+    <div class="ent"><span>By continuing you agree to TIST's terms.</span><span><span class="kbd">Enter</span> to continue</span></div>
+   </div>
+
+   <!-- 2 otp -->
+   <div class="step" data-s="otp">
+    <h2>Enter the code</h2>
+    <p class="lead">Sent to <b id="phShow"></b> · <button class="link" data-go="phone">Edit</button></p>
+    <div class="otp" id="otp">${OTPS}</div>
+    <div class="resend"><span id="otpN">It can take a few seconds.</span><button id="resend" disabled>Resend in 0:30</button></div>
+    <div class="grow"></div>
+    <button class="btn" id="verB" disabled>Verify</button>
+   </div>
+
+   <!-- 3 name -->
+   <div class="step" data-s="name">
+    <div class="eyebrow">You're in. Now, your brand.</div>
+    <h2>What's your brand called?</h2>
+    <div style="position:relative"><label class="field" for="bn"><span data-i="leaf" data-s="18" style="opacity:.7"></span><input id="bn" autocomplete="organization" placeholder="e.g. SUGAR Cosmetics" aria-label="Brand name" aria-autocomplete="list" aria-controls="sug"></label>
+    <div class="sug" id="sug" role="listbox"></div></div>
+    <div class="note">Pick from the list if it shows up. We'll fill the rest for you.</div>
+    <div class="grow"></div>
+    <button class="btn" id="nameB" disabled>Continue</button>
+   </div>
+
+   <!-- 4 links -->
+   <div class="step" data-s="links">
+    <h2>Where can we find <span id="bnTitle">you</span>?</h2>
+    <p class="lead">We read these to learn your look, tone and audience.</p>
+    <label class="field" for="web"><span class="pre">https://</span><input id="web" inputmode="url" placeholder="yourbrand.com" aria-label="Website"><span class="st" id="webS"></span></label>
+    <div id="webP"></div>
+    <label class="field" for="ig"><span data-i="ig" data-s="18" style="opacity:.75"></span><span class="pre" style="margin-left:-4px">@</span><input id="ig" placeholder="yourbrand" aria-label="Instagram handle" style="margin-left:-6px"><span class="st" id="igS"></span></label>
+    <div id="igP"></div>
+    <div class="grow"></div>
+    <button class="btn" id="linkB" disabled>Continue</button>
+   </div>
+
+   <!-- 5 check -->
+   <div class="step" data-s="check">
+    <h2>Quick check</h2>
+    <p class="lead">A couple of things didn't line up. No problem, just tell us.</p>
+    <div id="chks"></div>
+    <div class="grow"></div>
+    <button class="btn" id="chkB" disabled>Looks right</button>
+   </div>
+
+   <!-- 6 sell -->
+   <div class="step" data-s="sell">
+    <h2>What do you sell?</h2>
+    <p class="lead">Pick up to three. It points us at the right corners of Instagram.</p>
+    <div class="qs"><div class="chips" id="cSell"></div></div>
+    <div class="grow"></div>
+    <button class="btn" id="sellB" disabled>Continue</button>
+   </div>
+
+   <!-- 7 audience -->
+   <div class="step" data-s="aud">
+    <h2>Who buys from you?</h2>
+    <div class="qs">
+     <div><div class="ql">Mostly</div><div class="chips" id="cWho"></div></div>
+     <div><div class="ql">Age</div><div class="chips" id="cAge"></div></div>
+     <div><div class="ql">Where</div><div class="chips" id="cWhere"></div></div>
+    </div>
+    <div class="grow"></div>
+    <button class="btn" id="audB" disabled>Continue</button>
+   </div>
+
+   <!-- 8 vibe -->
+   <div class="step" data-s="vibe">
+    <h2>How should creators feel?</h2>
+    <p class="lead">Pick the vibe you want on your feed. Up to three.</p>
+    <div class="qs"><div class="chips" id="cVibe"></div></div>
+    <div class="grow"></div>
+    <button class="btn" id="vibeB" disabled>Learn my brand <span data-i="spark" data-s="16"></span></button>
+   </div>
+
+   <!-- 9 learning -->
+   <div class="step learn" data-s="learn">
+    <div class="big"><svg class="pring" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" stroke="rgba(255,255,255,.18)"/><circle id="pr" cx="70" cy="70" r="66" stroke="#fff" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="414.7" style="transition:stroke-dashoffset .5s var(--out)"/></svg><span class="orbw"><span class="orb busy" style="--b:9px"><i></i><i></i><i></i><i></i></span></span></div>
+    <h2 class="shim" id="lT">Learning your brand</h2>
+    <ul class="ls" id="ls"></ul>
+    <div class="faces" id="faces"></div>
+   </div>
+
+   <!-- 10 ready -->
+   <div class="step" data-s="ready">
+    <div class="eyebrow" id="rE">All set</div>
+    <h2 id="rT">Your brand is ready</h2>
+    <div class="stat"><div><b>48</b><small>creators fit you</small></div><div><b>6</b><small>under ₹0.80 CPV</small></div><div><b>2</b><small>new today</small></div></div>
+    <div class="mini" id="mini"></div>
+    <div class="grow"></div>
+    <a class="btn" id="goDash" href="https://claude.ai/artifact/5dkfip2EhCrfR8tbrq9UmC" target="_blank" rel="noopener">Open my dashboard <span data-i="arr" data-s="17"></span></a>
+    <p class="fine"><button class="link" id="again">Start over</button></p>
+   </div>
+  </div>
+ </section>
+
+ <aside class="side" aria-label="Your brand">
+  <div class="tz" id="tz">
+   <div class="tc"><div class="im"><img src="img/kavya.jpg" alt=""><div class="ft"><span>@kavya.lotus</span><span>Kochi</span></div></div><b>Kavya Nair</b><small>Festive &amp; bridal makeup</small><div class="ns"><div>54.3K<small>Followers</small></div><div>₹0.82<small>Est. CPV</small></div></div></div>
+   <div class="tc"><div class="im"><img src="img/rhea.jpg" alt=""><div class="ft"><span>@rheamakes</span><span>Mumbai</span></div></div><b>Rhea Malhotra</b><small>Makeup &amp; skin</small><div class="ns"><div>22.7K<small>Followers</small></div><div>₹0.88<small>Est. CPV</small></div></div></div>
+   <div class="tc"><div class="im"><img src="img/shreya.jpg" alt=""><div class="ft"><span>@curlsandcalm</span><span>Delhi</span></div></div><b>Shreya Batra</b><small>GRWM &amp; tutorials</small><div class="ns"><div>48.9K<small>Followers</small></div><div>₹0.84<small>Est. CPV</small></div></div></div>
+   <div class="cap">48,210 creators, matched to your brand.</div>
+  </div>
+  <div class="bc" id="bc">
+   <div class="brand">
+    <div class="bn" id="bnr"></div><div class="lg" id="blg">?</div>
+    <div class="bb">
+     <div class="bname ph" id="bnm">Your brand</div>
+     <div class="blines">
+      <div class="bl" id="blW"><span data-i="globe" data-s="15"></span><span id="blWt">Website</span><span class="ok2" data-i="check" data-s="11"></span></div>
+      <div class="bl" id="blI"><span data-i="ig" data-s="15"></span><span id="blIt">Instagram</span><span class="ok2" data-i="check" data-s="11"></span></div>
+     </div>
+     <div class="bsec"><div class="lb">Sells</div><div class="tags" id="tSell"><span class="e">Pick what you sell</span></div></div>
+     <div class="bsec"><div class="lb">Audience</div><div class="tags" id="tAud"><span class="e">Who buys from you</span></div></div>
+     <div class="bsec"><div class="lb">Creator vibe</div><div class="tags" id="tVibe"><span class="e">How creators should feel</span></div></div>
+     <div class="ready"><div class="bar"><i id="rdy"></i></div><span id="rdyN">0%</span></div>
+    </div>
+   </div>
+  </div>
+ </aside>
+</main>
+<div class="sample">Prototype · sample data</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait=ms=>new Promise(r=>setTimeout(r,reduced?Math.min(ms,40):ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const IC={arr:'<path d="M5 12h14M13 6l6 6-6 6"/>',chl:'<path d="m15 6-6 6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',check:'<path d="m5 12.5 4.5 4.5L19 7"/>',
+spark:'<path d="M12 3c.5 4.5 2.5 6.5 7 7-4.5.5-6.5 2.5-7 7-.5-4.5-2.5-6.5-7-7 4.5-.5 6.5-2.5 7-7z"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17h.01"/>',
+leaf:'<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19 13 11"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||""}</svg>`;
+const paint=r=>r.querySelectorAll("[data-i]").forEach(e=>{if(!e.dataset.p){e.insertAdjacentHTML("afterbegin",ic(e.dataset.i,+e.dataset.s||18));e.dataset.p=1}});
+$("#otp").innerHTML=[0,1,2,3,4,5].map(i=>`<input inputmode="numeric" maxlength="1" autocomplete="${i?"off":"one-time-code"}" aria-label="Digit ${i+1}" style="--i:${i}">`).join("");
+paint(document);
+let tt;function toast(t){const e=$("#toast");e.innerHTML=ic("spark",15)+esc(t);e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2400)}
+$("#help").onclick=()=>toast("Help chat comes in a later version");
+
+/* ---------- sample data ---------- */
+const BRANDS=[
+ {name:"SUGAR Cosmetics",web:"sugarcosmetics.com",ig:"trysugar",c:"#111111",desc:"Makeup for lips, eyes and face",f:"3.1M",p:"4,812"},
+ {name:"Kora Botanicals",web:"lumenbrands.in",ig:"kora.botanicals",c:"#6b7f4e",desc:"Lumen Brands · home of Kora and Saar",f:"48K",p:"612"},
+ {name:"Mitti & Moss",web:"mittiandmoss.in",ig:"mittimoss",c:"#9a6a4a",desc:"Clay-first skincare",f:"92K",p:"1,204"},
+ {name:"Saar Haircare",web:"lumenbrands.in",ig:"saarhair",c:"#2d5b8a",desc:"Lumen Brands · home of Kora and Saar",f:"31K",p:"388"}
+];
+const SELL=[["Makeup","#e35d6a"],["Skincare","#e8b9a0"],["Haircare","#8a5a3c"],["Fragrance","#c9a7e8"],["Fashion","#2b2b2b"],["Wellness","#7fb38a"],["Food & drink","#f2a33a"],["Home","#b8c4cf"],["Tech","#4f7fbe"]];
+const WHO=["Women","Men","Everyone"],AGE=["18–24","25–34","35–44","45+"],WHERE=["Metros","Tier 2 & 3","All India","Abroad"];
+const VIBE=[["Bold","#c1272d"],["Playful","#ff8fb1"],["Calm","#9cc5d9"],["Luxe","#b8935a"],["Funny","#ffc83d"],["Honest & raw","#a7a39b"],["Aesthetic","#e7d6c6"],["Desi","#e06c2b"]];
+
+/* ---------- state ---------- */
+const STEPS=["welcome","phone","otp","name","links","check","sell","aud","vibe","learn","ready"];
+let S={step:0,cc:"+91",phone:"",brand:"",web:"",ig:"",known:null,checks:{},group:"",sell:[],who:[],age:[],where:[],vibe:[]};
+let idx=0,dir=1;
+const BAR_STEPS=["phone","otp","name","links","sell","aud","vibe"];
+$("#bars").innerHTML=BAR_STEPS.map(()=>"<i></i>").join("");
+
+function show(name,back){
+ const i=STEPS.indexOf(name);dir=back?-1:1;
+ $$(".step").forEach(s=>{const on=s.dataset.s===name;s.classList.toggle("on",on);s.classList.toggle("left",!on&&STEPS.indexOf(s.dataset.s)<i)});
+ idx=i;S.step=i;
+ const bi=BAR_STEPS.indexOf(name==="check"?"links":name);
+ $$("#bars i").forEach((b,k)=>b.classList.toggle("on",name==="learn"||name==="ready"?true:k<=bi&&bi>=0));
+ $("#stp").textContent=bi>=0?`${bi+1} / ${BAR_STEPS.length}`:name==="ready"?"Done":"";
+ $("#back").hidden=!["phone","otp","name","links","check","sell","aud","vibe"].includes(name);
+ $("#bars").style.visibility=name==="welcome"?"hidden":"visible";
+ const brandSide=i>=STEPS.indexOf("name");
+ $("#tz").classList.toggle("off",brandSide);$("#bc").classList.toggle("on",brandSide);
+ const f=$(`.step[data-s="${name}"]`).querySelector("input:not([type=hidden])");
+ if(f&&!reduced)setTimeout(()=>f.focus({preventScroll:true}),380);else if(f)f.focus({preventScroll:true});
+ if(name==="otp")startOtp();
+ if(name==="learn")learn();
+ if(name==="ready")renderReady();
+ snap()}
+function next(){let n=STEPS[idx+1];if(n==="check"&&!needsCheck())n="sell";show(n)}
+function prev(){let p=STEPS[idx-1];if(p==="check"&&!needsCheck())p="links";if(p==="otp")p="phone";show(p,true)}
+$("#back").onclick=prev;
+$$("[data-next]").forEach(b=>b.onclick=next);
+$$("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go,true));
+addEventListener("keydown",e=>{
+ if(e.key!=="Enter"||e.target.closest(".otp,.sug,.chk"))return;
+ const st=$(".step.on");const b=st&&st.querySelector(".btn:not(:disabled)");
+ if(b&&(e.target.tagName!=="BUTTON")){e.preventDefault();b.click()}});
+
+/* ---------- phone ---------- */
+const ph=$("#ph");
+$("#cc").onchange=e=>{S.cc=e.target.value;const fl={"+91":"🇮🇳","+971":"🇦🇪","+44":"🇬🇧","+1":"🇺🇸"}[S.cc];$("#ccL").textContent=`${fl} ${S.cc}`;valPhone()};
+function fmtPhone(d){return S.cc==="+91"?d.slice(0,5)+(d.length>5?" "+d.slice(5,10):""):d}
+function valPhone(){const d=ph.value.replace(/\D/g,"").slice(0,S.cc==="+91"?10:12);ph.value=fmtPhone(d);S.phone=d;
+ const ok=S.cc==="+91"?/^[6-9]\d{9}$/.test(d):d.length>=7;
+ $("#sendB").disabled=!ok;$("#phS").innerHTML=ok?`<span class="ok">${ic("check",14)}</span>`:"";
+ const n=$("#phN");if(S.cc==="+91"&&d.length===10&&!ok){n.textContent="Indian mobile numbers start with 6, 7, 8 or 9.";n.classList.add("bad")}else{n.textContent=ok?"Looks good.":"Use the number your team can reach.";n.classList.remove("bad")}}
+ph.oninput=valPhone;
+$("#sendB").onclick=async()=>{const b=$("#sendB");b.innerHTML='<span class="ring"></span>Sending';b.disabled=true;await wait(900);b.textContent="Send code";b.disabled=false;$("#phShow").textContent=`${S.cc} ${fmtPhone(S.phone)}`;show("otp")};
+
+/* ---------- otp ---------- */
+const boxes=$$("#otp input");let code="",timer=0,smsT=0;
+function startOtp(){boxes.forEach(b=>b.value="");$("#otp").className="otp";$("#verB").disabled=true;$("#otpN").textContent="It can take a few seconds.";
+ code=String(Math.floor(100000+Math.random()*899999));
+ let t=30;const r=$("#resend");r.disabled=true;clearInterval(timer);r.textContent=`Resend in 0:${t}`;
+ timer=setInterval(()=>{t--;r.textContent=t>0?`Resend in 0:${String(t).padStart(2,"0")}`:"Resend code";if(t<=0){r.disabled=false;clearInterval(timer)}},1000);
+ clearTimeout(smsT);smsT=setTimeout(()=>{$("#smsT").innerHTML=`TIST: <b>${code}</b> is your login code. Don't share it with anyone.`;$("#sms").classList.add("show");setTimeout(()=>$("#sms").classList.remove("show"),9000)},reduced?100:1500)}
+$("#resend").onclick=()=>{toast("New code sent");startOtp()};
+$("#sms").onclick=async()=>{$("#sms").classList.remove("show");for(let i=0;i<6;i++){boxes[i].value=code[i];boxes[i].classList.remove("f");void boxes[i].offsetWidth;boxes[i].classList.add("f");await wait(70)}otpChanged()};
+boxes.forEach((b,i)=>{
+ b.oninput=()=>{b.value=b.value.replace(/\D/g,"").slice(-1);if(b.value&&i<5)boxes[i+1].focus();b.classList.remove("f");void b.offsetWidth;if(b.value)b.classList.add("f");otpChanged()};
+ b.onkeydown=e=>{if(e.key==="Backspace"&&!b.value&&i>0){boxes[i-1].focus();boxes[i-1].value="";otpChanged()}if(e.key==="ArrowLeft"&&i>0)boxes[i-1].focus();if(e.key==="ArrowRight"&&i<5)boxes[i+1].focus();if(e.key==="Enter"&&!$("#verB").disabled)verify()};
+ b.onpaste=e=>{const d=(e.clipboardData.getData("text")||"").replace(/\D/g,"").slice(0,6);if(!d)return;e.preventDefault();d.split("").forEach((c,k)=>boxes[k]&&(boxes[k].value=c));boxes[Math.min(d.length,5)].focus();otpChanged()}});
+function otpChanged(){const v=boxes.map(b=>b.value).join("");$("#otp").classList.remove("bad");$("#verB").disabled=v.length<6;if(v.length===6)verify()}
+let verifying=false;
+async function verify(){if(verifying)return;verifying=true;const v=boxes.map(b=>b.value).join("");const btn=$("#verB");btn.innerHTML='<span class="ring"></span>Checking';btn.disabled=true;await wait(700);
+ if(v==="000000"||(v!==code&&v.length===6&&v===v[0].repeat(6))){$("#otp").classList.add("bad");$("#otpN").textContent="That code didn't work. Check the message and try again.";btn.textContent="Verify";boxes.forEach(b=>b.value="");boxes[0].focus();verifying=false;return}
+ $("#otp").classList.add("ok");btn.innerHTML=ic("check",17)+"Verified";clearInterval(timer);await wait(650);btn.textContent="Verify";verifying=false;show("name")}
+$("#verB").onclick=verify;
+
+/* ---------- brand name ---------- */
+const bn=$("#bn"),sug=$("#sug");let hl=-1;
+function renderSug(){const q=bn.value.trim().toLowerCase();if(q.length<1){sug.classList.remove("show");return}
+ const m=BRANDS.filter(b=>b.name.toLowerCase().includes(q)).slice(0,4);
+ sug.innerHTML=m.map((b,i)=>`<button role="option" data-b="${i}" class="${i===hl?"hl":""}"><span class="sl" style="background:${b.c}">${esc(b.name[0])}</span><span><span>${esc(b.name)}</span><small>${esc(b.web)} · @${esc(b.ig)}</small></span></button>`).join("")+
+  `<button role="option" data-b="new"><span class="sl" style="background:#d9dee6;color:#3b4049">${ic("plus",16)}</span><span class="new">Use “${esc(bn.value.trim())}” as a new brand</span></button>`;
+ sug.classList.add("show");
+ sug.querySelectorAll("button").forEach(x=>x.onmousedown=e=>{e.preventDefault();pick(x.dataset.b==="new"?null:m[+x.dataset.b])})}
+function pick(b){sug.classList.remove("show");if(b){bn.value=b.name;S.known=b;S.web=b.web;S.ig=b.ig;$("#web").value=b.web;$("#ig").value=b.ig}else{S.known=null}setBrand();$("#nameB").disabled=false;$("#nameB").focus()}
+bn.oninput=()=>{hl=-1;S.known=null;setBrand();renderSug();$("#nameB").disabled=bn.value.trim().length<2};
+bn.onkeydown=e=>{const items=sug.querySelectorAll("button");if(!sug.classList.contains("show"))return;
+ if(e.key==="ArrowDown"){e.preventDefault();hl=Math.min(hl+1,items.length-1);renderSug()}
+ if(e.key==="ArrowUp"){e.preventDefault();hl=Math.max(hl-1,0);renderSug()}
+ if(e.key==="Enter"&&hl>=0){e.preventDefault();e.stopPropagation();items[hl].dispatchEvent(new MouseEvent("mousedown"))}
+ if(e.key==="Escape")sug.classList.remove("show")};
+bn.onblur=()=>setTimeout(()=>sug.classList.remove("show"),150);
+function setBrand(){S.brand=bn.value.trim();const n=$("#bnm"),l=$("#blg");n.textContent=S.brand||"Your brand";n.classList.toggle("ph",!S.brand);
+ const ch=(S.brand[0]||"?").toUpperCase();if(l.textContent!==ch){l.textContent=ch;l.classList.remove("pop");void l.offsetWidth;l.classList.add("pop")}
+ l.style.background=S.known?S.known.c:"#0a1b31";$("#bnTitle").textContent=S.brand||"you";readiness()}
+$("#nameB").onclick=()=>{if(!S.brand)return;if(!S.known){const k=BRANDS.find(b=>b.name.toLowerCase()===S.brand.toLowerCase());if(k)pick(k)}next();setTimeout(()=>{checkWeb();checkIg()},300)};
+
+/* ---------- links ---------- */
+const web=$("#web"),ig=$("#ig");let wT,iT;
+const token=()=>(S.brand.toLowerCase().match(/[a-z0-9]+/)||[""])[0];
+function cleanWeb(v){return v.trim().toLowerCase().replace(/^https?:\/\//,"").replace(/^www\./,"").replace(/\/.*$/,"")}
+web.oninput=()=>{clearTimeout(wT);S.web="";$("#webS").innerHTML="";$("#webP").innerHTML="";upLinks();wT=setTimeout(checkWeb,650)};
+ig.oninput=()=>{ig.value=ig.value.replace(/^@/,"").replace(/\s/g,"");clearTimeout(iT);S.ig="";$("#igS").innerHTML="";$("#igP").innerHTML="";upLinks();iT=setTimeout(checkIg,650)};
+async function checkWeb(){const v=cleanWeb(web.value);if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v)){if(web.value.trim())$("#webP").innerHTML=`<div class="pv" style="color:var(--bad)">That doesn't look like a website yet.</div>`;return}
+ $("#webS").innerHTML='<span class="ring"></span>';await wait(800);if(cleanWeb(web.value)!==v)return;S.web=v;
+ const k=BRANDS.find(b=>b.web===v);
+ $("#webS").innerHTML=`<span class="ok">${ic("check",14)}</span>`;
+ $("#webP").innerHTML=`<div class="pv"><span class="fav" style="background:${k?k.c:"#4f7fbe"}">${esc(v[0].toUpperCase())}</span><span>${esc(v)} · ${esc(k?k.desc:"Found your site")}</span><span class="n">READ</span></div>`;
+ $("#blWt").textContent=v;$("#blW").classList.add("set");upLinks()}
+async function checkIg(){const v=ig.value.trim().toLowerCase();if(!/^[a-z0-9._]{2,30}$/.test(v))return;
+ $("#igS").innerHTML='<span class="ring"></span>';await wait(900);if(ig.value.trim().toLowerCase()!==v)return;S.ig=v;
+ const k=BRANDS.find(b=>b.ig===v);
+ $("#igS").innerHTML=`<span class="ok">${ic("check",14)}</span>`;
+ $("#igP").innerHTML=`<div class="pv"><span class="fav" style="background:linear-gradient(45deg,#f9a23c,#e1306c,#833ab4)">${ic("ig",13)}</span><span>@${esc(v)}${k?` · ${k.f} followers`:" · public account"}</span><span class="n">${k?k.p+" POSTS":"FOUND"}</span></div>`;
+ $("#blIt").textContent="@"+v;$("#blI").classList.add("set");upLinks()}
+function upLinks(){if(!S.web){$("#blW").classList.remove("set");$("#blWt").textContent="Website"}if(!S.ig){$("#blI").classList.remove("set");$("#blIt").textContent="Instagram"}$("#linkB").disabled=!(S.web&&S.ig);readiness()}
+$("#linkB").onclick=()=>{S.checks={};buildChecks();next()};
+
+/* ---------- mismatch / group ---------- */
+function issues(){const t=token(),out=[];if(!t)return out;
+ if(S.ig&&!S.ig.includes(t.slice(0,4)))out.push("ig");
+ if(S.web&&!S.web.includes(t.slice(0,4)))out.push("group");
+ return out}
+function needsCheck(){return issues().length>0}
+function buildChecks(){const is=issues();
+ $("#chks").innerHTML=is.map(k=>k==="ig"?`<div class="chk" data-k="ig"><div class="q"><span class="ic">${ic("ig",18)}</span><div><b>Is @${esc(S.ig)} your account?</b><p>It doesn't look like ${esc(S.brand)}. Brands often run a few handles, so just confirm.</p></div></div>
+  <div class="opts"><button data-v="yes" aria-pressed="false">Yes, it's ours</button><button data-v="fix" aria-pressed="false">Change handle</button></div></div>`
+ :`<div class="chk" data-k="group" style="animation-delay:.08s"><div class="q"><span class="ic">${ic("users",18)}</span><div><b>Is ${esc(S.brand)} part of a group?</b><p>Your website is ${esc(S.web)}. If it belongs to a parent company, we'll keep each brand's profile separate.</p></div></div>
+  <div class="opts"><button data-v="yes" aria-pressed="false">Yes, we're part of a group</button><button data-v="no" aria-pressed="false">No, it's just us</button></div>
+  <div class="gin"><input id="gName" placeholder="Group name, e.g. Lumen Brands" aria-label="Group name"></div></div>`).join("");
+ $$("#chks .chk").forEach(c=>c.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+  const k=c.dataset.k,v=b.dataset.v;
+  if(k==="ig"&&v==="fix"){show("links",true);setTimeout(()=>{ig.select()},400);return}
+  c.querySelectorAll(".opts button").forEach(x=>x.setAttribute("aria-pressed",x===b));S.checks[k]=v;
+  const g=c.querySelector(".gin");if(g){g.classList.toggle("show",v==="yes");if(v==="yes"){const gi=$("#gName");if(!gi.value&&S.web.includes("lumen"))gi.value="Lumen Brands";gi.focus()}}
+  c.classList.add("done");$("#chkB").disabled=is.some(x=>!S.checks[x])}));
+ $("#chkB").disabled=true}
+$("#chkB").onclick=()=>{S.group=($("#gName")||{}).value||"";if(S.checks.group==="yes"&&S.group)toast(`Noted: ${S.brand} is part of ${S.group}`);next()};
+
+/* ---------- chips ---------- */
+function chips(el,list,key,max,tagEl){
+ el.innerHTML=list.map(x=>{const [n,c]=Array.isArray(x)?x:[x];return`<button class="chip" aria-pressed="false" data-v="${esc(n)}">${c?`<i class="sw" style="background:${c}"></i>`:""}${esc(n)}</button>`}).join("");
+ el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const v=b.dataset.v,a=S[key];const i=a.indexOf(v);
+  if(i>=0)a.splice(i,1);else{if(max===1)a.length=0;if(a.length>=max){toast(`Up to ${max}. Tap one to swap it out.`);return}a.push(v)}
+  el.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",S[key].includes(x.dataset.v)));renderTags();snap()})}
+chips($("#cSell"),SELL,"sell",3);chips($("#cWho"),WHO,"who",1);chips($("#cAge"),AGE,"age",3);chips($("#cWhere"),WHERE,"where",2);chips($("#cVibe"),VIBE,"vibe",3);
+const col=(arr,n)=>(arr.find(x=>x[0]===n)||[])[1];
+function renderTags(){
+ const tag=(n,c)=>`<span>${c?`<i style="background:${c}"></i>`:""}${esc(n)}</span>`;
+ $("#tSell").innerHTML=S.sell.length?S.sell.map(n=>tag(n,col(SELL,n))).join(""):'<span class="e">Pick what you sell</span>';
+ const aud=[...S.who,...S.age,...S.where];$("#tAud").innerHTML=aud.length?aud.map(n=>tag(n)).join(""):'<span class="e">Who buys from you</span>';
+ $("#tVibe").innerHTML=S.vibe.length?S.vibe.map(n=>tag(n,col(VIBE,n))).join(""):'<span class="e">How creators should feel</span>';
+ const cs=S.vibe.map(n=>col(VIBE,n)).concat(S.sell.map(n=>col(SELL,n)));
+ $("#bnr").style.background=cs.length>1?`linear-gradient(120deg,${cs.slice(0,3).join(",")})`:cs.length?`linear-gradient(120deg,${cs[0]},#eef3fb)`:"";
+ $("#sellB").disabled=!S.sell.length;$("#audB").disabled=!(S.who.length&&S.age.length);$("#vibeB").disabled=!S.vibe.length;readiness()}
+$("#sellB").onclick=next;$("#audB").onclick=next;$("#vibeB").onclick=next;
+
+function readiness(){const parts=[!!S.brand,!!S.web,!!S.ig,S.sell.length>0,S.who.length>0&&S.age.length>0,S.vibe.length>0];
+ const p=Math.round(parts.filter(Boolean).length/parts.length*90)+(idx>=STEPS.indexOf("ready")?10:0);
+ $("#rdy").style.width=p+"%";$("#rdyN").textContent=p+"%"}
+
+/* ---------- learning ---------- */
+async function learn(){const L=[`Reading ${S.web||"your website"}`,`Reading @${S.ig||"your Instagram"} · last 120 posts`,`Picking your palette and tone`,`Matching 48,210 creators`];
+ $("#ls").innerHTML=L.map(t=>`<li><span class="d"></span><span>${esc(t)}</span></li>`).join("");$("#faces").innerHTML="";
+ const lis=$$("#ls li"),pr=$("#pr"),faces=["rhea","kavya","shreya","anika","avni","meera"];
+ for(let i=0;i<lis.length;i++){if(STEPS[idx]!=="learn")return;lis[i].classList.add("on");
+  for(let j=1;j<=4;j++){pr.style.strokeDashoffset=414.7*(1-(i+j/4)/lis.length);await wait(240)}
+  if(i===3)for(const f of faces){$("#faces").insertAdjacentHTML("beforeend",`<img src="img/${f}.jpg" alt="">`);await wait(110)}
+  lis[i].classList.remove("on");lis[i].classList.add("dn");lis[i].querySelector(".d").innerHTML=ic("check",12)}
+ $("#lT").classList.remove("shim");$("#lT").textContent="Done";await wait(700);$("#lT").classList.add("shim");$("#lT").textContent="Learning your brand";
+ if(STEPS[idx]==="learn")show("ready")}
+
+/* ---------- ready ---------- */
+const PICKS=[["rhea","Rhea Malhotra","Makeup & skin","Mumbai","22.7K","₹0.88"],["kavya","Kavya Nair","Festive & bridal","Kochi","54.3K","₹0.82"],["shreya","Shreya Batra","GRWM & tutorials","Delhi","48.9K","₹0.84"]];
+function renderReady(){$("#rT").textContent=`${S.brand||"Your brand"} is ready`;$("#rE").textContent=S.vibe.length?`Matched for ${S.vibe.join(", ").toLowerCase()} creators`:"All set";
+ $("#mini").innerHTML=PICKS.map((p,i)=>`<div class="mc" style="animation-delay:${i*90}ms"><div class="im"><img src="img/${p[0]}.jpg" alt=""><span>${p[3]}</span></div><b>${p[1]}</b><small>${p[4]} · ${p[5]} CPV</small></div>`).join("");readiness()}
+$("#again").onclick=()=>{S={step:0,cc:"+91",phone:"",brand:"",web:"",ig:"",known:null,checks:{},group:"",sell:[],who:[],age:[],where:[],vibe:[]};
+ ["#ph","#bn","#web","#ig"].forEach(s=>$(s).value="");["#phS","#webS","#igS","#webP","#igP"].forEach(s=>$(s).innerHTML="");$("#sendB").disabled=true;$("#nameB").disabled=true;$("#linkB").disabled=true;
+ $$(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));setBrand();upLinks();renderTags();show("welcome",true)};
+
+/* keep progress through a republish */
+function snap(){try{window.claude?.hot?.snapshot(()=>({step:STEPS[idx],S}))}catch(e){}}
+function boot(d){
+ if(d&&d.S&&d.step&&!["learn","otp"].includes(d.step)){S=Object.assign(S,d.S);ph.value=fmtPhone(S.phone||"");bn.value=S.brand||"";web.value=S.web||"";ig.value=S.ig||"";
+  valPhone();setBrand();if(S.web){$("#blWt").textContent=S.web;$("#blW").classList.add("set")}if(S.ig){$("#blIt").textContent="@"+S.ig;$("#blI").classList.add("set")}upLinks();
+  ["sell","who","age","where","vibe"].forEach(k=>$$(`#c${{sell:"Sell",who:"Who",age:"Age",where:"Where",vibe:"Vibe"}[k]} .chip`).forEach(x=>x.setAttribute("aria-pressed",S[k].includes(x.dataset.v))));
+  renderTags();$("#nameB").disabled=!S.brand;if(d.step==="check")buildChecks();show(d.step)}
+ else show("welcome")}
+try{window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data)}catch(e){boot()}
+}
+</script>
+</body>
+</html>
