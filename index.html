@@ -8,8 +8,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="mark/mark-poster.png" as="image">
 <script src="mark/tist-mark.js"></script>
-<title>TIST brand home v5</title>
-<meta name="claude:search" content="TIST brand dashboard prototype, version 5. A clickable creator marketplace dashboard for brands: search and filter Instagram creators, open creator profiles, see one brand overview of who the brand is and what is and is not working, with suggested next steps in a separate tab, build a campaign from a brief, then shortlist and finalise creators, keep many shortlists, and turn any shortlist into a campaign with AI. White and navy interface where a spinning lavender petal mark is the AI and brand symbol, with a short welcome animation. All data is sample data.">
+<title>TIST Dashboard - Feature Lab</title>
+<!-- Feature Lab branch. Base: artifact 49348aa3-8863-4ce5-abc2-29ffb72adf1d, version 1798455005-a7af -->
+<meta name="claude:search" content="TIST brand dashboard prototype, version 5. A clickable creator marketplace dashboard for brands: search and filter Instagram creators, open creator profiles that lead with a match score and show how its 10 parameters add up, see one brand overview of who the brand is and what is and is not working, with suggested next steps in a separate tab, build a campaign from a brief, then shortlist and finalise creators, keep many shortlists, and turn any shortlist into a campaign with AI. White and navy interface where a spinning lavender petal mark is the AI and brand symbol, with a short welcome animation. All data is sample data.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -633,6 +634,44 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 .cpai{display:inline-flex;flex:none}
 .cpai .orbw{width:36px;height:36px;position:relative;flex:none;box-shadow:0 6px 16px -6px #0a1b3166;border-radius:50%}
 @media(prefers-reduced-motion:reduce){.cpmatch::before{animation:none;--cpa:120deg}}
+/* ---------- Feature Lab: creator match on the profile ---------- */
+.cmx{background:#f4f1fb;padding:20px 24px 14px}
+.cmx.cpmatch::before{z-index:0;background:conic-gradient(from var(--cpa),#8b74d600 0deg,#8b74d600 190deg,#c3b5ee 250deg,#7a61cc 295deg,#ded5f7 325deg,#8b74d600 360deg)}
+.cmxtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cmseg{display:inline-flex;padding:3px;border-radius:11px;background:#0a1b310d}
+.cmseg button{height:32px;padding:0 13px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;color:#4a5262;transition:background .15s}
+.cmseg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0a1b311f}
+.cmsel{position:relative;display:inline-flex;align-items:center}.cmsel select{appearance:none;-webkit-appearance:none;height:38px;max-width:240px;padding:0 34px 0 13px;border:0;border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:13px;text-overflow:ellipsis}.cmsel svg{position:absolute;right:12px;pointer-events:none}
+.cmhd{display:flex;align-items:center;gap:16px;margin-top:20px}
+.cmhd .orbw{width:64px;height:64px;flex:none}
+.cmhd .num{font-size:64px;line-height:1;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
+.cmhd h3{font-size:20px;letter-spacing:-.02em}.cmhd p{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:#4a5262;max-width:46ch}
+.cmsplit{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:13.5px;color:#4a5262}.cmsplit b{font-weight:500;color:var(--ink);margin-left:4px}
+.cmnotes{display:grid;gap:6px;margin-top:16px}.cmnotes p{display:flex;gap:9px;margin:0;padding:10px 13px;border-radius:12px;background:#fff;font-size:13.5px;line-height:1.45;color:#4a5262}.cmnotes svg{flex:none;margin-top:2px;color:#6a50bd}.cmnotes b{font-weight:500;color:var(--ink)}
+.cmnotes :is(.n-stop,.n-wait) :is(b,svg){color:#a83c18}
+.cmwhy{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;margin-top:20px}
+.cmx h4{margin:0 0 10px;font-size:13px;font-weight:400;color:#5d6472}
+.cmwhy ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}.cmwhy b{display:block;font-weight:500;font-size:14.5px}.cmwhy li span{font-size:13.5px;line-height:1.45;color:#4a5262}
+.cmbtn{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;margin-top:20px;padding:0 16px;border:0;border-radius:13px;background:#e6dff8;color:#36246f;font:inherit;font-size:14.5px;font-weight:500;transition:background .15s}
+.cmbtn:hover{background:#dbd1f5}.cmbtn svg{transition:transform .3s var(--out)}.cmbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.cmbtn:focus-visible,.cmseg button:focus-visible,.cmsel select:focus-visible{outline:2px solid #6a50bd;outline-offset:2px}
+.cmbd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--out)}.cmbd.on{grid-template-rows:1fr}.cmbd>div{overflow:hidden;min-height:0}
+.cmin{padding:20px 0 10px}.cmlead{margin:0 0 6px;font-size:14px;line-height:1.5;color:#4a5262}
+.cmg{padding-top:16px}.cmg h4{margin-bottom:2px}
+.cmr1{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:20px;padding:12px 0;border-top:1px solid #0a1b3114}.cmg h4+.cmr1{border-top:0}
+.cmr1 .t{display:grid;gap:2px}.cmr1 b{font-weight:500;font-size:14.5px}.cmr1 .t span{font-size:13.5px;line-height:1.45;color:#4a5262}.cmr1 small{font-size:12.5px;color:#666d7b;line-height:1.45}
+.cmr1 .lnk{font-size:13.5px;padding:0;color:#5b41ad}
+.cmr1 .p{display:grid;gap:7px;align-content:start;text-align:right}.cmr1 .p .num{font-size:16px}.cmr1 em{font-style:normal;font-size:13px;color:#666d7b}
+.cmxbar{display:block;height:6px;border-radius:3px;background:#0a1b3112;overflow:hidden}.cmxbar i{display:block;height:100%;border-radius:3px;background:#7a61cc}
+.cmr1.no .num{font-size:13px;color:#666d7b}.cmr1.no .cmxbar{display:none}
+.cmsum{margin-top:14px;padding:16px 18px;border-radius:14px;background:#fff}.cmsum p{display:grid;grid-template-columns:1fr 1fr 64px;gap:12px;margin:0;padding:7px 0;font-size:13.5px;color:#4a5262}.cmsum p b{font-weight:500;color:var(--ink);text-align:right}
+.cmsum .tot{margin-top:5px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink)}.cmsum .tot b{font-size:18px;letter-spacing:-.02em}
+.cmwk>.mut{font-size:13.5px;margin:4px 0 8px}.cmw{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line2);font-size:13.5px;color:var(--mut)}.cmw b{font-weight:500;color:var(--ink);font-size:14px}.cmw i{font-style:normal;font-size:12px;margin-left:8px;padding:2px 7px;border-radius:6px;background:var(--soft);color:#4a5262}.cmw .num{text-align:right;color:#1f7a45}.cmw .num.dn{color:#a83c18}
+.cpmo{padding:4px 22px}.cpmo details+details{border-top:1px solid var(--line2)}.cpmo summary{display:flex;align-items:center;gap:14px;padding:16px 0;list-style:none;cursor:pointer}.cpmo summary::-webkit-details-marker{display:none}.cpmo summary b{font-weight:500;font-size:15px;white-space:nowrap}.cpmo summary span{flex:1;min-width:0;font-size:13.5px;color:var(--mut)}.cpmo summary svg{flex:none;transition:transform .25s var(--out)}.cpmo details[open] summary svg{transform:rotate(180deg)}.cpmo details>div{padding-bottom:20px}
+.cpaud{display:grid;grid-template-columns:1fr 1fr;gap:32px}.cpaud .cplab:first-child{margin-top:0}.cpreal{margin:0;font-size:13px}
+.cph .cpmeta{margin-bottom:16px}
+@media(max-width:900px){.cmwhy,.cpaud{grid-template-columns:1fr;gap:20px}}
+@media(max-width:560px){.cmx{padding:16px 16px 12px}.cmhd{flex-wrap:wrap;gap:12px}.cmhd .orbw{width:48px;height:48px}.cmhd .num{font-size:52px}.cmr1{grid-template-columns:minmax(0,1fr) 96px;gap:12px}.cmw{grid-template-columns:1fr 1fr;gap:4px 12px}.cmw>span:nth-child(even){text-align:right}.cmsum p{grid-template-columns:1fr 64px}.cmsum p span:nth-child(2){grid-row:2}.cpmo summary span{display:none}.cpmo summary{justify-content:space-between}}
 /* ---------- V4.3 global filters ---------- */
 .sxread .sxl{line-height:28px}
 .sxt{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px 0 11px;border-radius:999px;border:1px solid #0a1b3112;background:#f6f8fb;color:var(--ink);font:inherit;font-size:12.5px;animation:cin .38s var(--back) both;transition:background .15s,border-color .15s}
@@ -1602,6 +1641,56 @@ function blankF(){return{acct:new Set(),size:new Set(),locs:new Set(),gender:"",
 function cloneF(f){const o={};for(const[k,v]of Object.entries(f))o[k]=v instanceof Set?new Set(v):v;return o}
 const nz=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const catLabel=p=>p.includes("›")?p.split("›")[1]:p;
+/* ========== FEATURE LAB: creator match. 10 parameters, 100 points, the same for every brand and campaign.
+   Final match = 70% campaign + 30% brand, rounded once to the nearest 5. Rules: "Creator Lookup + Parameter Matching" plan. Sample data ========== */
+const CM=(()=>{
+ const H=(k,i,lo,hi)=>{const h=[...(k+"~"+i)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);return lo+(h%1000)/1000*(hi-lo)};
+ const curve=(x,pts)=>{if(x<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++){const[a,s]=pts[i-1],[b,t]=pts[i];if(x<=b)return s+(t-s)*(x-a)/(b-a)}return pts[pts.length-1][1]};
+ const she=c=>c.gender==="Men"?"his":"her",cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>s.toLowerCase();
+ /* what SUGAR sounds like, sells, and what has worked for it (the numbers shown in Your brand) */
+ const B={tones:["Bold & high-energy","Funny & witty","Desi & rooted"],cats:["Beauty›Makeup"],gender:"women",ages:["25–34","18–24"],cpv:1.5,
+  fm:{"GRWM & routines":2.4,"Before / after":1.7,"Tutorials & how-to":1.2,"Talking-head explainers":.5},size:{Nano:1.1,Micro:1.9,"Mid-tier":1.4,Macro:.8,Mega:.6},
+  past:{shreya:[4,1.9],kavya:[3,1.6],anika:[3,1.4],meera:[2,.8],ira:[1,.6]}};
+ const TYPE={"Lakmé":"Makeup","Maybelline":"Makeup","Swiss Beauty":"Makeup","MAC":"Makeup","Nykaa Cosmetics":"Makeup","Minimalist":"Skincare","Plum":"Skincare","Dot & Key":"Skincare","Foxtale":"Skincare","Mamaearth":"Skincare","Re'equil":"Skincare","La Shield":"Skincare","Kama Ayurveda":"Skincare","Bare Anatomy":"Haircare","Beardo":"Men's grooming","The Man Company":"Men's grooming","Decathlon":"Sportswear","Cult.fit":"Fitness","Nike":"Sportswear","Nykaa Fashion":"Fashion","FabIndia":"Fashion","Tanishq":"Jewellery","boAt":"Audio","Faber-Castell":"Art supplies"};
+ const BEAUTY=["Skincare","Haircare","Men's grooming"],REG=[["Mumbai","Pune","Goa","Ahmedabad"],["Chennai","Bengaluru","Hyderabad","Kochi","Mysuru","Coimbatore","Thiruvananthapuram"],["Delhi","Gurugram","Noida","Jaipur","Chandigarh","Ludhiana","Amritsar"],["Kolkata","Bhubaneswar"],["Indore","Bhopal"]];
+ const PAR=[["tone","Tone and look",20,"Content"],["cat","Category and product",15,"Content"],["fmt","Reel format",10,"Content"],["aud","Audience age and gender",10,"Audience"],["loc","Audience location",10,"Audience"],["cpv","Cost per view",15,"Numbers"],["size","Creator size",5,"Numbers"],["vf","Views against followers",5,"Numbers"],["con","Steady views",5,"Numbers"],["rec","Track record",5,"Past work"]];
+ const work=k=>{const c=C[k];return(c.brands||[]).map((b,i)=>{const t=TYPE[b]||"Food and drink",days=c.comp&&c.comp[0]===b?c.comp[1]:Math.round(H(k,"d"+i,34,168));
+   return{b,t,days,x:Math.round(H(k,"x"+i,.8,1.75)*10)/10,rank:t==="Makeup"?0:BEAUTY.includes(t)?1:2,rival:COMPETITORS.includes(b)}}).sort((a,b)=>a.rank-b.rank||a.days-b.days)};
+ const rateFit=(k,cp)=>{const c=C[k],r=cp?rate(k,cp).cpv:c.cpv;return r};
+ const S={
+  tone(c,k,cp){const own=cp&&cp.tones.size,T=own?[...cp.tones]:B.tones,h=c.tn.filter(t=>T.includes(t)),clash=!h.length&&own&&T.includes("Premium & luxe")&&c.ql==="Raw & everyday";
+   return{s:h.length>1?10:h.length?7:clash?0:4,want:own?T.join(", "):"Bold, playful, straight-talking, warm",got:h.length>1?`${cap(she(c))} usual style already sounds like this: ${low(h.join(" and "))}`:h.length?`${h[0]} fits. ${c.tn.find(t=>!h.includes(t))||"The rest"} needs a little direction`:`${c.tn.join(" and ")}. Would need clear direction`,ai:1}},
+  cat(c,k,cp){const own=cp&&cp.cats.size,T=own?[...cp.cats]:B.cats,hit=(x,p)=>p.includes("›")?x===p:x.startsWith(p+"›"),i=c.cx.findIndex(x=>T.some(p=>hit(x,p))),fam=c.cx.find(x=>T.some(p=>x.split("›")[0]===p.split("›")[0])),main=catLabel(c.cx[0]);
+   return{s:i===0?10:i>0?7:fam?4:0,want:T.map(catLabel).join(", "),got:i===0?`${main} is ${she(c)} main topic`:i>0?`${catLabel(c.cx[i])} is a regular second topic, after ${low(main)}`:fam?`${catLabel(fam)}, which is close but not the same`:`Mostly ${low(main)}, so the product could feel forced`,ai:1}},
+  fmt(c){const f=c.fm.filter(x=>B.fm[x]).sort((a,b)=>B.fm[b]-B.fm[a])[0];if(!f)return{s:null,want:"Formats that worked for you",got:`You haven't tried ${low(c.fm[0])} yet, so there's nothing to compare`};
+   const x=B.fm[f];return{s:curve(x,[[.5,0],[.7,4],[1,7],[1.5,10]]),want:"Formats that worked for you",got:`${f}: ${x}× your usual views`}},
+  aud(c,k,cp){const g=cp&&cp.aGender||B.gender,A=cp&&cp.ages.size?[...cp.ages]:[B.ages[0]],gm=g==="men"?c.women<=40:c.women>=60,ai=c.ages.findIndex(a=>A.includes(a)),share=g==="men"?100-c.women:c.women;
+   return{s:gm&&ai===0?10:gm&&ai===1?7:gm||ai>=0?4:0,want:`${cap(g)}, ${A.join(", ")}`,got:`${share}% ${g}, mostly ${c.ages[0]}${ai===1?`. ${c.ages[1]} comes second`:""}`}},
+  loc(c,k,cp){if(!cp||!cp.locs.size)return{s:null,want:"Cities you want to grow in",got:"You haven't told us your growth cities yet"};
+   const L=[...cp.locs],i=c.acities.findIndex(x=>L.includes(x)),near=REG.some(r=>c.acities.some(x=>r.includes(x))&&L.some(x=>r.includes(x)));
+   return{s:i===0?10:i>0?7:near?4:0,want:L.join(", "),got:`Most of ${she(c)} audience is in ${c.acities.slice(0,2).join(" and ")}`}},
+  cpv(c,k,cp){const v=rateFit(k,cp),m=cp?cp.maxCPV:B.cpv;return{s:curve(v/m,[[.67,10],[1,7],[2,4],[3,0]]),want:`₹${m.toFixed(2)} or less`,got:`About ₹${v.toFixed(2)} per view${v>m?`, ₹${(v-m).toFixed(2)} over your limit`:`, inside your ₹${m.toFixed(2)} limit`}`}},
+  size(c,k,cp){const t=tierOf(c);if(cp){const O=SXSIZES.map(x=>x[0]),W=O.filter(x=>cp.mix[x]),d=Math.min(...W.map(x=>Math.abs(O.indexOf(x)-O.indexOf(t))));if(W.length)return{s:d===0?10:d===1?4:0,want:W.join(", "),got:`${t}, ${fmt(c.f)} followers`}}
+   const x=B.size[t];return{s:curve(x,[[.5,0],[.7,4],[1,7],[1.5,10]]),want:"Sizes that worked for you",got:`${t} creators got ${x}× your usual views`}},
+  vf(c){const p=c.v/c.f;return{s:curve(p,[[0,0],[.1,4],[.2,7],[.3,10]]),want:"30% of followers or more",got:`A usual Reel is seen by ${Math.round(p*100)}% of ${she(c)} follower count`}},
+  con(c,k){const n=Math.round(H(k,"con",6,12));return{s:curve(n,[[3,0],[6,4],[8,7],[10,10]]),want:"10 steady Reels out of 12",got:`${n} of ${she(c)} last 12 Reels held ${she(c)} usual views`}},
+  rec(c,k){const p=B.past[k],w=work(k),m=w[0],want="Good results with you, or in makeup";if(p)return{s:p[1]>=1?10:0,want,got:`${p[0]} ${p[0]>1?"Reels":"Reel"} with you, ${p[1]}× ${she(c)} usual views`};
+   if(!m)return{s:null,want,got:"No brand work found in 6 months. This never lowers the match"};
+   return{s:[10,7,4][m.rank],want,got:m.rank===0?`Has worked in makeup, with ${m.b}`:m.rank===1?`Has worked in ${low(m.t)}, with ${m.b}`:`Has worked with ${m.b}, outside beauty`}}};
+ const side=(k,cp)=>{const c=C[k],rows=PAR.map(([id,n,w,g])=>{const r=S[id](c,k,cp);return{id,n,w,g,...r,pts:r.s==null?null:Math.round(r.s*w/10*2)/2}}),kn=rows.filter(r=>r.s!=null),got=kn.reduce((a,r)=>a+r.pts,0),of=kn.reduce((a,r)=>a+r.w,0);return{rows,got,of,raw:got/of*100}};
+ const r5=x=>Math.round(x/5)*5;
+ function match(k,cp){const b=side(k),m=cp?side(k,cp):null,raw=m?m.raw*.7+b.raw*.3:b.raw,c=C[k],main=m||b,brand=r5(b.raw),camp=m?r5(m.raw):null,notes=[];
+  const v=rateFit(k,cp);if(v>3)notes.push(["stop","Costs too much",`₹${v.toFixed(2)} per view is over our ₹3 limit.`]);
+  if(c.comp){const[n,d]=c.comp;if(d<=30){const t=new Date(Date.now()+(31-d)*864e5).toLocaleDateString("en-IN",{day:"numeric",month:"short"});notes.push(["wait",`Wait until ${t}`,`Worked with ${n}, a competitor, ${d} days ago.`])}else if(d<=60)notes.push(["flag","Recent competitor work",`Worked with ${n} ${d} days ago.`])}
+  if(B.past[k]&&B.past[k][1]<1)notes.push(["flag","Below usual last time",`${cap(she(c))} last work with you got ${B.past[k][1]}× ${she(c)} usual views.`]);
+  if(m){const off=m.rows.filter((r,i)=>r.s>=7&&b.rows[i].s!=null&&b.rows[i].s<=4);if(off.length)notes.push(["away","Away from your brand",`${off.map((r,i)=>i?low(r.n):r.n).join(" and ")} ${off.length>1?"suit":"suits"} this campaign, but not how ${BR.name.split(" ")[0]} usually works.`]);
+   if(brand>=70&&camp<=65&&b.rows[1].s>0)notes.push(["good","Good for the brand",`A better fit for ${BR.name.split(" ")[0]} in general than for this campaign.`])}
+  const fit=r5(raw),kn=main.rows.filter(r=>r.s!=null);
+  const top=kn.filter(r=>r.s>=7).sort((a,z)=>z.pts-a.pts).slice(0,3),weak=kn.filter(r=>!top.includes(r)&&r.w-r.pts>=1.5).sort((a,z)=>(z.w-z.pts)-(a.w-a.pts)).slice(0,2);
+  return{fit,raw,brand,camp,b,m,main,notes,top,weak,word:fit>=85?"Best match":fit>=70?"Good match":fit>=50?"Partial match":"Weak match"}}
+ return{match,work,PAR,she,past:B.past}})();
+POOL.forEach(k=>{C[k].fit=CM.match(k).fit});
+/* ========== end creator match engine ========== */
 const catHit=(c,set)=>!set.size||[...set].some(p=>p.includes("›")?c.cx.includes(p):c.cx.some(x=>x.startsWith(p+"›")));
 const anyOf=(arr,set)=>!set.size||arr.some(v=>set.has(v));
 const ciHas=(set,v)=>[...set].some(s=>s.toLowerCase()===String(v).toLowerCase());
@@ -1685,7 +1774,9 @@ function results(f,sort="best",q=""){const I=parseQ(q),tags=intentTags(I);let li
  list.forEach(k=>{if(sc[k]==null){const c=C[k];sc[k]=f.similar?Math.min(96,62+sim(k,f.similar)*4):Math.max(61,Math.min(95,Math.round(74+(c.er-4)*2+(1-c.cpv)*8)))}
   const c=C[k],p=[];I.tones.forEach(v=>c.tn.includes(v)&&p.push(v));I.fmts.forEach(v=>c.fm.includes(v)&&p.push(v));c.cx.forEach(x=>catHit({cx:[x]},I.cats)&&I.cats.size&&p.push(catLabel(x)));if(I.locs.size&&ciHas(I.locs,c.city))p.push(c.city);
   why[k]=(p.length?[...new Set(p)]:[c.tn[0],catLabel(c.cx[0])]).slice(0,2).join(" · ")});
- list.sort(sort==="cpv"?(a,b)=>C[a].cpv-C[b].cpv:sort==="views"?(a,b)=>C[b].v-C[a].v:sort==="er"?(a,b)=>C[b].er-C[a].er:(a,b)=>sc[b]-sc[a]||C[b].er-C[a].er);
+ /* Feature Lab: what you asked for decides the group, the creator match decides the order and the % shown */
+ const rk={};list.forEach(k=>{rk[k]=(tags.length||f.similar?Math.round(sc[k]/7):0)*1000+C[k].fit;sc[k]=C[k].fit});
+ list.sort(sort==="cpv"?(a,b)=>C[a].cpv-C[b].cpv:sort==="views"?(a,b)=>C[b].v-C[a].v:sort==="er"?(a,b)=>C[b].er-C[a].er:(a,b)=>rk[b]-rk[a]||C[b].er-C[a].er);
  return{list,sc,why,kw,kwMiss,tags}}
 function countOf(f,q=""){const{list,tags,kw}=results(f,"best",q);if(!list.length)return 0;const n=chipList(f).length,t=tags.length+(kw?1:0);if(!n&&!t)return 48210;
  return Math.max(list.length,Math.round(list.reduce((a,k)=>a+C[k].pop,0)*Math.pow(.42,n)*Math.pow(.6,t)))}
@@ -1922,11 +2013,11 @@ function prof(k){const c=C[k];const cats=c.cats||[c.cat.split(" & ")[0]];const s
  const watch=[];if(c.comp)watch.push(`Worked with ${c.comp[0]} ${c.comp[1]} days ago`);if(c.er<4.5)watch.push(`Engagement is below 4.5%`);if(hsh(k)%3===0)watch.push("No rate on file yet");if(!watch.length)watch.push("Books up fast before festive season");
  const reels=(REELS[main]||REELS.Lifestyle).map((t,i)=>({t,v:Math.round(c.v*[1.35,.8,1.1][i])}));
  return{c,cats,main,tier,real,post,last,cities,ageRows,women,costN,brands,collabs,watch,reels,langs:c.langs||["English","Hindi"],matched:[cats[0],c.city]}}
-let cpList=[],cpI=0,cpFmt="paid";
+let cpList=[],cpI=0,cpFmt="paid",cpCamp=null,cpWhy=false;const cpOpen=new Set();
 const cpf=$("#cpf");
 function cpContext(k){if(view==="search"&&sx.mode==="results"){const l=results(sx.f,sx.sort,sx.q).list;if(l.includes(k))return l}
  if(LOVE.includes(k))return LOVE;const r=TABS[recTab][1];if(r.includes(k))return r;return[k]}
-function openCreator(k,list){closePops();closeDrawer();cpList=list||cpContext(k);cpI=Math.max(0,cpList.indexOf(k));if(cpI<0){cpList=[k];cpI=0}
+function openCreator(k,list){closePops();closeDrawer();cpList=list||cpContext(k);cpCamp=view==="campaign"&&CUR?CUR.id:null;cpWhy=false;cpI=Math.max(0,cpList.indexOf(k));if(cpI<0){cpList=[k];cpI=0}
  if(!cpf.classList.contains("show")){cpf.classList.add("show");ov(true);document.body.style.overflow="hidden"}cpRender(true)}
 function closeCreator(){if(!cpf.classList.contains("show"))return;cpf.classList.remove("show");ov(false);document.body.style.overflow=""}
 function bar(p,cls=""){return`<span class="cpbr ${cls}"><i style="width:${p}%"></i></span>`}
@@ -1936,37 +2027,66 @@ function cpEst(P){const c=P.c,v=c.v,cost=P.costN;
  if(cpFmt==="barter")return[["Product value to send",`₹${Math.round(cost*.25/1000)}K – ₹${Math.round(cost*.4/1000)}K`,"Usually 1 Reel or 3 Stories"],["Likely reach",`${fmt(Math.round(v*.55))} – ${fmt(Math.round(v*.8))}`,"Gifted posts reach a bit less"]];
  if(cpFmt==="affiliate")return[["Commission",`10% – 15%`,"On sales through her link or code"],["Est. monthly sales",`${inr(Math.round(v*.9/1000))} – ${inr(Math.round(v*1.6/1000))}`,"Based on similar creators in her niche"]];
  const lo=Math.round(cost*6*.75/1000),hi=Math.round(cost*6*.95/1000);return[["Estimated budget",`${inr(lo)} – ${inr(hi)}`,"6 Reels over 3 months"],["Est. cost per view",`₹${(cost*.75/v).toFixed(2)} – ₹${(cost*.95/v).toFixed(2)}`,"Longer deals bring the rate down"]]}
+/* ---------- Feature Lab: the match box and past brand work on the profile ---------- */
+const cmCp=()=>CAMPS.find(x=>x.id===cpCamp)||null;
+const NOTE={stop:"x",wait:"clock",flag:"info",away:"info",good:"star"};
+function cmBox(k){const c=C[k],cp=cmCp(),R=CM.match(k,cp),f1=c.name.split(" ")[0],bn=BR.name.split(" ")[0],short=w=>w.length>40?w.slice(0,w.lastIndexOf(',',40))+' and more':w;
+ const why=(r,x)=>`<li><b>${r.n}</b><span>${r.got}${x===1?r.id==="fmt"&&r.s!=null?". Get-ready Reels do best for you, at 2.4×":["tone","cat","aud","loc"].includes(r.id)?`. ${cp?"This campaign":bn} wants ${short(r.id==="loc"?r.want:r.want.toLowerCase())}`:"":""}</span></li>`;
+ return`<section class="cpc cpmatch cmx" id="cmBox" aria-label="Creator match">
+  <div class="cmxtop"><div class="cmseg" role="group" aria-label="Match against"><button data-m="b" aria-pressed="${!cp}">${bn} only</button><button data-m="c" aria-pressed="${!!cp}">${bn} + campaign</button></div>
+   ${cp?`<label class="cmsel"><select id="cmSel" aria-label="Campaign">${CAMPS.map(x=>`<option value="${x.id}" ${x===cp?"selected":""}>${esc(x.name||"Untitled campaign")}</option>`).join("")}</select>${ic("down",14)}</label>`:""}</div>
+  <div class="cmhd">${petal()}<span class="num" id="cmPct">${R.fit}%</span><div><h3>${R.word}</h3><p>${c.why[0]}.</p></div></div>
+  ${cp?`<div class="cmsplit"><span>${esc(cp.name)} <b>${R.camp}%</b></span><span>${bn} <b>${R.brand}%</b></span></div>`:""}
+  ${R.notes.length?`<div class="cmnotes">${R.notes.map(([t,h,p])=>`<p class="n-${t}">${ic(NOTE[t],15)}<span><b>${h}.</b> ${p}</span></p>`).join("")}</div>`:""}
+  <div class="cmwhy"><div><h4>Why ${CM.she(c)==="his"?"he":"she"} matches</h4><ul>${R.top.map(r=>why(r)).join("")||`<li><span>Nothing stands out yet.</span></li>`}</ul></div><div><h4>What holds it back</h4><ul>${R.weak.map(r=>why(r,1)).join("")||`<li><span>Nothing important.</span></li>`}</ul></div></div>
+  <button class="cmbtn" id="cmWhy" aria-expanded="${cpWhy}" aria-controls="cmBd"><span>${cpWhy?"Hide how it adds up":`Why ${R.fit}%? See how it adds up`}</span>${ic("down",16)}</button>
+  <div class="cmbd ${cpWhy?"on":""}" id="cmBd" ${cpWhy?"":"inert"}><div>${cmBreak(R,cp,bn)}</div></div></section>`}
+function cmBreak(R,cp,bn){const pt=x=>x==null?"–":String(x),grp=["Content","Audience","Numbers","Past work"];
+ return`<div class="cmin"><p class="cmlead">itra checks every creator on the same 10 things. The ones that matter more carry more points.</p>
+  ${grp.map(g=>{const L=R.main.rows.filter(r=>r.g===g);return`<div class="cmg"><h4>${g}</h4>${L.map(r=>{const b=R.b.rows.find(x=>x.id===r.id),no=r.s==null;return`<div class="cmr1 ${no?"no":""}"><div class="t"><b>${r.n}</b><span>${r.got}${r.ai?`. <button class="lnk" data-reel>See the Reel</button>`:""}</span><small>Looking for: ${esc(r.want)}</small></div>
+   <div class="p"><span class="num">${no?"Not counted":`${pt(r.pts)}<em> of ${r.w}</em>`}</span><i class="cmxbar"><i style="width:${no?0:r.s*10}%"></i></i>${cp?`<small>${bn}: ${b.s==null?"not counted":`${pt(b.pts)} of ${b.w}`}</small>`:""}</div></div>`}).join("")}</div>`}).join("")}
+  <div class="cmsum"><h4>How it adds up</h4>${cp?`<p><span>${esc(cp.name)}</span><span>${R.m.got} of ${R.m.of} points</span><b>${R.m.raw.toFixed(1)}%</b></p>`:""}<p><span>${bn}</span><span>${R.b.got} of ${R.b.of} points</span><b>${R.b.raw.toFixed(1)}%</b></p>
+   <p class="tot"><span>${cp?"70% campaign + 30% brand":"Match"}</span><span>${cp?`${R.raw.toFixed(1)}%, rounded`:"Rounded"} to the nearest 5</span><b>${R.fit}%</b></p></div></div>`}
+function cmWork(k){const c=C[k],W=CM.work(k),h=CM.she(c),p=CM.past[k],mk=W.filter(w=>w.rank===0),sib=W.filter(w=>w.rank===1),ago=d=>d<31?`${d} days ago`:`${Math.round(d/30)} month${Math.round(d/30)>1?"s":""} ago`,bn=BR.name.split(" ")[0];
+ const row=(b,t,w,x,tag)=>`<div class="cmw"><span><b>${b}</b>${tag?`<i>${tag}</i>`:""}</span><span>${t}</span><span>${w}</span><span class="num ${x>=1?"up":"dn"}">${x}× ${h} usual views</span></div>`;
+ return`<section class="cpc cmwk"><h3>Past brand work</h3><p class="mut">${mk.length?`${mk.length} makeup ${mk.length>1?"brands":"brand"} in the last 6 months, the same product type as ${bn}.`:sib.length?`No makeup brands in the last 6 months, but ${h==="his"?"he":"she"} has worked in ${sib[0].t.toLowerCase()}.`:`No beauty brands found in the last 6 months.`}</p>
+  ${p?row(bn,"Makeup",`${p[0]} ${p[0]>1?"Reels":"Reel"} with you`,p[1],"You"):""}${W.map(w=>row(w.b,w.t,ago(w.days),w.x,w.rival?"Competitor":"")).join("")}</section>`}
+function cmPaint(k,count){const old=$("#cmBox"),was=parseInt($("#cmPct").textContent);old.outerHTML=cmBox(k);cmBind(k);$("#cmBox").style.animation="none";if(count&&!reduced){const n=parseInt($("#cmPct").textContent),t0=performance.now(),el=$("#cmPct");(function f(t){if(!el.isConnected)return;const q=Math.min(1,Math.max(0,(t-t0)/450));el.textContent=Math.round(was+(n-was)*(1-Math.pow(1-q,3)))+"%";q<1&&requestAnimationFrame(f)})(t0)}}
+function cmBind(k){const box=$("#cmBox");
+ box.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const v=b.dataset.m;if((v==="c")===!!cmCp())return;if(v==="c"&&!CAMPS.length){toast("Create a campaign first, then check against it","info");return}cpCamp=v==="c"?(CUR&&CAMPS.includes(CUR)?CUR:CAMPS[0]).id:null;cmPaint(k,1);$(`#cmBox [data-m=${v}]`).focus({preventScroll:true})});
+ const s=$("#cmSel");if(s)s.onchange=()=>{cpCamp=s.value;cmPaint(k,1);$("#cmSel").focus({preventScroll:true})};
+ $("#cmWhy").onclick=()=>{cpWhy=!cpWhy;const e=$("#cmBd"),b=$("#cmWhy");e.classList.toggle("on",cpWhy);e.inert=!cpWhy;b.setAttribute("aria-expanded",cpWhy);b.firstElementChild.textContent=cpWhy?"Hide how it adds up":`Why ${CM.match(k,cmCp()).fit}%? See how it adds up`};
+ box.querySelectorAll("[data-reel]").forEach(b=>b.onclick=()=>toast("Opens the Reel this is based on","arr"))}
 function cpRender(first){const k=cpList[cpI],P=prof(k),c=P.c,first1=c.name.split(" ")[0],sl=shortlist.has(k);
  $("#cpN").textContent=`${cpI+1} of ${cpList.length}`;$("#cpPrev").disabled=cpI===0;$("#cpNext").disabled=cpI===cpList.length-1;
  const er=c.er>=5?"Above average":c.er>=3.5?"Around average":"Below average";
  const thumb=(r,i)=>c.posts&&c.posts[i]?`<img src="${img(c.posts[i])}" alt="">`:`<img class="bl" src="${img(k)}" alt="">`;
  $("#cpBody").innerHTML=`<div class="cpl">
-  <div class="cpph"><img src="${img(k)}" alt="${c.name}"><span class="fp">${ic("spark",13)}${c.fit}% match</span></div>
+  <div class="cpph"><img src="${img(k)}" alt="${c.name}"></div>
   <div class="cprl"><span class="cplab">Recent Reels</span><div>${P.reels.map((r,i)=>`<div class="cpr">${thumb(r,i)}<span class="cpp">${ic("playf",11)}${fmt(r.v)}</span><span class="cpt">${r.t}</span></div>`).join("")}</div></div></div>
  <div class="cpm">
-  <section class="cpc cph"><h2>${c.name}</h2><p class="cpmeta">@${c.h} · ${c.city} · ${P.cats.slice(0,2).join(", ")} · ${P.langs.join(", ")}</p><p class="cpbio">${BIO[P.main]||BIO.Lifestyle}</p>
+  <section class="cpc cph"><h2>${c.name}</h2><p class="cpmeta">@${c.h} · ${c.city} · ${P.cats.slice(0,2).join(", ")} · ${P.langs.join(", ")}</p>
    <div class="cpact"><button class="btn ${sl?"pri":"o"} sm" data-a="star" aria-pressed="${sl}">${ic("star",15)}<span>${sl?"Shortlisted":"Shortlist"}</span></button><button class="btn o sm" data-a="rate">Request rate</button><button class="btn o sm" data-a="ig">Instagram ${ic("arr",14)}</button><button class="btn o sm" data-a="add">${ic("plus",15)}Add to campaign</button></div></section>
+  ${cmBox(k)}
   <section class="cpc cpst">
    <div><span class="num">${fmt(c.f)}</span><b>Followers</b><small>${P.tier} creator</small></div>
    <div><span class="num">${fmt(c.v)}</span><b>Avg Reel views</b><small>${Math.round(c.v/c.f*100)}% of followers</small></div>
    <div><span class="num">${c.er}%</span><b>Engagement</b><small>${er}</small></div>
-   <div><span class="num">${P.real}%</span><b>Real audience</b><small>${100-P.real}% look suspicious</small></div></section>
-  <section class="cpc cpmatch"><div class="cpmh"><span class="cpai" title="Worked out by TIST from her content, audience and past collabs"><span class="orbw md" aria-hidden="true"><span class="orb"><i></i><i></i><i></i><i></i></span></span></span><span class="num">${c.fit}%</span><span>match for ${BR.name}</span></div>
-   <div class="cpwhy"><div><h3 class="ok">Why ${first1} fits</h3><ul>${c.why.slice(0,3).map(w=>`<li>${w}</li>`).join("")}</ul></div><div><h3 class="wa">Watch-outs</h3><ul>${P.watch.map(w=>`<li>${w}</li>`).join("")}</ul></div></div>
-   <div class="cpon"><span>Matched on</span>${P.matched.map(m=>`<span class="cpchip">${m}</span>`).join("")}</div></section>
-  <div class="cp2">
-   <section class="cpc"><h3>Audience</h3><span class="cplab">Top cities</span>${P.cities.map(([n,p])=>`<div class="cprow"><span>${n}</span>${bar(p*1.6)}<b class="num">${p}%</b></div>`).join("")}
-    <span class="cplab">Gender</span><span class="cpgs"><i style="width:${P.women}%"></i></span><p class="cpgl"><span>Women ${P.women}%</span><span>Men ${100-P.women}%</span></p>
-    <span class="cplab">Age</span>${P.ageRows.map(([n,p])=>`<div class="cprow"><span>${n}</span>${bar(p*1.8)}<b class="num">${p}%</b></div>`).join("")}</section>
-   <section class="cpc"><h3>Brand experience</h3><p class="cpbx"><span class="num">${P.collabs}</span> collabs in 12 months</p><div class="cpchips">${P.brands.length?P.brands.map(b=>`<span class="cpchip">${b}</span>`).join(""):`<span class="mut" style="font-size:13px">No brand collabs on record yet</span>`}</div>
-    ${c.comp&&c.comp[1]<=90?`<p class="cpcomp warn">${ic("info",15)}Worked with ${c.comp[0]}, a competitor, ${c.comp[1]} days ago</p>`:`<p class="cpcomp good">${ic("check",15)}No collabs with your listed competitors</p>`}</section></div>
-  <section class="cpc cpwork"><h3>How do you want to work with ${first1}?</h3><p class="mut">Pick a format. We estimate the cost from similar creators.</p>
+   <div><span class="num">₹${c.cpv.toFixed(2)}</span><b>Est. cost per view</b><small>${bandOf(c.cpv)[1]}</small></div></section>
+  ${cmWork(k)}
+  <div class="cpc cpmo">
+   <details data-o="aud" ${cpOpen.has("aud")?"open":""}><summary><b>Audience</b><span>${P.women}% women, mostly ${P.ageRows[0][0]}, top city ${P.cities[0][0]}</span>${ic("down",16)}</summary><div class="cpaud"><div><span class="cplab">Top cities</span>${P.cities.map(([n,p])=>`<div class="cprow"><span>${n}</span>${bar(p*1.6)}<b class="num">${p}%</b></div>`).join("")}
+    </div><div><span class="cplab">Gender</span><span class="cpgs"><i style="width:${P.women}%"></i></span><p class="cpgl"><span>Women ${P.women}%</span><span>Men ${100-P.women}%</span></p>
+    <span class="cplab">Age</span>${P.ageRows.map(([n,p])=>`<div class="cprow"><span>${n}</span>${bar(p*1.8)}<b class="num">${p}%</b></div>`).join("")}
+    <span class="cplab">Real followers</span><p class="cpreal">${P.real}% look real</p></div></div></details>
+   <details data-o="work" ${cpOpen.has("work")?"open":""}><summary><b>Ways to work together</b><span>Paid, barter, affiliate or ambassador, with estimated cost</span>${ic("down",16)}</summary><div class="cpwork"><p class="mut">Pick a format. We estimate the cost from similar creators.</p>
    <div class="cpfm">${FORMATS.map(([id,t,d])=>`<button data-f="${id}" aria-pressed="${cpFmt===id}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
    <div class="cpest" id="cpEst"></div>
-   <div class="cpfoot"><button class="btn pri" data-a="req">Request rate &amp; availability</button><button class="btn o" data-a="star2">${sl?"Change shortlist":"Add to shortlist"}</button></div></section>
+   <div class="cpfoot"><button class="btn pri" data-a="req">Request rate &amp; availability</button><button class="btn o" data-a="star2">${sl?"Change shortlist":"Add to shortlist"}</button></div></div></details></div>
  </div>`;
  const est=()=>{$("#cpEst").innerHTML=cpEst(P).map(([l,v,s])=>`<div><span class="cplab">${l}</span><span class="num">${v}</span><small>${s}</small></div>`).join("")};est();
  $$("#cpBody .cpfm button").forEach(b=>b.onclick=()=>{cpFmt=b.dataset.f;$$("#cpBody .cpfm button").forEach(x=>x.setAttribute("aria-pressed",x===b));est()});
+ $$("#cpBody .cpmo details").forEach(d=>d.ontoggle=()=>cpOpen[d.open?"add":"delete"](d.dataset.o));cmBind(k);
  const star=()=>{toggleStar(k);cpRender()};
  $("#cpBody [data-a=star]").onclick=star;$("#cpBody [data-a=star2]").onclick=star;
  $("#cpBody [data-a=rate]").onclick=$("#cpBody [data-a=req]").onclick=()=>toast(`Rate request sent to ${first1}. Replies usually come in 48 hours`,"msg");
@@ -2191,10 +2311,10 @@ function campMatch(cp){const want=new Set(MIXT.filter(t=>cp.mix[t]));
   if(want.size&&want.has(tierOf(c)))s+=10;
   if(r.cpv<=cp.maxCPV)s+=10;else s-=Math.min(30,(r.cpv-cp.maxCPV)*25);
   s+=(c.er-4)*1.5;
-  return{k,s,why:why.slice(0,3).join(" · "),r,fit:Math.max(52,Math.min(97,Math.round(58+s*.62)))}};
+  return{k,s,why:why.slice(0,3).join(" · "),r,fit:CM.match(k,cp).fit}};
  let L=POOL.map(score).filter(x=>x.r.cpv<=3);
  if(cp.cats.size){const strict=L.filter(x=>x.s>-5);if(strict.length>=6)L=strict}
- return L.sort((a,b)=>b.s-a.s)}
+ return L.sort((a,b)=>b.fit-a.fit||b.s-a.s)}
 function buildSets(cp,M0,raw){const M=M0.filter(m=>m.r.cpv<=cp.maxCPV);const by={};M.forEach(m=>{(by[tierOf(C[m.k])]=by[tierOf(C[m.k])]||[]).push(m)});
  const near=t=>[t];
  const strat=[["fit","Best brand fit","Closest to your brief and tone",(a,b)=>b.s-a.s],["cpv","Lowest CPV","Most views for the money",(a,b)=>a.r.cpv-b.r.cpv],["reach","Biggest reach","The most people, still in budget",(a,b)=>b.r.views-a.r.views],["er","Most engaged","Followers who reply, save and share",(a,b)=>C[b.k].er-C[a.k].er]];
